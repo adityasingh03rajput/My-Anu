@@ -1,0 +1,4228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0603">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>My-Anu 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fonts/font.css">
+  <!-- jQuery MUST load before turn.min.js -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="/lib/turn.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0d0603;
+      background-image:
+        radial-gradient(ellipse at top, #241209 0%, #080302 100%);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Caveat', cursive;
+      overflow: hidden;
+      user-select: none;
+      padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    }
+
+    /* ─── Title & Subtitle ─── */
+    .diary-title {
+      color: rgba(255, 220, 180, 0.95);
+      font-family: 'Reenie Beanie', cursive;
+      font-size: 34px;
+      letter-spacing: 3px;
+      margin-bottom: 2px;
+      text-shadow: 0 2px 14px rgba(224, 96, 122, 0.45);
+      text-align: center;
+    }
+    .diary-subtitle-bar {
+      font-family: 'Caveat', cursive;
+      font-size: 16px;
+      color: rgba(255, 205, 185, 0.72);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    /* ─── Responsive Flipbook Scaler & Viewport ─── */
+    #flipbook-outer-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      width: 100%;
+      max-width: 100vw;
+    }
+
+    #flipbook-viewport {
+      position: relative;
+      width: 1000px;
+      height: 680px;
+      transition: width 0.25s ease, height 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #flipbook-scaler {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1000px;
+      height: 680px;
+      transform-origin: top left;
+      touch-action: pan-y;
+    }
+
+    #flipbook {
+      width: 1000px;
+      height: 680px;
+    }
+
+    /* ─── Navigation Arrows ─── */
+    .nav-btn {
+      background: rgba(255, 230, 200, 0.12);
+      border: 2px solid rgba(255, 200, 150, 0.3);
+      color: rgba(255, 230, 200, 0.85);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      backdrop-filter: blur(6px);
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    }
+    .nav-btn:hover {
+      background: rgba(255, 200, 150, 0.28);
+      color: #fff;
+      transform: scale(1.08);
+      box-shadow: 0 6px 20px rgba(224, 96, 122, 0.35);
+    }
+
+    /* ─── Mobile Navigation Bar (thumb friendly) ─── */
+    .mobile-nav-bar {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 10px;
+      z-index: 100;
+    }
+    .mobile-nav-btn {
+      background: rgba(255, 230, 200, 0.14);
+      border: 1.5px solid rgba(255, 200, 150, 0.35);
+      color: #ffd8e2;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-family: 'Patrick Hand', cursive, sans-serif;
+      font-size: 16px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+    }
+    .mobile-nav-btn:active {
+      transform: scale(0.94);
+      background: rgba(224, 96, 122, 0.5);
+    }
+
+    /* ─── Page counter ─── */
+    .page-info {
+      color: rgba(255, 205, 175, 0.8);
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+      margin-top: 12px;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    /* ─── Responsive Media Queries for 6.7" AMOLED & Mobile Screens ─── */
+    @media (max-width: 768px) {
+      .desktop-nav {
+        display: none !important;
+      }
+      .mobile-nav-bar {
+        display: flex;
+      }
+      .desktop-only-info {
+        display: none !important;
+      }
+      .diary-title {
+        font-size: 32px;
+      }
+      .diary-subtitle-bar {
+        font-size: 15px;
+        margin-bottom: 8px;
+      }
+      .page-info {
+        margin-top: 0;
+        font-size: 16px;
+      }
+      #flipbook-outer-wrap {
+        gap: 0;
+      }
+      #floatingMusicWidget {
+        left: 12px !important;
+        bottom: 12px !important;
+        width: calc(100vw - 24px) !important;
+      }
+      .music-widget-pill {
+        font-size: 14px;
+        padding: 6px 14px;
+      }
+    }
+
+    /* ─── Diary Page ─── */
+    .page {
+      background: #fffef9;
+      background-image:
+        /* Subtle ruled lines */
+        repeating-linear-gradient(
+          transparent,
+          transparent 39px,
+          rgba(180, 210, 240, 0.25) 39px,
+          rgba(180, 210, 240, 0.25) 40px
+        );
+      width: 500px;
+      height: 680px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Left page — red margin line */
+    .page.left::before {
+      content: '';
+      position: absolute;
+      left: 54px;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      background: rgba(220, 100, 100, 0.3);
+      z-index: 1;
+    }
+
+    /* Spiral holes on inner edges */
+    .page.left::after,
+    .page.right::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 8px;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 38px,
+        rgba(0,0,0,0.08) 38px,
+        rgba(0,0,0,0.08) 48px
+      );
+    }
+    .page.left::after { right: 0; }
+    .page.right::after { left: 0; }
+
+    /* ─── Page inner content ─── */
+    .page-inner {
+      position: absolute;
+      inset: 0;
+      padding: 24px 22px 14px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      height: 100%;
+    }
+
+    /* ─── Page header (month/title on first page per spread) ─── */
+    .page-header {
+      font-family: 'Reenie Beanie', cursive;
+      font-size: 28px;
+      color: #555;
+      text-align: center;
+      letter-spacing: 4px;
+      margin-bottom: 2px;
+      opacity: 0.75;
+    }
+    .page-header .heart {
+      color: #e0607a;
+    }
+
+    /* ─── Polaroid Grid on each page ─── */
+    /* 2 polaroids side-by-side per page — 4:5 ratio makes them tall, 2 fits perfectly */
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr;
+      gap: 16px;
+      flex-shrink: 0;
+      padding: 2px 0;
+      align-items: start;
+    }
+
+    /* Single large polaroid (1 per page) */
+    .polaroid-grid.single {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+      max-width: 65%;
+      margin: 0 auto;
+    }
+
+    /* Alias — same as default */
+    .polaroid-grid.two {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* ─── Ruled Lines Handwritten Story Area ─── */
+    .page-story-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      position: relative;
+      margin-top: 4px;
+      z-index: 2;
+    }
+
+    /* Respect notebook red margin line on left page */
+    .page.left .page-story-wrapper {
+      padding-left: 35px; /* starts right past red margin line at 54px */
+      padding-right: 8px;
+    }
+
+    .page.right .page-story-wrapper {
+      padding-left: 8px;
+      padding-right: 12px;
+    }
+
+    .page-story-date {
+      font-family: 'Patrick Hand', 'Caveat', cursive;
+      font-size: 13px;
+      color: #9d3f58;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+      margin-bottom: 2px;
+      text-transform: uppercase;
+      opacity: 0.9;
+      user-select: text;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .page-story-lines {
+      flex: 1;
+      font-family: 'PahiHandwritten', 'Caveat', cursive;
+      font-size: 18.5px;
+      line-height: 40px; /* Aligns handwritten baseline with the 40px blue notebook rules! */
+      color: #2b2420;
+      letter-spacing: 0.1px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow: hidden;
+      max-height: 280px;
+      user-select: text;
+      transition: color 0.2s;
+    }
+
+
+    /* ─── Polaroid ─── */
+    .polaroid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #fff;
+      padding: 8px 8px 0 8px;
+      box-shadow:
+        0 3px 8px rgba(0,0,0,0.18),
+        0 1px 3px rgba(0,0,0,0.12);
+      transform-origin: center;
+      position: relative;
+      /* subtle random tilt is applied inline via JS */
+    }
+
+    .polaroid-img-wrap {
+      width: 100%;
+      /* Real Polaroid portrait ratio — 4:5 shows faces properly */
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #e8e8e8;
+      flex-shrink: 0;
+    }
+
+    .polaroid-img-wrap img {
+      width: 100%;
+      height: 100%;
+      /* Cover + bias toward top 15% keeps faces in frame */
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+      transform-origin: center center;
+      transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* Washi tape clip decoration */
+    .tape {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 44px;
+      height: 18px;
+      background: rgba(255, 200, 100, 0.55);
+      border-radius: 2px;
+      z-index: 2;
+    }
+    .tape.left  { left: 25%; transform: translateX(-50%) rotate(-8deg); }
+    .tape.right { left: 75%; transform: translateX(-50%) rotate(7deg); }
+
+    /* ─── Handwritten caption below polaroid ─── */
+    .polaroid-caption {
+      font-family: 'PahiHandwritten', 'Caveat', cursive;
+      font-size: 15px;
+      color: #3b2820;
+      text-align: center;
+      padding: 6px 4px 8px 4px;
+      min-height: 34px;
+      line-height: 1.35;
+      width: 100%;
+      word-break: break-word;
+      letter-spacing: 0.3px;
+    }
+
+    /* Placeholder text style */
+    .polaroid-caption.empty {
+      color: #bbb;
+      font-style: italic;
+    }
+
+    /* ─── Cover page ─── */
+    .page.cover {
+      background: #24140d;
+      padding: 0;
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+    }
+    .page.cover::before,
+    .page.cover::after {
+      display: none !important;
+    }
+    .page.cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-inner {
+      text-align: center;
+      padding: 40px;
+    }
+    .cover-title {
+      font-family: 'Reenie Beanie', cursive;
+      font-size: 52px;
+      color: #c0637a;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .cover-sub {
+      font-family: 'Caveat', cursive;
+      font-size: 20px;
+      color: #888;
+      margin-top: 8px;
+    }
+    .cover-heart {
+      font-size: 64px;
+      margin: 16px 0;
+      display: block;
+    }
+    .cover-decoration {
+      width: 80%;
+      height: 2px;
+      background: linear-gradient(to right, transparent, #e0a0b0, transparent);
+      margin: 20px auto;
+    }
+
+    /* ─── Blank Diary Pages & Scratch Studio ─── */
+    /* ─── Blank Diary Pages & Scratch Studio ─── */
+    .scratch-left-wrapper {
+      padding: 64px 36px 36px 72px; /* clears left red margin line at 54px */
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      position: relative;
+      z-index: 2;
+    }
+    
+    /* ─── Riddle State & Letter Boxes ─── */
+    .riddle-container {
+      width: 100%;
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .riddle-container.pending {
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+    }
+    .riddle-container.revealed,
+    .riddle-container.unlocked {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .riddle-msg-1 {
+      font-family: 'PahiHandwritten', 'Caveat', cursive;
+      font-size: 28px;
+      line-height: 40px;
+      color: #3d2015;
+      margin-bottom: 4px;
+    }
+    .riddle-msg-2 {
+      font-family: 'PahiHandwritten', 'Caveat', cursive;
+      font-size: 26px;
+      line-height: 40px;
+      color: #e0607a;
+      font-weight: 600;
+    }
+    .riddle-boxes-container {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-start;
+      align-items: center;
+      margin: 20px 0 14px 0;
+    }
+    .riddle-letter-box {
+      width: 46px;
+      height: 52px;
+      border: 2px dashed #e0607a;
+      background: #fff;
+      border-radius: 8px;
+      text-align: center;
+      font-family: 'Patrick Hand', 'Caveat', cursive;
+      font-size: 28px;
+      font-weight: 700;
+      color: #7a2838;
+      text-transform: uppercase;
+      box-shadow: 0 3px 8px rgba(224, 96, 122, 0.12);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .riddle-letter-box:focus {
+      outline: none;
+      border-color: #e0607a;
+      border-style: solid;
+      transform: scale(1.12);
+      box-shadow: 0 4px 14px rgba(224, 96, 122, 0.25);
+      background: #fff5f7;
+    }
+    .riddle-boxes-container.shake {
+      animation: riddleShake 0.45s ease-in-out;
+    }
+    @keyframes riddleShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .riddle-feedback {
+      min-height: 44px;
+      font-family: 'Caveat', cursive;
+      font-size: 21px;
+      line-height: 28px;
+      margin-top: 6px;
+      transition: all 0.2s;
+    }
+    .riddle-feedback.sweet {
+      color: #d81b60;
+      font-weight: 700;
+      animation: pulseSweet 1.2s infinite;
+    }
+    .riddle-feedback.tease {
+      color: #c0392b;
+      font-weight: 600;
+    }
+    .riddle-feedback.warn {
+      color: #d35400;
+      font-size: 19px;
+    }
+    @keyframes pulseSweet {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .riddle-actions {
+      margin-top: 10px;
+    }
+    .riddle-check-btn {
+      background: linear-gradient(135deg, #e0607a 0%, #c9405c 100%);
+      color: #fff;
+      border: none;
+      font-family: 'Caveat', cursive;
+      font-size: 20px;
+      padding: 6px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(224, 96, 122, 0.3);
+      transition: all 0.2s;
+    }
+    .riddle-check-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 16px rgba(224, 96, 122, 0.4);
+    }
+    .riddle-success-badge {
+      background: rgba(255, 245, 247, 0.95);
+      border: 2px solid #e0607a;
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: 0 4px 16px rgba(224, 96, 122, 0.15);
+      text-align: center;
+      margin-top: 14px;
+      animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .riddle-success-badge .badge-icon {
+      font-size: 32px;
+    }
+    .riddle-success-badge .badge-title {
+      font-family: 'Caveat', cursive;
+      font-size: 26px;
+      color: #b33951;
+      font-weight: 700;
+    }
+    .riddle-success-badge .badge-desc {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 18px;
+      color: #633b28;
+      margin: 4px 0 10px 0;
+    }
+    .riddle-success-badge .badge-arrow {
+      font-family: 'Reenie Beanie', cursive;
+      font-size: 24px;
+      color: #e0607a;
+      letter-spacing: 1px;
+    }
+    .riddle-replay-link {
+      font-family: 'Caveat', cursive;
+      font-size: 16px;
+      color: #9a8878;
+      text-decoration: none;
+      display: inline-block;
+      transition: color 0.2s;
+    }
+    .riddle-replay-link:hover {
+      color: #e0607a;
+    }
+
+    .scratch-right-wrapper {
+      padding: 30px 24px 20px 24px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      position: relative;
+      z-index: 2;
+    }
+    .scratch-right-stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .scratch-right-stage.locked {
+      display: none !important;
+      opacity: 0;
+    }
+    .scratch-right-stage.visible {
+      display: flex !important;
+      opacity: 1;
+      animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .scratch-locked-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease;
+    }
+    .scratch-locked-placeholder.hidden {
+      display: none !important;
+    }
+    .scratch-locked-hint {
+      text-align: center;
+      opacity: 0.7;
+      animation: gentlePulse 2s infinite ease-in-out;
+    }
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.04); opacity: 0.85; }
+    }
+    .scratch-locked-hint .locked-icon {
+      font-size: 34px;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .scratch-locked-hint p {
+      font-family: 'Reenie Beanie', cursive;
+      font-size: 26px;
+      color: #7a4f35;
+      letter-spacing: 1.5px;
+      margin: 0;
+    }
+    .scratch-locked-hint small {
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+      color: #e0607a;
+    }
+    .scratch-right-heading {
+      font-family: 'Reenie Beanie', cursive;
+      font-size: 26px;
+      color: #7a4f35;
+      text-align: center;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+      min-height: 32px;
+      user-select: none;
+    }
+    .scratch-card-polaroid {
+      background: #fff;
+      padding: 10px 10px 12px 10px;
+      box-shadow: 0 12px 32px rgba(60, 30, 10, 0.22), 0 2px 6px rgba(0,0,0,0.08);
+      transform: rotate(0.8deg);
+      border-radius: 4px;
+      position: relative;
+      width: 310px;
+      max-width: 92%;
+      user-select: none;
+    }
+    .scratch-card-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1deg);
+      width: 64px;
+      height: 22px;
+      background: rgba(255, 215, 120, 0.65);
+      border-radius: 2px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+    .scratch-window {
+      width: 290px;
+      height: 300px;
+      position: relative;
+      overflow: hidden;
+      background: #f0ece8;
+      border-radius: 2px;
+    }
+    .scratch-reveal-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+      z-index: 5;
+      transition: opacity 0.6s ease;
+    }
+    .scratch-under-message {
+      margin-top: 10px;
+      font-family: 'PahiHandwritten', 'Caveat', cursive;
+      font-size: 19px;
+      line-height: 27px;
+      color: #3d2015;
+      text-align: center;
+      max-width: 92%;
+      background: rgba(255, 245, 247, 0.85);
+      border: 1.5px dashed rgba(224, 96, 122, 0.4);
+      border-radius: 8px;
+      padding: 6px 12px;
+    }
+    .scratch-reset-bar {
+      margin-top: 8px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .scratch-reset-btn {
+      background: rgba(255, 240, 243, 0.9);
+      border: 1px solid rgba(224, 96, 122, 0.35);
+      color: #e0607a;
+      font-family: 'Caveat', cursive;
+      font-size: 15px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .scratch-reset-btn:hover {
+      background: #e0607a;
+      color: #fff;
+    }
+    .scratch-confetti-particle {
+      position: absolute;
+      font-size: 22px;
+      pointer-events: none;
+      z-index: 30;
+      animation: confettiPop 1.4s forwards ease-out;
+    }
+    @keyframes confettiPop {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.6); }
+      50% { transform: translate(var(--tx), var(--ty)) scale(1.3); }
+      100% { opacity: 0; transform: translate(var(--tx), calc(var(--ty) + 40px)) scale(0.9); }
+    }
+    .nav-btn.riddle-locked {
+      opacity: 0.35;
+      cursor: not-allowed;
+      border-color: rgba(224, 96, 122, 0.3);
+    }
+    .hidden {
+      display: none !important;
+    }
+    .blank-watermark {
+      position: absolute;
+      bottom: 24px;
+      right: 28px;
+      font-size: 16px;
+      color: rgba(224, 96, 122, 0.25);
+      user-select: none;
+    }
+    .page.left .blank-watermark {
+      right: auto;
+      left: 28px;
+    }
+
+    /* ─── Loading overlay ─── */
+    #loading {
+      position: fixed;
+      inset: 0;
+      background: #2c1810;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      flex-direction: column;
+      gap: 14px;
+      transition: opacity 0.6s;
+    }
+    #loading p {
+      font-family: 'Reenie Beanie', cursive;
+      font-size: 28px;
+      color: rgba(255,220,180,0.9);
+      letter-spacing: 2px;
+    }
+    .loading-hearts {
+      font-size: 32px;
+      animation: heartBeat 1s infinite;
+    }
+    @keyframes heartBeat {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    /* ─── Flying Balloons Celebration Overlay ─── */
+    #balloonCelebrationOverlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99999;
+      overflow: hidden;
+    }
+
+    .flying-balloon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      will-change: transform, opacity;
+      pointer-events: auto;
+      cursor: pointer;
+      user-select: none;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.32));
+      transition: filter 0.2s;
+    }
+
+    .flying-balloon:hover {
+      filter: drop-shadow(0 18px 30px rgba(255, 120, 160, 0.55));
+    }
+
+    .balloon-sway-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: 50% 15%;
+      animation: balloonSway var(--sway-dur, 5.5s) ease-in-out infinite alternate;
+    }
+
+    @keyframes balloonSway {
+      0% {
+        transform: rotate(calc(-1 * var(--sway-deg, 7deg))) translateX(calc(-1 * var(--sway-x, 14px)));
+      }
+      100% {
+        transform: rotate(var(--sway-deg, 7deg)) translateX(var(--sway-x, 14px));
+      }
+    }
+
+    /* Confetti particles exploding alongside the balloons */
+    .balloon-confetti-particle {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: balloonConfettiExplode var(--dur, 2.4s) cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+    }
+
+    @keyframes balloonConfettiExplode {
+      0% {
+        transform: translate(0, 0) scale(0.2) rotate(0deg);
+        opacity: 1;
+      }
+      65% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(1) rotate(var(--rot, 360deg));
+        opacity: 0;
+      }
+    }
+
+    /* Balloon Pop Burst Effect when clicked */
+    .balloon-pop-particle {
+      position: absolute;
+      pointer-events: none;
+      font-size: 16px;
+      animation: popParticleBurst 0.65s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+    }
+
+    @keyframes popParticleBurst {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(0.2);
+        opacity: 0;
+      }
+    }
+
+    /* Page 38 Replay Button */
+    .balloon-replay-btn {
+      position: absolute;
+      bottom: 12px;
+      right: 16px;
+      background: linear-gradient(135deg, rgba(255, 235, 243, 0.96), rgba(255, 215, 228, 0.92));
+      border: 1.5px solid rgba(224, 96, 122, 0.35);
+      color: #9d2e48;
+      font-family: 'Patrick Hand', 'Caveat', cursive;
+      font-size: 15px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(180, 80, 110, 0.16);
+      backdrop-filter: blur(4px);
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 10;
+    }
+    .balloon-replay-btn:hover {
+      background: linear-gradient(135deg, #e0607a, #ff7675);
+      color: #fff;
+      transform: translateY(-2px) scale(1.06);
+      box-shadow: 0 6px 18px rgba(224, 96, 122, 0.38);
+      border-color: transparent;
+    }
+    .balloon-replay-btn .balloon-icon {
+      font-size: 17px;
+      display: inline-block;
+      animation: balloonBounce 1.6s ease-in-out infinite;
+    }
+    @keyframes balloonBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    /* ─── Flying Polaroid Transition Particles ─── */
+    .flying-polaroid-particle {
+      position: fixed;
+      width: 175px;
+      height: 220px;
+      background: #fffef9;
+      padding: 8px 8px 24px 8px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      border-radius: 2px;
+      z-index: 100000;
+      pointer-events: none;
+      will-change: transform, opacity;
+      transform-origin: center center;
+    }
+    .flying-polaroid-particle img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      display: block;
+      background: #f0e6dc;
+    }
+
+    /* ─── Horizontal Polaroid Gallery Overlay ─── */
+    #horizontalPolaroidGallery {
+      position: fixed;
+      inset: 0;
+      z-index: 99998;
+      background: radial-gradient(ellipse at center, rgba(38, 20, 14, 0.94) 0%, rgba(16, 8, 4, 0.98) 100%);
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #horizontalPolaroidGallery.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Gallery Header */
+    .h-gallery-header {
+      padding: 24px 40px 10px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 10;
+    }
+    .h-gallery-title-box {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .h-gallery-title {
+      font-family: 'Reenie Beanie', cursive;
+      font-size: 38px;
+      color: #ffd1dc;
+      letter-spacing: 2.5px;
+      text-shadow: 0 2px 14px rgba(224, 96, 122, 0.5);
+    }
+    .h-gallery-subtitle {
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+      color: rgba(255, 220, 200, 0.75);
+      letter-spacing: 0.5px;
+    }
+
+    .h-gallery-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .h-gallery-return-btn {
+      background: linear-gradient(135deg, rgba(255, 230, 240, 0.18), rgba(255, 180, 200, 0.12));
+      border: 1.5px solid rgba(255, 180, 200, 0.45);
+      color: #fff;
+      font-family: 'Patrick Hand', 'Caveat', cursive;
+      font-size: 16px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .h-gallery-return-btn:hover {
+      background: linear-gradient(135deg, #e0607a, #ff7675);
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 8px 24px rgba(224, 96, 122, 0.4);
+      border-color: transparent;
+    }
+
+    /* Track Wrapper & Navigation Arrows */
+    .h-track-wrapper {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      min-height: 0;
+      padding: 10px 0;
+    }
+
+    .h-scroll-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(255, 220, 200, 0.16);
+      border: 1.5px solid rgba(255, 200, 180, 0.35);
+      color: #fff;
+      font-size: 26px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+    .h-scroll-arrow:hover {
+      background: rgba(224, 96, 122, 0.85);
+      border-color: transparent;
+      transform: translateY(-50%) scale(1.12);
+    }
+    .h-scroll-arrow.left { left: 20px; }
+    .h-scroll-arrow.right { right: 20px; }
+
+    /* The Scrollable Track */
+    .h-polaroid-track {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      padding: 20px 80px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-behavior: smooth;
+      user-select: none;
+      cursor: grab;
+    }
+    .h-polaroid-track:active {
+      cursor: grabbing;
+      scroll-behavior: auto;
+    }
+
+    /* Slim Rose-Gold Scrollbar */
+    .h-polaroid-track::-webkit-scrollbar {
+      height: 8px;
+    }
+    .h-polaroid-track::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+      margin: 0 80px;
+    }
+    .h-polaroid-track::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, #e0607a, #f9ca24, #e0607a);
+      border-radius: 4px;
+    }
+
+    /* Individual Polaroid in Horizontal Track */
+    .h-polaroid-card {
+      flex-shrink: 0;
+      width: 260px;
+      background: #fffef9;
+      padding: 12px 12px 14px 12px;
+      border-radius: 3px;
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.42),
+        0 3px 8px rgba(0, 0, 0, 0.25);
+      position: relative;
+      cursor: pointer;
+      transform-origin: center 20%;
+      transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.35s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .h-polaroid-card:hover {
+      transform: translateY(-16px) scale(1.06) rotate(0deg) !important;
+      box-shadow:
+        0 24px 44px rgba(224, 96, 122, 0.35),
+        0 6px 14px rgba(0, 0, 0, 0.4);
+      z-index: 15;
+    }
+
+    .h-polaroid-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 72px;
+      height: 24px;
+      background: rgba(255, 245, 220, 0.72);
+      border: 1px dashed rgba(210, 180, 140, 0.4);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      z-index: 2;
+    }
+
+    .h-polaroid-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1.15;
+      overflow: hidden;
+      background: #eee;
+      border-radius: 2px;
+      position: relative;
+    }
+    .h-polaroid-img-wrap img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .h-polaroid-card:hover .h-polaroid-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .h-polaroid-caption {
+      margin-top: 10px;
+      font-family: 'Caveat', cursive;
+      font-size: 17.5px;
+      line-height: 1.25;
+      color: #382820;
+      text-align: center;
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      word-break: break-word;
+      padding: 0 4px;
+    }
+    .h-polaroid-num {
+      position: absolute;
+      bottom: 6px;
+      right: 10px;
+      font-family: 'Patrick Hand', 'Caveat', cursive;
+      font-size: 11px;
+      color: rgba(160, 120, 100, 0.6);
+      letter-spacing: 0.5px;
+    }
+
+    /* Gallery Footer Controls / Indicator */
+    .h-gallery-footer {
+      padding: 10px 40px 22px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Caveat', cursive;
+      font-size: 17px;
+      color: rgba(255, 220, 200, 0.75);
+      z-index: 10;
+    }
+    .h-gallery-hint {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Lightbox Modal */
+    #polaroidLightboxModal {
+      position: fixed;
+      inset: 0;
+      z-index: 100002;
+      background: rgba(10, 5, 3, 0.92);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    #polaroidLightboxModal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .lightbox-card {
+      background: #fffef9;
+      padding: 16px 16px 20px 16px;
+      border-radius: 4px;
+      max-width: 580px;
+      width: 90vw;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+      transform: scale(0.92);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+    #polaroidLightboxModal.active .lightbox-card {
+      transform: scale(1);
+    }
+    .lightbox-close-btn {
+      position: absolute;
+      top: -18px;
+      right: -18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #e0607a;
+      color: #fff;
+      border: 2px solid #fff;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+      transition: transform 0.2s ease;
+    }
+    .lightbox-close-btn:hover {
+      transform: scale(1.15) rotate(90deg);
+    }
+    .lightbox-img-wrap {
+      width: 100%;
+      max-height: 65vh;
+      overflow: hidden;
+      border-radius: 2px;
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-img-wrap img {
+      max-width: 100%;
+      max-height: 65vh;
+      object-fit: contain;
+      display: block;
+    }
+    .lightbox-caption {
+      margin-top: 14px;
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      color: #2b2420;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    /* ─── Song Selection Modal (Before Starting Diary) ─── */
+    #songSelectModal {
+      position: fixed;
+      inset: 0;
+      z-index: 100010;
+      background: radial-gradient(ellipse at center, rgba(38, 20, 14, 0.97) 0%, rgba(14, 7, 3, 0.99) 100%);
+      backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.55s;
+    }
+    #songSelectModal.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .song-modal-card {
+      background: linear-gradient(145deg, rgba(46, 26, 18, 0.94), rgba(26, 13, 8, 0.97));
+      border: 1.5px solid rgba(255, 190, 205, 0.35);
+      border-radius: 24px;
+      padding: 36px 40px 28px 40px;
+      max-width: 680px;
+      width: 100%;
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.65),
+        0 0 40px rgba(224, 96, 122, 0.22);
+      text-align: center;
+      position: relative;
+      animation: songModalPopIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes songModalPopIn {
+      0% { transform: scale(0.9) translateY(20px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .song-modal-sparkles {
+      font-size: 26px;
+      margin-bottom: 8px;
+      letter-spacing: 4px;
+      animation: heartBeat 2s infinite ease-in-out;
+    }
+    .song-modal-title {
+      font-family: 'Reenie Beanie', cursive;
+      font-size: 44px;
+      color: #ffd8e2;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 14px rgba(224, 96, 122, 0.6);
+    }
+    .song-modal-sub {
+      font-family: 'Caveat', cursive;
+      font-size: 20px;
+      color: rgba(255, 220, 205, 0.82);
+      margin-bottom: 28px;
+      line-height: 1.35;
+    }
+
+    .song-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 620px) {
+      .song-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .song-modal-card {
+        padding: 24px 20px;
+      }
+      .song-modal-title {
+        font-size: 36px;
+      }
+    }
+
+    .song-option-card {
+      background: rgba(255, 245, 235, 0.06);
+      border: 1.5px solid rgba(255, 200, 215, 0.22);
+      border-radius: 18px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      backdrop-filter: blur(8px);
+    }
+    .song-option-card:hover {
+      background: rgba(255, 240, 245, 0.12);
+      border-color: rgba(255, 150, 180, 0.7);
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 16px 36px rgba(224, 96, 122, 0.35);
+    }
+
+    .song-card-badge {
+      font-family: 'Patrick Hand', sans-serif;
+      font-size: 12px;
+      background: rgba(255, 220, 180, 0.18);
+      color: #ffd8a8;
+      border: 1px solid rgba(255, 220, 180, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .song-card-badge.pink {
+      background: rgba(224, 96, 122, 0.22);
+      color: #ffb8cc;
+      border-color: rgba(224, 96, 122, 0.45);
+    }
+
+    .song-card-icon {
+      font-size: 42px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+    }
+
+    .song-card-title {
+      font-family: 'Patrick Hand', 'Caveat', cursive;
+      font-size: 22px;
+      color: #fff;
+      font-weight: 600;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .song-card-desc {
+      font-family: 'Caveat', cursive;
+      font-size: 16px;
+      color: rgba(255, 215, 200, 0.75);
+      line-height: 1.3;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .song-card-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #1db954, #1aa34a);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: 'Patrick Hand', sans-serif;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(29, 185, 84, 0.35);
+      transition: all 0.2s ease;
+    }
+    .song-card-btn.pink {
+      background: linear-gradient(135deg, #e0607a, #c8405d);
+      box-shadow: 0 4px 14px rgba(224, 96, 122, 0.4);
+    }
+    .song-option-card:hover .song-card-btn {
+      transform: scale(1.04);
+      filter: brightness(1.1);
+    }
+
+    .song-modal-footer {
+      margin-top: 6px;
+    }
+    .song-modal-continuous-badge {
+      display: inline-block;
+      font-family: 'Patrick Hand', sans-serif;
+      font-size: 13px;
+      color: #98ff98;
+      background: rgba(30, 180, 80, 0.18);
+      border: 1px solid rgba(100, 240, 140, 0.35);
+      border-radius: 999px;
+      padding: 4px 14px;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+    .song-card-spotify-link {
+      margin-top: 10px;
+      font-family: 'Patrick Hand', sans-serif;
+      font-size: 13px;
+      color: #1db954;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0.9;
+      transition: all 0.2s ease;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .song-card-spotify-link:hover {
+      opacity: 1;
+      color: #38e273;
+      text-decoration: underline;
+      background: rgba(29, 185, 84, 0.12);
+    }
+    .song-modal-note {
+      font-family: 'Caveat', cursive;
+      font-size: 15px;
+      color: rgba(255, 210, 195, 0.7);
+      margin-top: 14px;
+      line-height: 1.35;
+    }
+    .song-skip-btn {
+      background: none;
+      border: none;
+      color: rgba(255, 200, 180, 0.65);
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 6px 14px;
+      transition: color 0.2s ease;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .song-skip-btn:hover {
+      color: #ffd8e2;
+    }
+
+    /* ─── Persistent Floating In-Diary Music Widget ─── */
+    #floatingMusicWidget {
+      position: fixed;
+      bottom: 20px;
+      left: 24px;
+      z-index: 99990;
+      width: 370px;
+      max-width: calc(100vw - 48px);
+      transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    #floatingMusicWidget.hidden {
+      display: none !important;
+    }
+
+    /* Collapsed Pill */
+    .music-widget-pill {
+      background: linear-gradient(135deg, rgba(46, 26, 18, 0.95), rgba(28, 14, 9, 0.98));
+      border: 1.5px solid rgba(255, 180, 200, 0.35);
+      color: #ffd8e2;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+      font-family: 'Patrick Hand', 'Caveat', cursive;
+      font-size: 15px;
+      transition: all 0.25s ease;
+      width: fit-content;
+    }
+    .music-widget-pill:hover {
+      background: linear-gradient(135deg, #e0607a, #ff7675);
+      color: #fff;
+      transform: translateY(-2px);
+      border-color: transparent;
+      box-shadow: 0 10px 28px rgba(224, 96, 122, 0.4);
+    }
+
+    #floatingMusicWidget.collapsed .music-widget-pill {
+      display: flex;
+    }
+    #floatingMusicWidget.collapsed .music-widget-player {
+      display: none;
+    }
+
+    /* Equalizer animation in pill */
+    .music-pill-eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+    }
+    .music-pill-eq span {
+      width: 3px;
+      height: 100%;
+      background: #1db954;
+      border-radius: 2px;
+      animation: eqBounce 1s infinite ease-in-out;
+    }
+    .music-pill-eq span:nth-child(2) { animation-delay: 0.2s; height: 70%; }
+    .music-pill-eq span:nth-child(3) { animation-delay: 0.4s; height: 85%; }
+    .music-pill-eq.paused span {
+      animation: none !important;
+      height: 30% !important;
+      opacity: 0.6;
+    }
+    @keyframes eqBounce {
+      0%, 100% { height: 35%; }
+      50% { height: 100%; }
+    }
+
+    /* Expanded Player Container */
+    .music-widget-player {
+      background: linear-gradient(145deg, rgba(38, 20, 14, 0.97), rgba(20, 10, 6, 0.98));
+      border: 1.5px solid rgba(255, 180, 200, 0.35);
+      border-radius: 20px;
+      padding: 12px 14px 14px 14px;
+      box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.6),
+        0 0 24px rgba(224, 96, 122, 0.25);
+      backdrop-filter: blur(14px);
+    }
+    .music-player-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px 8px 2px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 10px;
+    }
+    .music-player-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow: hidden;
+    }
+    .music-player-title {
+      font-family: 'Patrick Hand', 'Caveat', cursive;
+      font-size: 16px;
+      color: #ffd8e2;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 170px;
+    }
+    .music-player-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .music-switch-btn {
+      background: rgba(255, 220, 200, 0.12);
+      border: 1px solid rgba(255, 200, 180, 0.3);
+      color: #fff;
+      font-family: 'Patrick Hand', sans-serif;
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .music-switch-btn:hover {
+      background: rgba(224, 96, 122, 0.85);
+      border-color: transparent;
+    }
+    .music-min-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #ffd8e2;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      transition: all 0.2s ease;
+    }
+    .music-min-btn:hover {
+      background: rgba(255, 80, 100, 0.8);
+      color: #fff;
+    }
+
+    /* Native In-Diary Continuous Player Controls */
+    .music-native-player {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .music-track-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-family: 'Patrick Hand', sans-serif;
+    }
+    .music-live-badge {
+      color: #69f0ae;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .music-sub-text {
+      color: rgba(255, 215, 200, 0.7);
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Progress & Scrubber */
+    .music-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .music-time {
+      font-family: 'Patrick Hand', sans-serif;
+      font-size: 11px;
+      color: rgba(255, 220, 205, 0.75);
+      min-width: 28px;
+    }
+    .music-scrubber {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: height 0.15s ease;
+    }
+    .music-scrubber:hover {
+      height: 8px;
+    }
+    .music-scrubber-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #e0607a, #1db954);
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+
+    /* Controls Row */
+    .music-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .music-play-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e0607a, #ff7675);
+      border: none;
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(224, 96, 122, 0.4);
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .music-play-btn:hover {
+      transform: scale(1.08);
+      filter: brightness(1.1);
+    }
+    .music-vol-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .music-mute-btn {
+      background: none;
+      border: none;
+      color: #ffd8e2;
+      font-size: 15px;
+      cursor: pointer;
+      padding: 2px;
+      transition: transform 0.2s ease;
+    }
+    .music-mute-btn:hover {
+      transform: scale(1.15);
+    }
+    .music-vol-slider {
+      width: 55px;
+      height: 4px;
+      accent-color: #e0607a;
+      cursor: pointer;
+    }
+
+    /* Spotify Launcher Button */
+    .music-spotify-btn {
+      background: linear-gradient(135deg, #1db954, #1aa34a);
+      color: #fff !important;
+      font-family: 'Patrick Hand', sans-serif;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 2px 8px rgba(29, 185, 84, 0.35);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      margin-left: auto;
+    }
+    .music-spotify-btn:hover {
+      transform: translateY(-1px) scale(1.03);
+      filter: brightness(1.1);
+      box-shadow: 0 4px 12px rgba(29, 185, 84, 0.5);
+    }
+
+    /* Spotify Web Embed Drawer */
+    .music-toggle-embed-link {
+      font-family: 'Patrick Hand', sans-serif;
+      font-size: 12px;
+      color: rgba(255, 215, 200, 0.65);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 2px 0 2px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      margin-top: 4px;
+      transition: color 0.2s ease;
+    }
+    .music-toggle-embed-link:hover {
+      color: #ffd8e2;
+    }
+    .music-iframe-wrap {
+      width: 100%;
+      height: 152px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(0,0,0,0.3);
+      margin-top: 8px;
+    }
+    .music-iframe-wrap iframe {
+      width: 100%;
+      height: 152px;
+      border: 0;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<div id="loading">
+  <div class="loading-hearts">💕</div>
+  <p>Opening our diary...</p>
+</div>
+
+<div class="diary-title">My-Anu 💕</div>
+<div class="diary-subtitle-bar">✨ Forever &amp; Always ♡</div>
+
+<div id="flipbook-outer-wrap">
+  <button class="nav-btn desktop-nav" id="prevBtn" onclick="prevPage()" aria-label="Previous Page">&#8592;</button>
+  <div id="flipbook-viewport">
+    <div id="flipbook-scaler">
+      <div id="flipbook"></div>
+    </div>
+  </div>
+  <button class="nav-btn desktop-nav" id="nextBtn" onclick="nextPage()" aria-label="Next Page">&#8594;</button>
+</div>
+
+<!-- Desktop page counter -->
+<div class="page-info desktop-only-info" id="pageInfo">Page 1</div>
+
+<!-- Mobile Navigation Bar for Phone Screens -->
+<div class="mobile-nav-bar" id="mobileNavBar">
+  <button type="button" class="mobile-nav-btn" onclick="prevPage()" aria-label="Previous Page">&#8592; Prev</button>
+  <div class="page-info" id="pageInfoMobile">Page 1</div>
+  <button type="button" class="mobile-nav-btn" onclick="nextPage()" aria-label="Next Page">Next &#8594;</button>
+</div>
+
+<!-- HTML5 Background Audio for Continuous, Uncut Playback -->
+<audio id="diaryBgAudio" loop preload="auto"></audio>
+
+<!-- Song Selection Modal (Before Starting Diary) -->
+<div id="songSelectModal">
+  <div class="song-modal-card">
+    <div class="song-modal-header">
+      <div class="song-modal-sparkles">✨ 🎶 💕</div>
+      <h2 class="song-modal-title">A Soundtrack for You, My Love</h2>
+      <p class="song-modal-sub">Before we open our diary, pick the soundtrack you want playing while turning our pages ♡</p>
+      <div class="song-modal-continuous-badge">✨ Plays continuously in full — never cuts off after 30 seconds! 💕</div>
+    </div>
+
+    <div class="song-cards-grid">
+      <!-- Option 1: Here Am I 🐇 -->
+      <div class="song-option-card" onclick="selectDiaryPlaylist('7b5N4dAWOMSzFWh7CcSAtM', 'Here Am I 🐇')">
+        <div class="song-card-badge">🐇 Soft &amp; Cozy</div>
+        <div class="song-card-icon">🐇 🎵</div>
+        <div class="song-card-title">Here Am I 🐇</div>
+        <div class="song-card-desc">Gentle acoustic guitar, warm romantic melodies &amp; cozy comfort.<br><span style="font-size:13px;opacity:0.85;display:block;margin-top:4px;">"Somewhere Only We Know", "Night Changes", "This Town"</span></div>
+        <button type="button" class="song-card-btn">
+          <span class="play-icon">▶</span> Play in Diary (Continuous) 💕
+        </button>
+        <a href="https://open.spotify.com/playlist/7b5N4dAWOMSzFWh7CcSAtM?si=a9ac6f1d87fd45f5" target="_blank" onclick="event.stopPropagation()" class="song-card-spotify-link" title="Open full playlist in your Spotify app">
+          🎧 Or Open in Spotify App ↗
+        </a>
+      </div>
+
+      <!-- Option 2: My Romance 💖 -->
+      <div class="song-option-card" onclick="selectDiaryPlaylist('2ChSbQI52deHf3Lrrngt9j', 'My Romance 💖')">
+        <div class="song-card-badge pink">💖 Deep Romance</div>
+        <div class="song-card-icon">💖 🎶</div>
+        <div class="song-card-title">My Romance 💖</div>
+        <div class="song-card-desc">Dreamy piano ballads, heartfelt love harmonies &amp; emotional warmth.<br><span style="font-size:13px;opacity:0.85;display:block;margin-top:4px;">"Love Me Like You Do", "Perfect", "Fix You"</span></div>
+        <button type="button" class="song-card-btn pink">
+          <span class="play-icon">▶</span> Play in Diary (Continuous) 💕
+        </button>
+        <a href="https://open.spotify.com/playlist/2ChSbQI52deHf3Lrrngt9j?si=3391107b86c8410f" target="_blank" onclick="event.stopPropagation()" class="song-card-spotify-link" title="Open full playlist in your Spotify app">
+          🎧 Or Open in Spotify App ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="song-modal-footer">
+      <button type="button" class="song-skip-btn" onclick="skipSongSelection()">
+        Or open diary quietly for now &rarr;
+      </button>
+      <div class="song-modal-note">
+        💡 Note: Spotify web embeds preview only 30s without a Spotify account login. Our in-diary audio plays full songs forever! You can also tap 'Open in Spotify App' to listen in high quality.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Persistent Continuous Music Widget -->
+<div id="floatingMusicWidget" class="hidden collapsed">
+  <div class="music-widget-pill" onclick="toggleMusicWidget()">
+    <div class="music-pill-eq" id="musicPillEq">
+      <span></span><span></span><span></span>
+    </div>
+    <span class="music-pill-label" id="musicPillLabel">🎵 Here Am I 🐇</span>
+    <button type="button" class="music-pill-expand-icon" aria-label="Toggle Player">▲</button>
+  </div>
+
+  <div class="music-widget-player">
+    <div class="music-player-top">
+      <div class="music-player-title-wrap">
+        <div class="music-pill-eq" id="musicHeaderEq">
+          <span></span><span></span><span></span>
+        </div>
+        <span class="music-player-title" id="musicPlayerTitle">Here Am I 🐇</span>
+      </div>
+      <div class="music-player-actions">
+        <button type="button" class="music-switch-btn" onclick="switchBetweenPlaylists()" title="Switch Playlist">🔀 Switch</button>
+        <button type="button" class="music-min-btn" onclick="toggleMusicWidget()" title="Minimize Player">✕</button>
+      </div>
+    </div>
+
+    <!-- Native Continuous Player Controls -->
+    <div class="music-native-player">
+      <div class="music-track-meta">
+        <span class="music-live-badge" id="musicLiveBadge">● Continuous Diary Audio</span>
+        <span class="music-sub-text" id="musicTrackSub">Soft Acoustic Melodies</span>
+      </div>
+
+      <!-- Scrubber & Time -->
+      <div class="music-progress-wrap">
+        <span class="music-time" id="musicTimeCurrent">0:00</span>
+        <div class="music-scrubber" id="musicScrubber" onclick="seekAudioScrubber(event)" title="Click to seek">
+          <div class="music-scrubber-bar" id="musicScrubberBar"></div>
+        </div>
+        <span class="music-time" id="musicTimeDuration">--:--</span>
+      </div>
+
+      <!-- Controls & Spotify Direct Launch -->
+      <div class="music-controls-row">
+        <button type="button" class="music-play-btn" id="musicPlayPauseBtn" onclick="toggleAudioPlayback()" title="Play / Pause">
+          ⏸
+        </button>
+        <div class="music-vol-wrap">
+          <button type="button" class="music-mute-btn" id="musicMuteBtn" onclick="toggleAudioMute()" title="Mute / Unmute">
+            🔊
+          </button>
+          <input type="range" class="music-vol-slider" id="musicVolSlider" min="0" max="1" step="0.02" value="0.75" oninput="setAudioVolume(this.value)" title="Volume">
+        </div>
+        <a id="musicOpenSpotifyBtn" href="https://open.spotify.com/playlist/7b5N4dAWOMSzFWh7CcSAtM?si=a9ac6f1d87fd45f5" target="_blank" class="music-spotify-btn" title="Open full playlist in your Spotify app">
+          🎧 Spotify App ↗
+        </a>
+      </div>
+    </div>
+
+    <!-- Collapsible Spotify Web Embed Drawer -->
+    <div class="music-toggle-embed-link" onclick="toggleSpotifyEmbedDrawer()">
+      <span>🌐 Spotify Web Player</span>
+      <span id="embedToggleArrow">▾</span>
+    </div>
+    <div class="music-iframe-wrap" id="musicIframeWrap" style="display:none;">
+      <!-- Spotify embed iframe inserted here if opened -->
+    </div>
+  </div>
+</div>
+
+<!-- Flying Balloons Celebration Container -->
+<div id="balloonCelebrationOverlay"></div>
+
+<!-- Horizontal Polaroid Stream Gallery -->
+<div id="horizontalPolaroidGallery">
+  <div class="h-gallery-header">
+    <div class="h-gallery-title-box">
+      <div class="h-gallery-title">Our Polaroid Stream 💕</div>
+      <div class="h-gallery-subtitle" id="hGallerySubtitle">Every moment, every smile, forever yours ✨</div>
+    </div>
+    <div class="h-gallery-controls">
+      <button type="button" class="h-gallery-return-btn" onclick="closeHorizontalPolaroidGallery()" title="Return to Diary">
+        📖 Back to Book
+      </button>
+    </div>
+  </div>
+
+  <div class="h-track-wrapper">
+    <button type="button" class="h-scroll-arrow left" onclick="scrollHorizontalGallery(-1)" aria-label="Scroll Left">‹</button>
+    <div class="h-polaroid-track" id="horizontalPolaroidTrack">
+      <!-- Dynamically populated with all polaroid cards -->
+    </div>
+    <button type="button" class="h-scroll-arrow right" onclick="scrollHorizontalGallery(1)" aria-label="Scroll Right">›</button>
+  </div>
+
+  <div class="h-gallery-footer">
+    <div class="h-gallery-hint">
+      <span>✨ Drag or scroll horizontally to browse our entire journey ♡</span>
+    </div>
+    <div id="hGalleryCount" class="h-gallery-count">0 memories</div>
+  </div>
+</div>
+
+<!-- Polaroid Lightbox Modal -->
+<div id="polaroidLightboxModal" onclick="closePolaroidLightbox()">
+  <div class="lightbox-card" onclick="event.stopPropagation()">
+    <button type="button" class="lightbox-close-btn" onclick="closePolaroidLightbox()" title="Close">✕</button>
+    <div class="lightbox-img-wrap">
+      <img id="lightboxImg" src="" alt="Polaroid Memory" />
+    </div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<script>
+// ─── Configuration ────────────────────────────────────────────
+const IMAGES_PER_PAGE = 2; // 2 polaroids side-by-side per diary page (4:5 portrait ratio)
+const TILTS = [-3, 2, -1.5, 2.5, -2, 3, -1, 1.5]; // Random tilt pool
+
+let images = [];
+let messages = {};
+let photoSettings = {};
+let pageNotes = {};
+let ws;
+let flipbook;
+let totalPages = 0;
+
+function getPhotoStyle(filename) {
+  const s = photoSettings[filename];
+  if (!s) return 'object-fit: cover; object-position: center 15%;';
+  const fit = s.fit || 'cover';
+  const z = s.zoom || 1;
+  const sx = (s.stretchX || 1) * z;
+  const sy = (s.stretchY || 1) * z;
+  const px = s.panX || 0;
+  const py = s.panY || 0;
+  const rot = s.rotate || 0;
+  return `object-fit: ${fit}; object-position: center 15%; transform: translate(${px}%, ${py}%) scale(${sx}, ${sy}) rotate(${rot}deg); transform-origin: center center;`;
+}
+
+function updatePhotoStyle(filename) {
+  const s = photoSettings[filename];
+  const polaroids = document.querySelectorAll(`[data-img="${filename}"]`);
+  polaroids.forEach(p => {
+    const wrap = p.querySelector('.polaroid-img-wrap');
+    if (wrap && s && s.frameRatio) {
+      wrap.style.aspectRatio = `1 / ${s.frameRatio}`;
+    }
+    const img = p.querySelector('.polaroid-img-wrap img');
+    if (img) img.style.cssText = getPhotoStyle(filename);
+  });
+}
+
+function updateAllPhotoStyles() {
+  Object.keys(photoSettings).forEach(fn => {
+    updatePhotoStyle(fn);
+  });
+}
+
+// ─── Ruled Lines Page Note Helpers ────────────────────────────
+function updatePageNote(noteIndex, note) {
+  if (!pageNotes) pageNotes = {};
+  pageNotes[noteIndex] = note;
+  const wrapper = document.querySelector(`[data-note-idx="${noteIndex}"]`);
+  if (!wrapper) return;
+  const hasText = Boolean(note && note.text && note.text.trim());
+  const hasDate = Boolean(note && note.date && note.date.trim());
+  const font = (note && note.font) || 'PahiHandwritten';
+  const fontSize = (note && note.fontSize) || 19;
+  const color = (note && note.color) || '#2b2420';
+  const baseline = (note && note.baselineOffset) || 0;
+  const fontClass = font === 'PahiHandwritten' ? 'font-pahi' : '';
+  const styleAttr = `font-family: '${font}', 'Caveat', cursive; font-size: ${fontSize}px; color: ${color}; transform: translateY(${baseline}px);`;
+
+  let dateEl = wrapper.querySelector('.page-story-date');
+  if (hasDate) {
+    if (!dateEl) {
+      dateEl = document.createElement('div');
+      dateEl.className = 'page-story-date';
+      wrapper.prepend(dateEl);
+    }
+    dateEl.textContent = `✦ ${note.date} ✦`;
+  } else if (dateEl) {
+    dateEl.remove();
+  }
+
+  let linesEl = wrapper.querySelector('.page-story-lines');
+  if (!linesEl) {
+    linesEl = document.createElement('div');
+    linesEl.className = 'page-story-lines';
+    wrapper.appendChild(linesEl);
+  }
+  linesEl.className = `page-story-lines ${fontClass}`;
+  linesEl.style.cssText = styleAttr;
+  linesEl.textContent = (note && note.text) || '';
+  if (hasText || hasDate) {
+    wrapper.classList.remove('empty');
+  } else {
+    wrapper.classList.add('empty');
+  }
+}
+
+function updateAllPageNotes() {
+  if (!pageNotes) return;
+  Object.entries(pageNotes).forEach(([idx, note]) => {
+    updatePageNote(idx, note);
+  });
+}
+
+// ─── WebSocket for real-time message, framing & notes sync ─────
+function connectWS() {
+  ws = new WebSocket(`ws://${location.host}`);
+
+  ws.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+    if (data.type === 'INIT') {
+      messages = data.messages || {};
+      photoSettings = data.settings || {};
+      pageNotes = data.pageNotes || {};
+      updateAllCaptions();
+      updateAllPhotoStyles();
+      updateAllPageNotes();
+    } else if (data.type === 'PAGE_NOTE_UPDATE') {
+      if (!pageNotes) pageNotes = {};
+      pageNotes[data.pageIndex] = data.note;
+      updatePageNote(data.pageIndex, data.note);
+    } else if (data.type === 'ALL_PAGE_NOTES_UPDATE') {
+      pageNotes = data.pageNotes || {};
+      updateAllPageNotes();
+    } else if (data.type === 'MESSAGE_UPDATE') {
+      messages[data.filename] = data.message;
+      updateCaption(data.filename, data.message);
+      if (data.altFilename) {
+        messages[data.altFilename] = data.message;
+        updateCaption(data.altFilename, data.message);
+      }
+      if (data.filename && data.filename.startsWith('blank_page_')) {
+        const blankEl = document.querySelector(`[data-page-key="${data.filename}"] .blank-page-note`);
+        if (blankEl) blankEl.textContent = data.message || '';
+      }
+    } else if (data.type === 'SCRATCH_UPDATE') {
+      scratchSettings = data.scratch || {};
+      const imgEl = document.getElementById('scratchSecretImg');
+      if (imgEl && scratchSettings.hiddenImage) {
+        imgEl.src = `/images/${encodeURIComponent(scratchSettings.hiddenImage)}`;
+        imgEl.style.cssText = getScratchHiddenStyle();
+      }
+      const msgEl = document.getElementById('scratchUnderMessage');
+      if (msgEl) msgEl.textContent = scratchSettings.scratchMessage || "Of course she loves you the most, and I am on my way to reach to be such an absolute lover of yours. 💖";
+      initScratchCanvas(true);
+    } else if (data.type === 'SETTINGS_UPDATE') {
+      photoSettings[data.filename] = data.settings;
+      if (data.altFilename) photoSettings[data.altFilename] = data.settings;
+      updatePhotoStyle(data.filename);
+      if (data.altFilename) updatePhotoStyle(data.altFilename);
+    } else if (data.type === 'COMBINED_UPDATE') {
+      if (data.message !== undefined) {
+        messages[data.filename] = data.message;
+        updateCaption(data.filename, data.message);
+        if (data.altFilename) {
+          messages[data.altFilename] = data.message;
+          updateCaption(data.altFilename, data.message);
+        }
+      }
+      if (data.settings !== undefined) {
+        photoSettings[data.filename] = data.settings;
+        if (data.altFilename) photoSettings[data.altFilename] = data.settings;
+        updatePhotoStyle(data.filename);
+        if (data.altFilename) updatePhotoStyle(data.altFilename);
+      }
+    }
+  };
+
+  ws.onclose = () => setTimeout(connectWS, 2000); // auto-reconnect
+}
+
+// ─── Update a single polaroid caption live ────────────────────
+function updateCaption(filename, message) {
+  const el = document.querySelector(`[data-img="${filename}"] .polaroid-caption`);
+  if (!el) return;
+  if (message && message.trim()) {
+    el.textContent = message;
+    el.classList.remove('empty');
+  } else {
+    el.textContent = '~ add a note ~';
+    el.classList.add('empty');
+  }
+}
+
+function updateAllCaptions() {
+  Object.entries(messages).forEach(([filename, msg]) => {
+    updateCaption(filename, msg);
+  });
+}
+
+// ─── Build Polaroid HTML ───────────────────────────────────────
+function buildPolaroid(filename, index) {
+  const tilt = TILTS[index % TILTS.length];
+  const tapeClass = index % 2 === 0 ? 'left' : 'right';
+  const message = messages[filename] || '';
+  const s = photoSettings[filename];
+  const wrapStyle = s && s.frameRatio ? `style="aspect-ratio: 1 / ${s.frameRatio};"` : '';
+  const imgStyle = getPhotoStyle(filename);
+
+  return `
+    <div class="polaroid" data-img="${filename}" style="transform: rotate(${tilt}deg);">
+      <div class="tape ${tapeClass}"></div>
+      <div class="polaroid-img-wrap" ${wrapStyle}>
+        <img src="/images/${filename}" alt="" loading="lazy" style="${imgStyle}" />
+      </div>
+      <div class="polaroid-caption ${message ? '' : 'empty'}">
+        ${message || '~ add a note ~'}
+      </div>
+    </div>
+  `;
+}
+
+// ─── Build a single diary page ─────────────────────────────────
+function buildPage(pageImages, globalOffset, isLeft, pageIndex, noteIndex) {
+  const count = pageImages.length;
+  // With 2 images per page: 1 = single centered, 2 = two side-by-side
+  let gridClass = count === 1 ? 'single' : 'two';
+  let polaroidsHTML = pageImages
+    .map((f, i) => buildPolaroid(f, globalOffset + i))
+    .join('');
+
+  const isFirstPage = pageIndex === 0;
+  const headerHTML = isFirstPage
+    ? `<div class="page-header">memories <span class="heart">♥</span></div>`
+    : '';
+
+  const note = (pageNotes && pageNotes[noteIndex]) || { date: '', text: '' };
+  const hasText = Boolean(note.text && note.text.trim());
+  const hasDate = Boolean(note.date && note.date.trim());
+
+  let storyHTML = '';
+  if (hasDate || hasText) {
+    const font = note.font || 'PahiHandwritten';
+    const fontSize = note.fontSize || 19;
+    const color = note.color || '#2b2420';
+    const baseline = note.baselineOffset || 0;
+    const fontClass = font === 'PahiHandwritten' ? 'font-pahi' : '';
+    const styleAttr = `font-family: '${font}', 'Caveat', cursive; font-size: ${fontSize}px; color: ${color}; transform: translateY(${baseline}px);`;
+
+    storyHTML = `
+      <div class="page-story-wrapper" data-note-idx="${noteIndex}">
+        ${hasDate ? `<div class="page-story-date">✦ ${escapeHtml(note.date)} ✦</div>` : ''}
+        <div class="page-story-lines ${fontClass}" style="${styleAttr}">${escapeHtml(note.text || '')}</div>
+      </div>
+    `;
+  } else {
+    storyHTML = `
+      <div class="page-story-wrapper empty" data-note-idx="${noteIndex}">
+        <div class="page-story-lines font-pahi" style="font-family:'PahiHandwritten','Caveat',cursive;"></div>
+      </div>
+    `;
+  }
+
+  const turnPage = pageIndex + 2;
+  const replayBtnHTML = (turnPage === 38)
+    ? `<div style="display:flex;gap:8px;position:absolute;bottom:12px;right:16px;z-index:10;">
+        <button type="button" class="balloon-replay-btn" onclick="openHorizontalPolaroidGallery(true); event.stopPropagation();" title="View Polaroid Stream 🎞️" style="position:static;">
+          <span class="balloon-icon">🎞️</span> Polaroid Stream
+        </button>
+        <button type="button" class="balloon-replay-btn" onclick="triggerBalloonExplosion(true); event.stopPropagation();" title="Pop Balloons! 🎈" style="position:static;">
+          <span class="balloon-icon">🎈</span> Balloons
+        </button>
+       </div>`
+    : '';
+
+  return `
+    <div class="page ${isLeft ? 'left' : 'right'}" data-turn-page="${turnPage}">
+      <div class="page-inner">
+        ${headerHTML}
+        <div class="polaroid-grid ${gridClass}">
+          ${polaroidsHTML}
+        </div>
+        ${storyHTML}
+        ${replayBtnHTML}
+      </div>
+    </div>
+  `;
+}
+
+// ─── Build cover page ──────────────────────────────────────────
+function buildCoverPage() {
+  return `
+    <div class="page cover">
+      <img src="/diary_book_cover.jpg?v=${Date.now()}" alt="Our Story" />
+    </div>
+  `;
+}
+
+function buildBackPage() {
+  return `
+    <div class="page right" style="display:flex;align-items:center;justify-content:center;">
+      <div style="text-align:center;font-family:'Reenie Beanie',cursive;color:#999;font-size:32px;">
+        ~ the end of page one ~<br/>
+        <span style="font-size:44px;color:#e0a0b0">♡</span>
+      </div>
+    </div>
+  `;
+}
+
+let scratchSettings = {
+  leftQuestion: "Ohh... nothing here? 🤔\n\nOkay, answer me: who loves you the most? 💕",
+  rightHeading: "✨ Scratch to reveal your secret answer! ✨",
+  hiddenImage: "WhatsApp Image 2026-10-11 at 5.43.21 PM.webp",
+  scratchMessage: "Of course she loves you the most, and I am on my way to reach to be such an absolute lover of yours. 💖",
+  foilTheme: "gold_heart",
+  imageStyle: { zoom: 1.0, panX: 0, panY: 0, fit: "cover" }
+};
+
+let isRiddleUnlocked = localStorage.getItem('diary_riddle_unlocked') === 'true';
+
+function isRiddleLocked() {
+  if (isRiddleUnlocked) return false;
+  if (!flipbook) return false;
+  try {
+    const curr = $('#flipbook').turn('page');
+    const view = $('#flipbook').turn('view');
+    return curr === 76 || (view && (view.includes(76) || view.includes(77)));
+  } catch(e) {
+    return false;
+  }
+}
+
+function updateNavLockState() {
+  const nextBtn = document.getElementById('nextBtn');
+  if (!nextBtn) return;
+  if (isRiddleLocked()) {
+    nextBtn.classList.add('riddle-locked');
+    nextBtn.title = '🔒 Solve the riddle on Page 75 to continue!';
+  } else {
+    nextBtn.classList.remove('riddle-locked');
+    nextBtn.title = '';
+  }
+}
+
+function triggerRiddleLockNotice() {
+  const nextBtn = document.getElementById('nextBtn');
+  if (nextBtn) {
+    nextBtn.style.transform = 'scale(1.2) rotate(10deg)';
+    setTimeout(() => nextBtn.style.transform = '', 350);
+  }
+  const feedbackEl = document.getElementById('riddleFeedback');
+  if (feedbackEl) {
+    feedbackEl.textContent = '🔒 Shhh... answer the question on Page 75 first! 💕';
+    feedbackEl.className = 'riddle-feedback warn';
+  }
+  const container = document.getElementById('riddleBoxesContainer');
+  if (container) {
+    container.classList.add('shake');
+    setTimeout(() => container.classList.remove('shake'), 450);
+  }
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function getScratchHiddenStyle() {
+  const s = scratchSettings.imageStyle || {};
+  const fit = s.fit || 'cover';
+  const z = s.zoom || 1;
+  const px = s.panX || 0;
+  const py = s.panY || 0;
+  return `object-fit: ${fit}; transform: translate(${px}%, ${py}%) scale(${z}); transform-origin: center center;`;
+}
+
+// ─── Build a blank diary page ──────────────────────────────────
+function buildBlankPage(isLeft, blankNum) {
+  if (blankNum === 1) {
+    // Page 75: Left page with Riddle & 5 Letter Boxes
+    return `
+      <div class="page left blank-page scratch-page scratch-left-page">
+        <div class="scratch-left-wrapper">
+          <div id="riddleLeftContainer" class="riddle-container ${isRiddleUnlocked ? 'unlocked' : 'pending'}">
+            
+            <div id="riddleQuestionBlock" class="riddle-question-block ${isRiddleUnlocked ? 'hidden' : ''}">
+              <div class="riddle-msg-1">Ohh... nothing here? 🤔</div>
+              <div class="riddle-msg-2">Okay, answer me: who loves you the most? 💕</div>
+              
+              <div class="riddle-boxes-container" id="riddleBoxesContainer">
+                <input type="text" maxlength="1" class="riddle-letter-box" data-idx="0" autocomplete="off" autocorrect="off" spellcheck="false" />
+                <input type="text" maxlength="1" class="riddle-letter-box" data-idx="1" autocomplete="off" autocorrect="off" spellcheck="false" />
+                <input type="text" maxlength="1" class="riddle-letter-box" data-idx="2" autocomplete="off" autocorrect="off" spellcheck="false" />
+                <input type="text" maxlength="1" class="riddle-letter-box" data-idx="3" autocomplete="off" autocorrect="off" spellcheck="false" />
+                <input type="text" maxlength="1" class="riddle-letter-box" data-idx="4" autocomplete="off" autocorrect="off" spellcheck="false" />
+              </div>
+
+              <div id="riddleFeedback" class="riddle-feedback"></div>
+
+              <div class="riddle-actions">
+                <button type="button" class="riddle-check-btn" onclick="checkRiddleAnswer()">Check Answer 💖</button>
+              </div>
+            </div>
+
+            <!-- Success badge when unlocked -->
+            <div id="riddleSuccessBlock" class="riddle-success-block ${isRiddleUnlocked ? '' : 'hidden'}">
+              <div class="riddle-success-badge">
+                <span class="badge-icon">🎉</span>
+                <div class="badge-title">Correct Answer: MUMMY! 💕</div>
+                <p class="badge-desc">Of course Mummy loves you the most in the entire universe!</p>
+                <div class="badge-arrow">👉 Now look to the right page and scratch your surprise! ✨</div>
+              </div>
+              <div style="margin-top:20px; text-align:center;">
+                <a href="javascript:void(0)" class="riddle-replay-link" onclick="replayRiddle()">🔄 Replay Riddle Surprise</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div class="blank-watermark">♥</div>
+      </div>
+    `;
+  } else {
+    // Page 76: Right page with Scratch Card
+    const heading = scratchSettings.rightHeading || "✨ Scratch to reveal your secret answer! ✨";
+    const imgName = scratchSettings.hiddenImage || "WhatsApp Image 2026-10-11 at 5.43.21 PM.webp";
+    const caption = scratchSettings.scratchMessage || "Of course she loves you the most, and I am on my way to reach to be such an absolute lover of yours. 💖";
+    const imgStyle = getScratchHiddenStyle();
+
+    return `
+      <div class="page right blank-page scratch-page scratch-right-page">
+        <div class="scratch-right-wrapper">
+          
+          <!-- Only visible when unlocked -->
+          <div id="scratchRightStage" class="scratch-right-stage ${isRiddleUnlocked ? 'visible' : 'locked'}">
+            <div class="scratch-right-heading" id="scratchRightHeading">${escapeHtml(heading)}</div>
+            <div class="scratch-card-polaroid" id="scratchPolaroid">
+              <div class="scratch-card-tape"></div>
+              <div class="scratch-window" id="scratchWindow">
+                <img id="scratchSecretImg" class="scratch-reveal-img" src="/images/${encodeURIComponent(imgName)}" alt="Secret Reveal" style="${imgStyle}" />
+                <canvas id="scratchCanvas" class="scratch-canvas" width="290" height="300"></canvas>
+              </div>
+            </div>
+
+            <div class="scratch-under-message" id="scratchUnderMessage">
+              ${escapeHtml(caption)}
+            </div>
+
+            <div class="scratch-reset-bar">
+              <button type="button" class="scratch-reset-btn" onclick="initScratchCanvas(true)">✨ Reset &amp; Scratch Again</button>
+            </div>
+          </div>
+
+          <!-- Clean blank placeholder before riddle is solved -->
+          <div id="scratchLockedPlaceholder" class="scratch-locked-placeholder ${isRiddleUnlocked ? 'hidden' : ''}"></div>
+        </div>
+        <div class="blank-watermark">♥</div>
+      </div>
+    `;
+  }
+}
+
+// ─── Riddle Controller Logic ───────────────────────────────────
+let riddleDelayTimer = null;
+
+function handleArrivalAtRiddlePage() {
+  updateNavLockState();
+
+  if (isRiddleUnlocked) {
+    const leftCont = document.getElementById('riddleLeftContainer');
+    if (leftCont) leftCont.className = 'riddle-container unlocked';
+    const qBlock = document.getElementById('riddleQuestionBlock');
+    if (qBlock) qBlock.classList.add('hidden');
+    const sBlock = document.getElementById('riddleSuccessBlock');
+    if (sBlock) sBlock.classList.remove('hidden');
+
+    const rightStage = document.getElementById('scratchRightStage');
+    if (rightStage) rightStage.className = 'scratch-right-stage visible';
+    const lockedHint = document.getElementById('scratchLockedPlaceholder');
+    if (lockedHint) lockedHint.classList.add('hidden');
+
+    setTimeout(initScratchCanvas, 150);
+    return;
+  }
+
+  // Blank suspense start
+  const leftCont = document.getElementById('riddleLeftContainer');
+  if (leftCont) leftCont.className = 'riddle-container pending';
+  const qBlock = document.getElementById('riddleQuestionBlock');
+  if (qBlock) qBlock.classList.remove('hidden');
+  const sBlock = document.getElementById('riddleSuccessBlock');
+  if (sBlock) sBlock.classList.add('hidden');
+
+  const rightStage = document.getElementById('scratchRightStage');
+  if (rightStage) rightStage.className = 'scratch-right-stage locked';
+  const lockedHint = document.getElementById('scratchLockedPlaceholder');
+  if (lockedHint) lockedHint.classList.remove('hidden');
+
+  if (riddleDelayTimer) clearTimeout(riddleDelayTimer);
+  riddleDelayTimer = setTimeout(() => {
+    // 2.5 seconds elapsed: reveal the question & boxes!
+    if (leftCont && !isRiddleUnlocked) {
+      leftCont.className = 'riddle-container revealed';
+      playBellChime();
+      setupRiddleBoxListeners();
+      const firstBox = document.querySelector('.riddle-letter-box[data-idx="0"]');
+      if (firstBox) firstBox.focus();
+    }
+  }, 2500);
+}
+
+function setupRiddleBoxListeners() {
+  const boxes = document.querySelectorAll('.riddle-letter-box');
+  boxes.forEach((box, i) => {
+    box.oninput = (e) => {
+      box.value = box.value.replace(/[^a-zA-Z]/g, '').toUpperCase();
+      if (box.value && i < boxes.length - 1) {
+        boxes[i + 1].focus();
+      }
+      const allFilled = Array.from(boxes).every(b => b.value.length === 1);
+      if (allFilled) {
+        setTimeout(checkRiddleAnswer, 200);
+      }
+    };
+    box.onkeydown = (e) => {
+      if (e.key === 'Backspace' && !box.value && i > 0) {
+        boxes[i - 1].focus();
+        boxes[i - 1].value = '';
+      } else if (e.key === 'Enter') {
+        checkRiddleAnswer();
+      }
+    };
+  });
+}
+
+function checkRiddleAnswer() {
+  const boxes = Array.from(document.querySelectorAll('.riddle-letter-box'));
+  const entered = boxes.map(b => b.value.trim().toUpperCase()).join('');
+  const feedbackEl = document.getElementById('riddleFeedback');
+  const containerEl = document.getElementById('riddleBoxesContainer');
+
+  if (entered.length < 5) {
+    if (feedbackEl) {
+      feedbackEl.textContent = 'Fill all 5 letters, my love! 💕';
+      feedbackEl.className = 'riddle-feedback warn';
+    }
+    return;
+  }
+
+  if (entered === 'MUMMY' || entered === 'MOMMY') {
+    handleRiddleSuccess();
+  } else if (entered === 'FUDDU' || entered === 'FUDU' || entered === 'PAHI' || entered === 'TUMHI' || entered === 'BABY') {
+    // ROMANTIC TEASING
+    if (containerEl) {
+      containerEl.classList.add('shake');
+      setTimeout(() => containerEl.classList.remove('shake'), 450);
+    }
+    if (feedbackEl) {
+      feedbackEl.textContent = 'Awww... I love you my heart for choosing me, but loving you the most... think again! 🥺💖';
+      feedbackEl.className = 'riddle-feedback sweet';
+    }
+    playWrongSound();
+    setTimeout(() => {
+      boxes.forEach(b => b.value = '');
+      if (boxes[0]) boxes[0].focus();
+    }, 2400);
+  } else {
+    // PLAYFUL DESI TEASING
+    if (containerEl) {
+      containerEl.classList.add('shake');
+      setTimeout(() => containerEl.classList.remove('shake'), 450);
+    }
+    const teaseMessages = [
+      'Hut! Aise thodi hota hai! Think again! 😜',
+      'Bhag! Galat jawab! 😂 Socho socho!',
+      'Ni bilkul ni! Try again paglu! 🤭',
+      'Paglu kahin ki, thoda dimaag lagao! 💕',
+      'Acha ji? Sach me? Fir se socho madam! 😉'
+    ];
+    const randomTease = teaseMessages[Math.floor(Math.random() * teaseMessages.length)];
+    if (feedbackEl) {
+      feedbackEl.textContent = randomTease;
+      feedbackEl.className = 'riddle-feedback tease';
+    }
+    playWrongSound();
+    setTimeout(() => {
+      boxes.forEach(b => b.value = '');
+      if (boxes[0]) boxes[0].focus();
+    }, 1600);
+  }
+}
+
+function handleRiddleSuccess() {
+  isRiddleUnlocked = true;
+  localStorage.setItem('diary_riddle_unlocked', 'true');
+  updateNavLockState();
+  playVictoryChime();
+
+  const qBlock = document.getElementById('riddleQuestionBlock');
+  if (qBlock) qBlock.classList.add('hidden');
+  const sBlock = document.getElementById('riddleSuccessBlock');
+  if (sBlock) sBlock.classList.remove('hidden');
+
+  const rightStage = document.getElementById('scratchRightStage');
+  if (rightStage) rightStage.className = 'scratch-right-stage visible';
+  const lockedHint = document.getElementById('scratchLockedPlaceholder');
+  if (lockedHint) lockedHint.classList.add('hidden');
+
+  setTimeout(() => initScratchCanvas(true), 250);
+}
+
+function replayRiddle() {
+  isRiddleUnlocked = false;
+  localStorage.removeItem('diary_riddle_unlocked');
+  const boxes = document.querySelectorAll('.riddle-letter-box');
+  boxes.forEach(b => b.value = '');
+  const feedback = document.getElementById('riddleFeedback');
+  if (feedback) feedback.textContent = '';
+  handleArrivalAtRiddlePage();
+}
+
+// ─── Scratch Card Mechanics & Web Audio ────────────────────────
+let scratchAudioCtx = null;
+let lastScratchSoundTime = 0;
+
+function playScratchSound() {
+  const now = Date.now();
+  if (now - lastScratchSoundTime < 70) return;
+  lastScratchSoundTime = now;
+  try {
+    if (!scratchAudioCtx) scratchAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = scratchAudioCtx.createOscillator();
+    const gain = scratchAudioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(340 + Math.random() * 260, scratchAudioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(100, scratchAudioCtx.currentTime + 0.05);
+
+    gain.gain.setValueAtTime(0.06, scratchAudioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, scratchAudioCtx.currentTime + 0.05);
+
+    osc.connect(gain);
+    gain.connect(scratchAudioCtx.destination);
+    osc.start();
+    osc.stop(scratchAudioCtx.currentTime + 0.05);
+  } catch (e) {}
+}
+
+let isScratching = false;
+let scratchRevealed = false;
+
+function initScratchCanvas(forceReset = false) {
+  const canvas = document.getElementById('scratchCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const w = canvas.width;
+  const h = canvas.height;
+
+  canvas.style.opacity = '1';
+  canvas.style.pointerEvents = 'auto';
+  scratchRevealed = false;
+
+  // Draw shimmering foil cover
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.clearRect(0, 0, w, h);
+
+  const theme = (scratchSettings && scratchSettings.foilTheme) || 'gold_heart';
+  const grad = ctx.createLinearGradient(0, 0, w, h);
+
+  if (theme === 'lavender') {
+    grad.addColorStop(0, '#c3aed6');
+    grad.addColorStop(0.3, '#ffd5cd');
+    grad.addColorStop(0.7, '#b298dc');
+    grad.addColorStop(1, '#6b4c9a');
+  } else if (theme === 'silver') {
+    grad.addColorStop(0, '#e0e0e0');
+    grad.addColorStop(0.3, '#ffffff');
+    grad.addColorStop(0.6, '#cccccc');
+    grad.addColorStop(1, '#9e9e9e');
+  } else {
+    // Rose Gold & Champagne
+    grad.addColorStop(0, '#e5b887');
+    grad.addColorStop(0.25, '#fff1d6');
+    grad.addColorStop(0.5, '#e098a5');
+    grad.addColorStop(0.75, '#f5d6a8');
+    grad.addColorStop(1, '#c97887');
+  }
+
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  // Sparkles & heart pattern on foil
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+  const pattern = ['✦', '♥', '✨', '•', '⋆'];
+  for (let y = 25; y < h - 20; y += 45) {
+    for (let x = 20; x < w - 15; x += 45) {
+      const char = pattern[((x * 7 + y * 13) % pattern.length)];
+      ctx.font = '14px Arial';
+      ctx.fillText(char, x + (y % 2 ? 10 : -10), y);
+    }
+  }
+
+  // Central badge
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+  ctx.beginPath();
+  ctx.roundRect(26, h / 2 - 45, w - 52, 90, 16);
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(224, 96, 122, 0.5)';
+  ctx.stroke();
+
+  ctx.fillStyle = '#b33951';
+  ctx.font = 'bold 18px "Caveat", cursive, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('✨ Scratch to Reveal ✨', w / 2, h / 2 - 12);
+
+  ctx.fillStyle = '#7a4f35';
+  ctx.font = '14px "Patrick Hand", cursive, sans-serif';
+  ctx.fillText('🎁 Rub with mouse or finger!', w / 2, h / 2 + 15);
+
+  ctx.fillStyle = 'rgba(224, 96, 122, 0.75)';
+  ctx.font = '12px "Caveat", cursive, sans-serif';
+  ctx.fillText('Secret surprise inside ♡', w / 2, h / 2 + 33);
+
+  // Scratch interaction listeners
+  let lastX = null, lastY = null;
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: (clientX - rect.left) * (w / rect.width),
+      y: (clientY - rect.top) * (h / rect.height)
+    };
+  }
+
+  function scratchAt(x, y) {
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(x, y, 22, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (lastX !== null && lastY !== null) {
+      ctx.lineWidth = 44;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    }
+    lastX = x;
+    lastY = y;
+
+    playScratchSound();
+    checkScratchProgress();
+  }
+
+  let checkThrottle = 0;
+  function checkScratchProgress() {
+    if (scratchRevealed) return;
+    const now = Date.now();
+    if (now - checkThrottle < 180) return;
+    checkThrottle = now;
+
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const data = imgData.data;
+    let transparent = 0;
+    const sampleStep = 32;
+    let totalSamples = 0;
+    for (let i = 3; i < data.length; i += sampleStep * 4) {
+      totalSamples++;
+      if (data[i] === 0) transparent++;
+    }
+
+    const pct = transparent / totalSamples;
+    if (pct > 0.45) {
+      scratchRevealed = true;
+      triggerScratchRevealSuccess(canvas);
+    }
+  }
+
+  canvas.onmousedown = (e) => {
+    e.stopPropagation();
+    isScratching = true;
+    const p = getPos(e);
+    scratchAt(p.x, p.y);
+  };
+  canvas.onmousemove = (e) => {
+    e.stopPropagation();
+    if (!isScratching) return;
+    const p = getPos(e);
+    scratchAt(p.x, p.y);
+  };
+  window.addEventListener('mouseup', () => {
+    isScratching = false;
+    lastX = null;
+    lastY = null;
+  });
+
+  canvas.ontouchstart = (e) => {
+    e.stopPropagation();
+    isScratching = true;
+    const p = getPos(e);
+    scratchAt(p.x, p.y);
+  };
+  canvas.ontouchmove = (e) => {
+    e.stopPropagation();
+    if (!isScratching) return;
+    const p = getPos(e);
+    scratchAt(p.x, p.y);
+  };
+  canvas.ontouchend = () => {
+    isScratching = false;
+    lastX = null;
+    lastY = null;
+  };
+}
+
+function triggerScratchRevealSuccess(canvas) {
+  canvas.style.opacity = '0';
+  setTimeout(() => { canvas.style.pointerEvents = 'none'; }, 600);
+
+  const polaroid = document.getElementById('scratchPolaroid');
+  if (!polaroid) return;
+
+  const hearts = ['💕', '💖', '✨', '🌸', '🥰', '💗'];
+  for (let i = 0; i < 16; i++) {
+    const el = document.createElement('div');
+    el.className = 'scratch-confetti-particle';
+    el.textContent = hearts[i % hearts.length];
+    el.style.left = (30 + Math.random() * 240) + 'px';
+    el.style.top = (60 + Math.random() * 200) + 'px';
+    el.style.setProperty('--tx', (Math.random() * 160 - 80) + 'px');
+    el.style.setProperty('--ty', (Math.random() * -120 - 40) + 'px');
+    polaroid.appendChild(el);
+    setTimeout(() => el.remove(), 1600);
+  }
+}
+
+// ─── Initialize flipbook ───────────────────────────────────────
+async function initDiary() {
+  // Fetch images list, messages, photo framing settings, scratch settings, and page notes
+  const [imagesRes, messagesRes, settsRes, scratchRes, notesRes] = await Promise.all([
+    fetch('/api/images'),
+    fetch('/api/messages'),
+    fetch('/api/settings'),
+    fetch('/api/scratch-page'),
+    fetch('/api/page-notes')
+  ]);
+  images = await imagesRes.json();
+  messages = await messagesRes.json();
+  try { photoSettings = await settsRes.json(); } catch(e) { photoSettings = {}; }
+  try { scratchSettings = await scratchRes.json(); } catch(e) { scratchSettings = {}; }
+  try { pageNotes = await notesRes.json(); } catch(e) { pageNotes = {}; }
+
+  const container = document.getElementById('flipbook');
+
+  // Cover page pair
+  container.innerHTML = '';
+
+  // Page 1: Cover (left) + first content page (right)
+  const coverDiv = document.createElement('div');
+  coverDiv.innerHTML = buildCoverPage();
+  container.appendChild(coverDiv.firstElementChild);
+
+  // Build content pages (2 images per page)
+  let pageIndex = 0;
+  for (let i = 0; i < images.length; i += IMAGES_PER_PAGE) {
+    // Insert two blank pages at content pages 75–76 (before pageIndex 74)
+    if (pageIndex === 74) {
+      // Left blank page (content page 75)
+      const blankDiv1 = document.createElement('div');
+      blankDiv1.innerHTML = buildBlankPage(true, 1);
+      container.appendChild(blankDiv1.firstElementChild);
+      pageIndex++;
+
+      // Right blank page (content page 76)
+      const blankDiv2 = document.createElement('div');
+      blankDiv2.innerHTML = buildBlankPage(false, 2);
+      container.appendChild(blankDiv2.firstElementChild);
+      pageIndex++;
+    }
+
+    const chunk = images.slice(i, i + IMAGES_PER_PAGE);
+    const isLeft = pageIndex % 2 === 0;
+    const pageDiv = document.createElement('div');
+    const noteIndex = Math.floor(i / IMAGES_PER_PAGE);
+    pageDiv.innerHTML = buildPage(chunk, i, isLeft, pageIndex, noteIndex);
+    container.appendChild(pageDiv.firstElementChild);
+    pageIndex++;
+  }
+
+  // Prevent turn.js page turning when user is scrolling through handwritten notes
+  $(document).on('wheel touchmove', '.page-story-lines', function(e) {
+    e.stopPropagation();
+  });
+
+  // Back cover
+  const backDiv = document.createElement('div');
+  backDiv.innerHTML = buildBackPage();
+  container.appendChild(backDiv.firstElementChild);
+
+  totalPages = container.children.length;
+
+  // Init Turn.js — slow, romantic page turn
+  flipbook = $('#flipbook').turn({
+    width: 1000,
+    height: 680,
+    autoCenter: true,
+    display: 'double',
+    acceleration: true,
+    gradients: true,
+    elevation: 80,      // deeper shadow for dramatic curl
+    duration: 1400,     // ms — slow, dreamy turn (default is ~600)
+    when: {
+      turning: function(e, page) {
+        const curr = $(this).turn('page');
+        if (!isRiddleUnlocked && (curr === 76 || curr === 77) && page > 77) {
+          e.preventDefault();
+          triggerRiddleLockNotice();
+          return false;
+        }
+        playSwoosh();
+
+        // 🎈 Balloon Explosion: after page 37, when she turns page 38!
+        if (curr <= 37 && (page === 38 || page === 39)) {
+          triggerBalloonExplosion(false, true);
+        }
+      },
+      turned: function(e, page) {
+        updatePageInfo(page, $(this).turn('pages'));
+        updateNavLockState();
+
+        if (page === 76 || page === 77) {
+          handleArrivalAtRiddlePage();
+        }
+
+        // Also trigger if arriving at page 38/39 from page 37 or earlier (e.g. direct turn or jump)
+        if ((page === 38 || page === 39) && lastKnownTurnedPage <= 37) {
+          triggerBalloonExplosion(false, false);
+        }
+        lastKnownTurnedPage = page;
+      }
+    }
+  });
+
+  // Responsive scaling for 6.7" phones and all screen sizes
+  adjustFlipbookScale();
+
+  updatePageInfo(1, totalPages);
+  updateNavLockState();
+
+  // Jump to specific page if in URL ?page=76 or #76
+  const urlPage = parseInt(new URLSearchParams(location.search).get('page') || location.hash.replace('#',''), 10);
+  if (urlPage && urlPage >= 1 && urlPage <= totalPages) {
+    setTimeout(() => {
+      $('#flipbook').turn('page', urlPage);
+    }, 250);
+  }
+
+  // Connect WebSocket for live caption updates
+  connectWS();
+
+  // Hide initial loading screen
+  const loading = document.getElementById('loading');
+  if (loading) {
+    loading.style.opacity = '0';
+    setTimeout(() => loading.style.display = 'none', 500);
+  }
+
+  // Ask her to select a song before starting diary
+  setTimeout(() => {
+    showSongSelectionModal();
+  }, 250);
+}
+
+// ─── Responsive Flipbook Scaler (Galaxy S10 Lite 6.7" FHD+ & All Displays) ───
+function adjustFlipbookScale() {
+  const viewport = document.getElementById('flipbook-viewport');
+  const scaler = document.getElementById('flipbook-scaler');
+  if (!viewport || !scaler) return;
+
+  const winW = window.innerWidth;
+  const winH = window.innerHeight;
+  const isMobile = winW < 768;
+
+  // S10 Lite 6.7" (1080x2400) viewport ~ 412x915 portrait, 915x412 landscape
+  const availW = Math.max(280, winW - (isMobile ? 16 : 80));
+  const availH = Math.max(220, winH - (isMobile ? 170 : 160));
+
+  const scaleX = availW / 1000;
+  const scaleY = availH / 680;
+  const scale = Math.min(scaleX, scaleY, 1.0);
+
+  const scaledW = Math.round(1000 * scale);
+  const scaledH = Math.round(680 * scale);
+
+  viewport.style.width = `${scaledW}px`;
+  viewport.style.height = `${scaledH}px`;
+  scaler.style.transform = `scale(${scale})`;
+}
+
+window.addEventListener('resize', adjustFlipbookScale);
+window.addEventListener('orientationchange', () => setTimeout(adjustFlipbookScale, 200));
+
+function updatePageInfo(page, total) {
+  const text = `Page ${page} of ${total}`;
+  const dInfo = document.getElementById('pageInfo');
+  const mInfo = document.getElementById('pageInfoMobile');
+  if (dInfo) dInfo.textContent = text;
+  if (mInfo) mInfo.textContent = text;
+}
+
+function nextPage() {
+  if (isRiddleLocked()) {
+    triggerRiddleLockNotice();
+    return;
+  }
+  $('#flipbook').turn('next');
+}
+function prevPage() {
+  $('#flipbook').turn('previous');
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+    if (isRiddleLocked()) {
+      triggerRiddleLockNotice();
+      return;
+    }
+    nextPage();
+  }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevPage();
+});
+
+// Mobile Touch Swipe Navigation (left/right swipe on phone)
+(function setupMobileTouchSwipe() {
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchStartTime = 0;
+
+  document.addEventListener('touchstart', (e) => {
+    if (e.target.closest('#horizontalPolaroidGallery') || 
+        e.target.closest('#scratchCanvas') || 
+        e.target.closest('#floatingMusicWidget') ||
+        e.target.closest('#songSelectModal') ||
+        e.target.closest('.page-story-lines')) return;
+    if (e.changedTouches && e.changedTouches[0]) {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+      touchStartTime = Date.now();
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchend', (e) => {
+    if (e.target.closest('#horizontalPolaroidGallery') || 
+        e.target.closest('#scratchCanvas') || 
+        e.target.closest('#floatingMusicWidget') ||
+        e.target.closest('#songSelectModal') ||
+        e.target.closest('.page-story-lines')) return;
+    if (e.changedTouches && e.changedTouches[0]) {
+      const touchEndX = e.changedTouches[0].clientX;
+      const touchEndY = e.changedTouches[0].clientY;
+      const dx = touchEndX - touchStartX;
+      const dy = touchEndY - touchStartY;
+      const dt = Date.now() - touchStartTime;
+
+      // Quick swipe: at least 35px horizontal within 500ms
+      if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.3 && dt < 500) {
+        if (dx < 0) {
+          nextPage(); // Swiped left -> next page
+        } else {
+          prevPage(); // Swiped right -> prev page
+        }
+      }
+    }
+  }, { passive: true });
+})();
+
+// ─── Sound Effects (Web Audio API) ───────────────────────────
+let audioCtx = null;
+
+function playBellChime() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
+    osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.35); // A5
+    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.5);
+  } catch (e) {}
+}
+
+function playWrongSound() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + 0.25);
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.25);
+  } catch (e) {}
+}
+
+function playVictoryChime() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.1);
+      gain.gain.setValueAtTime(0.1, audioCtx.currentTime + idx * 0.1);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.1 + 0.4);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + idx * 0.1);
+      osc.stop(audioCtx.currentTime + idx * 0.1 + 0.4);
+    });
+  } catch (e) {}
+}
+
+// ─── Soft paper swoosh sound (Web Audio API, no file needed) ──
+function playSwoosh() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    const bufferSize = audioCtx.sampleRate * 0.6; // 0.6s of sound
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+
+    // White noise shaped into a soft "shhh" rustle
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 2.5);
+    }
+
+    const source = audioCtx.createBufferSource();
+    source.buffer = buffer;
+
+    // Low-pass filter makes it sound like paper, not static
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(1800, audioCtx.currentTime);
+    filter.frequency.exponentialRampToValueAtTime(400, audioCtx.currentTime + 0.6);
+
+    const gainNode = audioCtx.createGain();
+    gainNode.gain.setValueAtTime(0.18, audioCtx.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.6);
+
+    source.connect(filter);
+    filter.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    source.start();
+  } catch (e) {
+    // Silently ignore if audio not available
+  }
+}
+
+// ─── Balloon Explosion Celebration (Page 38) ────────────────
+let lastKnownTurnedPage = 1;
+let lastBalloonExplodeTime = 0;
+
+const BALLOON_PALETTES = [
+  { id: 'b_rose', start: '#ffd1dc', mid: '#f093a2', end: '#c44569', str: 'rgba(255, 195, 215, 0.75)' },
+  { id: 'b_ruby', start: '#ff7675', mid: '#e84393', end: '#8b0032', str: 'rgba(255, 180, 205, 0.75)' },
+  { id: 'b_gold', start: '#fff6d6', mid: '#f9ca24', end: '#c78a00', str: 'rgba(255, 230, 160, 0.75)' },
+  { id: 'b_lavender', start: '#f0ebf8', mid: '#b298dc', end: '#6c5ce7', str: 'rgba(215, 195, 255, 0.75)' },
+  { id: 'b_pink', start: '#ffe3f2', mid: '#ff9ff3', end: '#d63085', str: 'rgba(255, 200, 240, 0.75)' },
+  { id: 'b_mint', start: '#e4faf4', mid: '#55efc4', end: '#00b894', str: 'rgba(180, 245, 225, 0.75)' },
+  { id: 'b_coral', start: '#ffeaa7', mid: '#ff7675', end: '#d63031', str: 'rgba(255, 210, 190, 0.75)' },
+  { id: 'b_sky', start: '#e8f4fc', mid: '#74b9ff', end: '#0984e3', str: 'rgba(190, 225, 255, 0.75)' },
+  { id: 'b_crimson', start: '#ffa8a8', mid: '#d63031', end: '#780016', str: 'rgba(255, 175, 175, 0.75)' }
+];
+
+const BALLOON_MESSAGES = ['PAHI 💕', 'LOVE', 'FOREVER', 'YOU & ME', 'MY HEART', 'BABY 💖', 'ALWAYS', '♡', '✨', 'ONLY YOU', ''];
+
+function createOvalBalloonSVG(gradId, c, text) {
+  return `
+    <svg viewBox="0 0 90 170" width="100%" height="100%" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="${gradId}" cx="35%" cy="32%" r="68%">
+          <stop offset="0%" stop-color="${c.start}" />
+          <stop offset="45%" stop-color="${c.mid}" />
+          <stop offset="100%" stop-color="${c.end}" />
+        </radialGradient>
+      </defs>
+      <!-- Balloon Body -->
+      <ellipse cx="45" cy="48" rx="38" ry="46" fill="url(#${gradId})" />
+      <!-- Specular Highlight -->
+      <ellipse cx="32" cy="28" rx="13" ry="20" transform="rotate(-28 32 28)" fill="rgba(255,255,255,0.48)" />
+      <circle cx="28" cy="22" r="4.5" fill="rgba(255,255,255,0.7)" />
+      <!-- Bottom Knot -->
+      <polygon points="41,92 49,92 45,98" fill="${c.end}" />
+      <!-- Curvy Wavy String -->
+      <path d="M 45,98 Q 36,118 48,138 T 42,168" stroke="${c.str}" stroke-width="1.8" fill="none" stroke-linecap="round" />
+      ${text ? `<text x="45" y="53" text-anchor="middle" fill="rgba(255,255,255,0.95)" font-family="'Caveat', cursive, sans-serif" font-size="13" font-weight="700" style="text-shadow:0 1px 3px rgba(0,0,0,0.35);">${text}</text>` : ''}
+    </svg>
+  `;
+}
+
+function createHeartBalloonSVG(gradId, c, text) {
+  return `
+    <svg viewBox="0 0 100 175" width="100%" height="100%" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="${gradId}" cx="35%" cy="30%" r="65%">
+          <stop offset="0%" stop-color="${c.start}" />
+          <stop offset="45%" stop-color="${c.mid}" />
+          <stop offset="100%" stop-color="${c.end}" />
+        </radialGradient>
+      </defs>
+      <!-- Heart Balloon Body -->
+      <path d="M 50,30 C 50,15 35,5 20,5 C 6,5 0,18 0,33 C 0,55 30,73 50,90 C 70,73 100,55 100,33 C 100,18 94,5 80,5 C 65,5 50,15 50,30 Z" fill="url(#${gradId})" />
+      <!-- Specular Highlights on Lobes -->
+      <ellipse cx="26" cy="22" rx="10" ry="14" transform="rotate(-25 26 22)" fill="rgba(255,255,255,0.48)" />
+      <ellipse cx="74" cy="22" rx="8" ry="12" transform="rotate(25 74 22)" fill="rgba(255,255,255,0.32)" />
+      <!-- Bottom Knot -->
+      <polygon points="46,90 54,90 50,96" fill="${c.end}" />
+      <!-- Curvy Wavy String -->
+      <path d="M 50,96 Q 58,116 45,138 T 52,172" stroke="${c.str}" stroke-width="1.8" fill="none" stroke-linecap="round" />
+      ${text ? `<text x="50" y="50" text-anchor="middle" fill="rgba(255,255,255,0.95)" font-family="'Caveat', cursive, sans-serif" font-size="12" font-weight="700" style="text-shadow:0 1px 3px rgba(0,0,0,0.35);">${text}</text>` : ''}
+    </svg>
+  `;
+}
+
+function playBalloonFrictionSound() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    const now = audioCtx.currentTime;
+    osc.frequency.setValueAtTime(260, now);
+    osc.frequency.exponentialRampToValueAtTime(540, now + 0.18);
+    osc.frequency.exponentialRampToValueAtTime(380, now + 0.42);
+
+    gain.gain.setValueAtTime(0.06, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.45);
+  } catch (e) {}
+}
+
+function playBalloonExplosionSound() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    // Soft festive pop/swoosh impulse
+    const bufferSize = Math.floor(audioCtx.sampleRate * 0.35);
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 3);
+    }
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buffer;
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(800, audioCtx.currentTime);
+    filter.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.35);
+    const noiseGain = audioCtx.createGain();
+    noiseGain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+    noiseGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+    noise.connect(filter);
+    filter.connect(noiseGain);
+    noiseGain.connect(audioCtx.destination);
+    noise.start();
+
+    // Crystal harp / chime arpeggio (C5, E5, G5, B5, C6, E6, G6)
+    const notes = [523.25, 659.25, 783.99, 987.77, 1046.50, 1318.51, 1567.98];
+    notes.forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      const startTime = audioCtx.currentTime + 0.04 + idx * 0.08;
+      osc.frequency.setValueAtTime(freq, startTime);
+      gain.gain.setValueAtTime(0.085, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.65);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + 0.65);
+    });
+  } catch (e) {}
+}
+
+function playBalloonPopSound() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(460, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(60, audioCtx.currentTime + 0.08);
+    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.08);
+  } catch (e) {}
+}
+
+function popBalloon(balloonEl, clientX, clientY) {
+  if (balloonEl._popped) return;
+  balloonEl._popped = true;
+
+  playBalloonPopSound();
+
+  const overlay = document.getElementById('balloonCelebrationOverlay');
+  if (overlay) {
+    const icons = ['💕', '✨', '💖', '🌸', '★', '🥰'];
+    for (let i = 0; i < 10; i++) {
+      const p = document.createElement('div');
+      p.className = 'balloon-pop-particle';
+      p.textContent = icons[i % icons.length];
+      p.style.left = clientX + 'px';
+      p.style.top = clientY + 'px';
+      const angle = (i / 10) * Math.PI * 2;
+      const dist = 32 + Math.random() * 48;
+      p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+      p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+      overlay.appendChild(p);
+      setTimeout(() => p.remove(), 700);
+    }
+  }
+
+  balloonEl.style.transition = 'transform 0.12s ease-out, opacity 0.12s ease-out';
+  balloonEl.style.transform += ' scale(1.35)';
+  balloonEl.style.opacity = '0';
+  setTimeout(() => balloonEl.remove(), 140);
+
+  // If horizontal gallery is not open yet, balloon pop also triggers flying polaroids!
+  if (!isHorizontalGalleryOpen) {
+    setTimeout(() => { triggerPolaroidsFlyToHorizontal(); }, 350);
+  }
+}
+
+function spawnBalloonConfetti(originX, originY) {
+  const overlay = document.getElementById('balloonCelebrationOverlay');
+  if (!overlay) return;
+
+  const icons = ['✨', '💖', '★', '💕', '🌸', '✦', '🥰', '⭐', '⋆'];
+  const colors = ['#ff7675', '#fdcb6e', '#e84393', '#74b9ff', '#55efc4', '#a29bfe', '#fff'];
+
+  for (let i = 0; i < 50; i++) {
+    const el = document.createElement('div');
+    el.className = 'balloon-confetti-particle';
+    const isIcon = Math.random() > 0.45;
+    if (isIcon) {
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+      el.style.fontSize = (14 + Math.random() * 16) + 'px';
+    } else {
+      el.style.width = (7 + Math.random() * 9) + 'px';
+      el.style.height = (9 + Math.random() * 12) + 'px';
+      el.style.borderRadius = (Math.random() > 0.5 ? '50%' : '2px');
+      el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      el.style.boxShadow = '0 0 8px rgba(255,255,255,0.8)';
+    }
+
+    el.style.left = originX + 'px';
+    el.style.top = originY + 'px';
+
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 120 + Math.random() * 340;
+    const tx = Math.cos(angle) * distance;
+    const ty = Math.sin(angle) * (distance * 0.75) - (40 + Math.random() * 80);
+    const dur = 2.2 + Math.random() * 1.8;
+
+    el.style.setProperty('--tx', `${tx}px`);
+    el.style.setProperty('--ty', `${ty + (Math.random() * 150 + 100)}px`);
+    el.style.setProperty('--rot', `${(Math.random() * 720 - 360)}deg`);
+    el.style.setProperty('--dur', `${dur}s`);
+
+    overlay.appendChild(el);
+    setTimeout(() => el.remove(), dur * 1000 + 100);
+  }
+}
+
+function launchSingleBalloon(originX, originY, index, totalBalloons, fromPageTurn = true) {
+  const overlay = document.getElementById('balloonCelebrationOverlay');
+  if (!overlay) return;
+
+  const balloonEl = document.createElement('div');
+  balloonEl.className = 'flying-balloon';
+
+  const isHeart = Math.random() < 0.45;
+  const palette = BALLOON_PALETTES[Math.floor(Math.random() * BALLOON_PALETTES.length)];
+  const gradId = `balloon_grad_${Date.now()}_${index}_${Math.floor(Math.random() * 10000)}`;
+  const textChoice = (index % 3 === 0) ? BALLOON_MESSAGES[Math.floor(Math.random() * (BALLOON_MESSAGES.length - 1))] : '';
+
+  const baseW = isHeart ? (82 + Math.random() * 24) : (74 + Math.random() * 22);
+  const baseH = isHeart ? (baseW * 1.7) : (baseW * 1.8);
+
+  balloonEl.style.width = `${baseW}px`;
+  balloonEl.style.height = `${baseH}px`;
+
+  // Inner sway wrapper (very slow, graceful, dreamy sway)
+  const swayInner = document.createElement('div');
+  swayInner.className = 'balloon-sway-inner';
+  swayInner.style.setProperty('--sway-dur', `${4.5 + Math.random() * 2.5}s`);
+  swayInner.style.setProperty('--sway-deg', `${5 + Math.random() * 5}deg`);
+  swayInner.style.setProperty('--sway-x', `${10 + Math.random() * 14}px`);
+  swayInner.innerHTML = isHeart ? createHeartBalloonSVG(gradId, palette, textChoice) : createOvalBalloonSVG(gradId, palette, textChoice);
+
+  balloonEl.appendChild(swayInner);
+
+  // Click / touch to pop
+  balloonEl.addEventListener('click', (e) => {
+    e.stopPropagation();
+    popBalloon(balloonEl, e.clientX, e.clientY);
+  });
+  balloonEl.addEventListener('touchstart', (e) => {
+    e.stopPropagation();
+    const touch = e.touches[0];
+    if (touch) popBalloon(balloonEl, touch.clientX, touch.clientY);
+  }, { passive: true });
+
+  overlay.appendChild(balloonEl);
+
+  // Initial origin: along the seam where the turning page is opening
+  const startX = originX - (baseW / 2) + (Math.random() * 60 - 30);
+  const startY = originY - (baseH / 3) + (Math.random() * 30 - 15);
+
+  // Total flight duration: 14 to 22 seconds — slow, peaceful, romantic!
+  const duration = 14500 + Math.random() * 7500;
+
+  // Restriction phase duration: ~850ms aligns with page 38 turning open
+  const restrictMs = fromPageTurn ? (850 + (index % 6) * 25) : 320;
+  const blowUpMs = restrictMs + 320;
+  const settleMs = blowUpMs + 400;
+
+  const t0 = 0;
+  const tRestrictedMid = (restrictMs * 0.45) / duration;
+  const tRestrictedEnd = restrictMs / duration;
+  const tBlownUp = blowUpMs / duration;
+  const tSettled = settleMs / duration;
+  const tMidAscent = 0.52;
+  const tNearTop = 0.94;
+  const tEnd = 1.0;
+
+  // Restricting strain parameters (helium pushing against the underside of the opening page)
+  const struggleX = (index % 2 === 0 ? 1 : -1) * (10 + Math.random() * 18);
+  const struggleY = - (14 + Math.random() * 16);
+  const struggleTilt = (index % 2 === 0 ? 1 : -1) * (8 + Math.random() * 14);
+
+  // Radial outward spread when blowing up free
+  const burstSpread = (index / totalBalloons) * 160 - 80 + (Math.random() * 16 - 8);
+  const burstAngle = (burstSpread * Math.PI) / 180;
+  const burstDistance = 140 + Math.random() * 300;
+  const burstX = Math.sin(burstAngle) * burstDistance;
+  const burstY = -Math.cos(burstAngle) * (burstDistance * 0.72) - (50 + Math.random() * 80);
+
+  // Slow, high floating target
+  const targetY = - (window.innerHeight + 340);
+  const driftX = burstX + (Math.random() * 240 - 120);
+  const finalScale = 0.76 + Math.random() * 0.48;
+
+  const anim = balloonEl.animate([
+    // Phase 1: Trapped under the turning page, squashed down
+    {
+      transform: `translate3d(${startX}px, ${startY}px, 0) scale(0.35, 0.16) rotate(${struggleTilt * 0.5}deg)`,
+      opacity: 0,
+      offset: t0
+    },
+    // Quivering / struggling against the page lifting above
+    {
+      transform: `translate3d(${startX + struggleX * 0.5}px, ${startY + struggleY * 0.6}px, 0) scale(0.42, 0.2) rotate(${struggleTilt}deg)`,
+      opacity: 0.95,
+      offset: tRestrictedMid
+    },
+    // Page is opening! Reaching the exit gap
+    {
+      transform: `translate3d(${startX + struggleX}px, ${startY + struggleY}px, 0) scale(0.5, 0.3) rotate(${struggleTilt * 0.25}deg)`,
+      opacity: 1,
+      offset: tRestrictedEnd
+    },
+    // Phase 2: "THE BALOONS BLOWED" - spring pop expansion to full round 3D size & burst outward!
+    {
+      transform: `translate3d(${startX + burstX * 0.85}px, ${startY + burstY * 0.85}px, 0) scale(${finalScale * 1.22}) rotate(0deg)`,
+      opacity: 1,
+      offset: tBlownUp
+    },
+    // Settled from inflation bounce
+    {
+      transform: `translate3d(${startX + burstX}px, ${startY + burstY}px, 0) scale(${finalScale}) rotate(0deg)`,
+      opacity: 1,
+      offset: tSettled
+    },
+    // Phase 3: S-l-o-w, gentle, romantic floating past mid screen
+    {
+      transform: `translate3d(${startX + burstX + driftX * 0.45}px, ${startY - (window.innerHeight * 0.58)}px, 0) scale(${finalScale})`,
+      opacity: 1,
+      offset: tMidAscent
+    },
+    // Reaching top of the screen ("flying above")
+    {
+      transform: `translate3d(${startX + driftX}px, ${targetY}px, 0) scale(${finalScale})`,
+      opacity: 0.92,
+      offset: tNearTop
+    },
+    // Peacefully floats away into the sky
+    {
+      transform: `translate3d(${startX + driftX}px, ${targetY - 140}px, 0) scale(${finalScale})`,
+      opacity: 0,
+      offset: tEnd
+    }
+  ], {
+    duration: duration,
+    easing: 'cubic-bezier(0.18, 0.72, 0.28, 1)',
+    fill: 'forwards'
+  });
+
+  anim.onfinish = () => {
+    balloonEl.remove();
+  };
+}
+
+function triggerBalloonExplosion(force = false, fromPageTurn = true) {
+  const now = Date.now();
+  if (!force && (now - lastBalloonExplodeTime < 3200)) return;
+  lastBalloonExplodeTime = now;
+
+  // Find book origin point (spine / opening seam where page 38 reveals)
+  const bookEl = document.getElementById('flipbook');
+  let originX = window.innerWidth / 2;
+  let originY = window.innerHeight * 0.68;
+
+  if (bookEl) {
+    const rect = bookEl.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      // Seam between left and right pages
+      originX = rect.left + rect.width * 0.52;
+      originY = rect.top + rect.height * 0.72;
+    }
+  }
+
+  // Cute rubber friction/squeak sound as balloons struggle under the lifting page
+  playBalloonFrictionSound();
+
+  // Wave 1: Balloons emerge in restricted squashed state immediately
+  const wave1Count = 28;
+  for (let i = 0; i < wave1Count; i++) {
+    setTimeout(() => {
+      launchSingleBalloon(originX, originY, i, wave1Count, fromPageTurn);
+    }, i * 16);
+  }
+
+  // Exactly when the page opens wide (850ms):
+  // The balloons BLOW UP, fanfare plays, and sparkles burst!
+  const releaseDelay = fromPageTurn ? 850 : 250;
+  setTimeout(() => {
+    playBalloonExplosionSound();
+    spawnBalloonConfetti(originX, originY);
+  }, releaseDelay);
+
+  // Wave 2: Rising secondary flutter as page finishes settling
+  const wave2Count = 12;
+  setTimeout(() => {
+    for (let i = 0; i < wave2Count; i++) {
+      setTimeout(() => {
+        const offX = originX + (Math.random() * 200 - 100);
+        launchSingleBalloon(offX, originY + 20, i, wave2Count, false);
+      }, i * 65);
+    }
+  }, releaseDelay + 250);
+
+  // 🎞️ After balloon pop / blow-up: polaroid images fly and arrange horizontally!
+  setTimeout(() => {
+    triggerPolaroidsFlyToHorizontal();
+  }, releaseDelay + 1400);
+}
+
+window.triggerBalloonExplosion = triggerBalloonExplosion;
+
+// ─── Horizontal Polaroid Stream Gallery ─────────────────────────
+let isHorizontalGalleryOpen = false;
+let horizontalGalleryBuilt = false;
+
+function playPaperFlutterSound() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const bufferSize = Math.floor(audioCtx.sampleRate * 0.85);
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      const pulse = Math.sin(i / 600) * 0.5 + 0.5;
+      data[i] = (Math.random() * 2 - 1) * pulse * Math.pow(1 - i / bufferSize, 1.8);
+    }
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buffer;
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1400, audioCtx.currentTime);
+    filter.frequency.exponentialRampToValueAtTime(700, audioCtx.currentTime + 0.85);
+    filter.Q.setValueAtTime(1.5, audioCtx.currentTime);
+
+    const gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.85);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+    noise.start();
+  } catch (e) {}
+}
+
+function buildHorizontalPolaroidTrack() {
+  const track = document.getElementById('horizontalPolaroidTrack');
+  if (!track || !images || images.length === 0) return;
+
+  track.innerHTML = '';
+  const fragment = document.createDocumentFragment();
+
+  images.forEach((filename, idx) => {
+    const card = document.createElement('div');
+    card.className = 'h-polaroid-card';
+    card.id = `h_polaroid_${idx}`;
+    card.dataset.idx = idx;
+
+    const tilt = TILTS[idx % TILTS.length];
+    card.style.transform = `rotate(${tilt}deg)`;
+
+    const msg = messages[filename] || '';
+    const imgStyle = getPhotoStyle(filename);
+
+    card.innerHTML = `
+      <div class="h-polaroid-tape"></div>
+      <div class="h-polaroid-img-wrap">
+        <img src="/images/${encodeURIComponent(filename)}" alt="Memory #${idx + 1}" loading="lazy" style="${imgStyle}" />
+      </div>
+      <div class="h-polaroid-caption">${escapeHtml(msg || '♡')}</div>
+      <div class="h-polaroid-num">#${idx + 1}</div>
+    `;
+
+    card.addEventListener('click', () => {
+      openPolaroidLightbox(filename, msg, idx);
+    });
+
+    fragment.appendChild(card);
+  });
+
+  track.appendChild(fragment);
+  horizontalGalleryBuilt = true;
+
+  const countEl = document.getElementById('hGalleryCount');
+  if (countEl) countEl.textContent = `${images.length} memories captured ♡`;
+
+  setupHorizontalTrackDrag(track);
+}
+
+function setupHorizontalTrackDrag(track) {
+  let isDown = false;
+  let startX = 0;
+  let scrollLeftStart = 0;
+  let hasMoved = false;
+
+  track.onmousedown = (e) => {
+    isDown = true;
+    hasMoved = false;
+    startX = e.pageX - track.offsetLeft;
+    scrollLeftStart = track.scrollLeft;
+  };
+
+  track.onmouseleave = () => { isDown = false; };
+  track.onmouseup = () => { isDown = false; };
+
+  track.onmousemove = (e) => {
+    if (!isDown) return;
+    const x = e.pageX - track.offsetLeft;
+    const walk = (x - startX) * 1.6;
+    if (Math.abs(walk) > 5) hasMoved = true;
+    track.scrollLeft = scrollLeftStart - walk;
+  };
+
+  // Convert vertical mouse wheel to horizontal track scroll smoothly
+  track.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    track.scrollLeft += e.deltaY * 1.5;
+  }, { passive: false });
+}
+
+function scrollHorizontalGallery(direction) {
+  const track = document.getElementById('horizontalPolaroidTrack');
+  if (!track) return;
+  const scrollAmount = window.innerWidth * 0.55 * direction;
+  track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+}
+
+function openHorizontalPolaroidGallery(skipFlyAnim = false) {
+  if (isHorizontalGalleryOpen) return;
+  isHorizontalGalleryOpen = true;
+
+  if (!horizontalGalleryBuilt) {
+    buildHorizontalPolaroidTrack();
+  }
+
+  const gallery = document.getElementById('horizontalPolaroidGallery');
+  if (!gallery) return;
+
+  if (skipFlyAnim) {
+    gallery.classList.add('active');
+    scrollToPage38Photos();
+    return;
+  }
+
+  // Animated flight: polaroids flying from the book into horizontal alignment
+  triggerPolaroidsFlyToHorizontal();
+}
+
+function closeHorizontalPolaroidGallery() {
+  const gallery = document.getElementById('horizontalPolaroidGallery');
+  if (gallery) {
+    gallery.classList.remove('active');
+  }
+  isHorizontalGalleryOpen = false;
+}
+
+function scrollToPage38Photos() {
+  const track = document.getElementById('horizontalPolaroidTrack');
+  if (!track) return;
+
+  // Page 38 in turn.js corresponds to content pageIndex 36
+  // Each content page has 2 images: 36 * 2 = 72
+  const targetIdx = Math.min(Math.max(0, 36 * IMAGES_PER_PAGE), images.length - 1);
+  const targetEl = document.getElementById(`h_polaroid_${targetIdx}`);
+
+  if (targetEl) {
+    setTimeout(() => {
+      const leftPos = targetEl.offsetLeft - (window.innerWidth / 2) + 130;
+      track.scrollTo({ left: Math.max(0, leftPos), behavior: 'smooth' });
+    }, 150);
+  }
+}
+
+function triggerPolaroidsFlyToHorizontal() {
+  playPaperFlutterSound();
+
+  const bookEl = document.getElementById('flipbook');
+  let startRect = { left: window.innerWidth * 0.3, top: window.innerHeight * 0.35, width: 300, height: 400 };
+
+  if (bookEl) {
+    const r = bookEl.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) {
+      startRect = r;
+    }
+  }
+
+  // Create 18 flying polaroid cards that lift off and fly across the viewport
+  const flyCount = 18;
+  const originX = startRect.left + startRect.width * 0.5;
+  const originY = startRect.top + startRect.height * 0.5;
+
+  // Pick sample photos starting around page 38
+  const baseImgIdx = Math.max(0, Math.min(72, images.length - flyCount));
+
+  for (let i = 0; i < flyCount; i++) {
+    const p = document.createElement('div');
+    p.className = 'flying-polaroid-particle';
+
+    const sampleImg = images[(baseImgIdx + i) % images.length];
+    p.innerHTML = `<img src="/images/${encodeURIComponent(sampleImg)}" alt="" />`;
+
+    document.body.appendChild(p);
+
+    // Initial position: center of book
+    const startX = originX - 85 + (Math.random() * 80 - 40);
+    const startY = originY - 110 + (Math.random() * 60 - 30);
+
+    // Mid flight arc: bursting out and lifting high
+    const midX = startX + (Math.random() * 400 - 200);
+    const midY = startY - (160 + Math.random() * 180);
+
+    // Destination: horizontal ribbon formation across screen center
+    const slotX = (window.innerWidth / (flyCount + 1)) * (i + 1) - 85;
+    const destY = window.innerHeight * 0.5 - 110 + (Math.sin(i) * 35);
+    const destTilt = TILTS[i % TILTS.length] * 2;
+
+    const animDuration = 950 + Math.random() * 350;
+
+    const anim = p.animate([
+      {
+        transform: `translate3d(${startX}px, ${startY}px, 0) scale(0.4) rotate(${Math.random() * 60 - 30}deg)`,
+        opacity: 0,
+        offset: 0
+      },
+      {
+        transform: `translate3d(${midX}px, ${midY}px, 0) scale(0.9) rotate(${Math.random() * 30 - 15}deg)`,
+        opacity: 1,
+        offset: 0.45
+      },
+      {
+        transform: `translate3d(${slotX}px, ${destY}px, 0) scale(1) rotate(${destTilt}deg)`,
+        opacity: 1,
+        offset: 0.92
+      },
+      {
+        transform: `translate3d(${slotX}px, ${destY}px, 0) scale(1) rotate(${destTilt}deg)`,
+        opacity: 0,
+        offset: 1
+      }
+    ], {
+      duration: animDuration,
+      easing: 'cubic-bezier(0.2, 0.8, 0.25, 1)',
+      fill: 'forwards'
+    });
+
+    anim.onfinish = () => p.remove();
+  }
+
+  // Right as the flying cards settle, reveal the real horizontal gallery
+  setTimeout(() => {
+    if (!horizontalGalleryBuilt) {
+      buildHorizontalPolaroidTrack();
+    }
+    const gallery = document.getElementById('horizontalPolaroidGallery');
+    if (gallery) {
+      gallery.classList.add('active');
+    }
+    scrollToPage38Photos();
+  }, 950);
+}
+
+// ─── Lightbox Modal ───────────────────────────────────────────
+function openPolaroidLightbox(filename, message, index) {
+  const modal = document.getElementById('polaroidLightboxModal');
+  const img = document.getElementById('lightboxImg');
+  const cap = document.getElementById('lightboxCaption');
+  if (!modal || !img) return;
+
+  img.src = `/images/${encodeURIComponent(filename)}`;
+  if (cap) {
+    cap.innerHTML = `
+      <div>${escapeHtml(message || 'Our beautiful memory ♡')}</div>
+      <div style="font-family:'Patrick Hand',sans-serif;font-size:14px;color:#999;margin-top:6px;">Photo #${index + 1} of ${images.length}</div>
+    `;
+  }
+  modal.classList.add('active');
+}
+
+function closePolaroidLightbox() {
+  const modal = document.getElementById('polaroidLightboxModal');
+  if (modal) modal.classList.remove('active');
+}
+
+// Global key handlers for horizontal gallery & lightbox
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closePolaroidLightbox();
+    closeHorizontalPolaroidGallery();
+    return;
+  }
+  if (isHorizontalGalleryOpen) {
+    if (e.key === 'ArrowRight') {
+      scrollHorizontalGallery(1);
+    } else if (e.key === 'ArrowLeft') {
+      scrollHorizontalGallery(-1);
+    }
+  }
+});
+
+window.triggerPolaroidsFlyToHorizontal = triggerPolaroidsFlyToHorizontal;
+window.openHorizontalPolaroidGallery = openHorizontalPolaroidGallery;
+window.closeHorizontalPolaroidGallery = closeHorizontalPolaroidGallery;
+
+// ─── Continuous In-Diary Audio & Spotify Integration ───────────
+const DIARY_PLAYLISTS = {
+  '7b5N4dAWOMSzFWh7CcSAtM': {
+    id: '7b5N4dAWOMSzFWh7CcSAtM',
+    name: 'Here Am I 🐇',
+    subtitle: 'Soft Acoustic Melodies',
+    audioSrc: '/audio/here_am_i_cozy.mp3',
+    spotifyUrl: 'https://open.spotify.com/playlist/7b5N4dAWOMSzFWh7CcSAtM?si=a9ac6f1d87fd45f5',
+    color: '#1db954'
+  },
+  '2ChSbQI52deHf3Lrrngt9j': {
+    id: '2ChSbQI52deHf3Lrrngt9j',
+    name: 'My Romance 💖',
+    subtitle: 'Romantic Piano & Strings',
+    audioSrc: '/audio/my_romance_piano.mp3',
+    spotifyUrl: 'https://open.spotify.com/playlist/2ChSbQI52deHf3Lrrngt9j?si=3391107b86c8410f',
+    color: '#e0607a'
+  }
+};
+
+let currentPlaylistId = '7b5N4dAWOMSzFWh7CcSAtM';
+let currentPlaylistName = 'Here Am I 🐇';
+let isMusicWidgetExpanded = true;
+let isSpotifyDrawerOpen = false;
+
+function formatAudioTime(seconds) {
+  if (isNaN(seconds) || seconds < 0) return '0:00';
+  const m = Math.floor(seconds / 60);
+  const s = Math.floor(seconds % 60);
+  return `${m}:${s < 10 ? '0' : ''}${s}`;
+}
+
+function showSongSelectionModal() {
+  const modal = document.getElementById('songSelectModal');
+  if (modal) {
+    modal.classList.add('visible');
+  }
+}
+
+function selectDiaryPlaylist(playlistId, playlistName) {
+  currentPlaylistId = playlistId;
+  currentPlaylistName = playlistName;
+  try { localStorage.setItem('diary_selected_playlist', playlistId); } catch(e) {}
+
+  // Play sweet bell chime
+  playBellChime();
+
+  // Start continuous audio playback
+  playContinuousDiaryAudio(playlistId);
+
+  // Dismiss modal smoothly
+  const modal = document.getElementById('songSelectModal');
+  if (modal) {
+    modal.classList.remove('visible');
+  }
+}
+
+function playContinuousDiaryAudio(playlistId) {
+  const audio = document.getElementById('diaryBgAudio');
+  const playlist = DIARY_PLAYLISTS[playlistId] || DIARY_PLAYLISTS['7b5N4dAWOMSzFWh7CcSAtM'];
+  if (!audio || !playlist) return;
+
+  // Set audio source if changed
+  const currentSrc = audio.getAttribute('src');
+  if (!currentSrc || !currentSrc.includes(playlist.audioSrc)) {
+    audio.src = playlist.audioSrc;
+    audio.load();
+  }
+
+  // Set initial volume
+  const volSlider = document.getElementById('musicVolSlider');
+  if (volSlider) {
+    audio.volume = parseFloat(volSlider.value) || 0.75;
+  }
+
+  // Play audio
+  audio.play().catch(err => {
+    console.warn('Audio play deferred until next interaction:', err);
+  });
+
+  // Update floating widget UI
+  updateMusicWidgetUI(playlist);
+
+  // On mobile screens (like Galaxy S10 Lite), collapse to pill by default so it doesn't cover the book
+  const isMobile = window.innerWidth < 768;
+  const widget = document.getElementById('floatingMusicWidget');
+  if (widget) {
+    widget.classList.remove('hidden');
+    if (isMobile) {
+      widget.classList.add('collapsed');
+      isMusicWidgetExpanded = false;
+    } else {
+      widget.classList.remove('collapsed');
+      isMusicWidgetExpanded = true;
+    }
+  }
+}
+
+function updateMusicWidgetUI(playlist) {
+  const playerTitle = document.getElementById('musicPlayerTitle');
+  const pillLabel = document.getElementById('musicPillLabel');
+  const trackSub = document.getElementById('musicTrackSub');
+  const spotifyBtn = document.getElementById('musicOpenSpotifyBtn');
+
+  if (playerTitle) playerTitle.textContent = playlist.name;
+  if (pillLabel) pillLabel.textContent = `🎵 ${playlist.name}`;
+  if (trackSub) trackSub.textContent = playlist.subtitle;
+  if (spotifyBtn) spotifyBtn.href = playlist.spotifyUrl;
+
+  // If Spotify drawer is open, reload iframe with selected playlist
+  if (isSpotifyDrawerOpen) {
+    loadSpotifyIframe(playlist.id);
+  }
+}
+
+function toggleAudioPlayback() {
+  const audio = document.getElementById('diaryBgAudio');
+  if (!audio) return;
+
+  if (audio.paused) {
+    if (!audio.src) {
+      playContinuousDiaryAudio(currentPlaylistId);
+    } else {
+      audio.play().catch(() => {});
+    }
+  } else {
+    audio.pause();
+  }
+}
+
+function seekAudioScrubber(e) {
+  const audio = document.getElementById('diaryBgAudio');
+  const scrubber = document.getElementById('musicScrubber');
+  if (!audio || !scrubber || !audio.duration) return;
+
+  const rect = scrubber.getBoundingClientRect();
+  const clickX = Math.max(0, Math.min(e.clientX - rect.left, rect.width));
+  const ratio = clickX / rect.width;
+  audio.currentTime = ratio * audio.duration;
+}
+
+function setAudioVolume(val) {
+  const audio = document.getElementById('diaryBgAudio');
+  if (audio) {
+    audio.volume = parseFloat(val);
+    if (audio.muted && audio.volume > 0) {
+      audio.muted = false;
+    }
+    updateMuteBtnIcon();
+  }
+}
+
+function toggleAudioMute() {
+  const audio = document.getElementById('diaryBgAudio');
+  if (audio) {
+    audio.muted = !audio.muted;
+    updateMuteBtnIcon();
+  }
+}
+
+function updateMuteBtnIcon() {
+  const audio = document.getElementById('diaryBgAudio');
+  const muteBtn = document.getElementById('musicMuteBtn');
+  if (!audio || !muteBtn) return;
+  muteBtn.textContent = (audio.muted || audio.volume === 0) ? '🔇' : '🔊';
+}
+
+function toggleMusicWidget() {
+  const widget = document.getElementById('floatingMusicWidget');
+  if (!widget) return;
+
+  // If audio is not yet loaded, start playing current playlist
+  const audio = document.getElementById('diaryBgAudio');
+  if (audio && !audio.src) {
+    playContinuousDiaryAudio(currentPlaylistId);
+    return;
+  }
+
+  widget.classList.toggle('collapsed');
+  isMusicWidgetExpanded = !widget.classList.contains('collapsed');
+}
+
+function switchBetweenPlaylists() {
+  if (currentPlaylistId === '7b5N4dAWOMSzFWh7CcSAtM') {
+    selectDiaryPlaylist('2ChSbQI52deHf3Lrrngt9j', 'My Romance 💖');
+  } else {
+    selectDiaryPlaylist('7b5N4dAWOMSzFWh7CcSAtM', 'Here Am I 🐇');
+  }
+}
+
+function toggleSpotifyEmbedDrawer() {
+  const drawer = document.getElementById('musicIframeWrap');
+  const arrow = document.getElementById('embedToggleArrow');
+  if (!drawer) return;
+
+  isSpotifyDrawerOpen = !isSpotifyDrawerOpen;
+  if (isSpotifyDrawerOpen) {
+    drawer.style.display = 'block';
+    if (arrow) arrow.textContent = '▴';
+    loadSpotifyIframe(currentPlaylistId);
+  } else {
+    drawer.style.display = 'none';
+    if (arrow) arrow.textContent = '▾';
+  }
+}
+
+function loadSpotifyIframe(playlistId) {
+  const wrap = document.getElementById('musicIframeWrap');
+  if (!wrap) return;
+
+  wrap.innerHTML = `
+    <iframe style="border-radius:12px;" 
+      src="https://open.spotify.com/embed/playlist/${playlistId}?utm_source=generator&theme=0" 
+      width="100%" height="152" frameBorder="0" 
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+      loading="lazy">
+    </iframe>
+  `;
+}
+
+function skipSongSelection() {
+  const modal = document.getElementById('songSelectModal');
+  if (modal) {
+    modal.classList.remove('visible');
+  }
+
+  // Show floating widget in collapsed pill mode
+  const widget = document.getElementById('floatingMusicWidget');
+  if (widget) {
+    widget.classList.remove('hidden');
+    widget.classList.add('collapsed');
+    const label = document.getElementById('musicPillLabel');
+    if (label) label.textContent = '🎵 Pick a Song';
+  }
+}
+
+// Attach audio event listeners for time scrubber, play/pause states, and equalizer
+(function setupContinuousAudioEvents() {
+  const audio = document.getElementById('diaryBgAudio');
+  if (!audio) return;
+
+  audio.addEventListener('timeupdate', () => {
+    const curTime = document.getElementById('musicTimeCurrent');
+    const durTime = document.getElementById('musicTimeDuration');
+    const bar = document.getElementById('musicScrubberBar');
+
+    if (curTime) curTime.textContent = formatAudioTime(audio.currentTime);
+    if (durTime && audio.duration) durTime.textContent = formatAudioTime(audio.duration);
+
+    if (bar && audio.duration) {
+      const pct = (audio.currentTime / audio.duration) * 100;
+      bar.style.width = `${pct}%`;
+    }
+  });
+
+  audio.addEventListener('play', () => {
+    const btn = document.getElementById('musicPlayPauseBtn');
+    if (btn) btn.textContent = '⏸';
+
+    const pillEq = document.getElementById('musicPillEq');
+    const headerEq = document.getElementById('musicHeaderEq');
+    if (pillEq) pillEq.classList.remove('paused');
+    if (headerEq) headerEq.classList.remove('paused');
+
+    const badge = document.getElementById('musicLiveBadge');
+    if (badge) badge.textContent = '● Continuous Diary Audio';
+  });
+
+  audio.addEventListener('pause', () => {
+    const btn = document.getElementById('musicPlayPauseBtn');
+    if (btn) btn.textContent = '▶';
+
+    const pillEq = document.getElementById('musicPillEq');
+    const headerEq = document.getElementById('musicHeaderEq');
+    if (pillEq) pillEq.classList.add('paused');
+    if (headerEq) headerEq.classList.add('paused');
+
+    const badge = document.getElementById('musicLiveBadge');
+    if (badge) badge.textContent = '⏸ Paused';
+  });
+
+  audio.addEventListener('ended', () => {
+    // Loop smoothly
+    audio.currentTime = 0;
+    audio.play().catch(() => {});
+  });
+})();
+
+window.showSongSelectionModal = showSongSelectionModal;
+window.selectDiaryPlaylist = selectDiaryPlaylist;
+window.skipSongSelection = skipSongSelection;
+window.toggleMusicWidget = toggleMusicWidget;
+window.switchBetweenPlaylists = switchBetweenPlaylists;
+window.toggleAudioPlayback = toggleAudioPlayback;
+window.seekAudioScrubber = seekAudioScrubber;
+window.setAudioVolume = setAudioVolume;
+window.toggleAudioMute = toggleAudioMute;
+window.toggleSpotifyEmbedDrawer = toggleSpotifyEmbedDrawer;
+
+// Start the diary
+initDiary();
+</script>
+</body>
+</html>

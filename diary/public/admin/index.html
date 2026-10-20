@@ -1,0 +1,4683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diary Editor ✏️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Reenie+Beanie&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fonts/font.css">
+  <style>
+    :root {
+      --cream: #fffef9;
+      --warm: #f5ede0;
+      --pink: #e0607a;
+      --pink-light: #f9dde4;
+      --brown: #7a4f35;
+      --text: #3a3028;
+      --muted: #9a8878;
+      --shadow: rgba(80, 40, 20, 0.12);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--warm);
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+    }
+
+    /* ─── Header ─── */
+    header {
+      background: #fff;
+      border-bottom: 2px solid var(--pink-light);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px var(--shadow);
+    }
+
+    .header-title {
+      font-family: 'Reenie Beanie', cursive;
+      font-size: 30px;
+      color: var(--pink);
+      letter-spacing: 2px;
+    }
+
+    .header-stats {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .stat-chip {
+      background: var(--pink-light);
+      color: var(--pink);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    /* ─── Main layout ─── */
+    .app-layout {
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      height: calc(100vh - 69px);
+    }
+
+    /* ─── Left panel: image + message editor ─── */
+    .editor-panel {
+      padding: 32px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow-y: auto;
+      align-items: center;
+    }
+
+    /* Navigation strip */
+    .nav-strip {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .nav-btn {
+      background: #fff;
+      border: 2px solid var(--pink-light);
+      color: var(--pink);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-btn:hover {
+      background: var(--pink);
+      color: #fff;
+      border-color: var(--pink);
+    }
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .nav-counter {
+      flex: 1;
+      text-align: center;
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      color: var(--brown);
+    }
+
+    /* ─── Polaroid preview ─── */
+    .polaroid-preview {
+      background: #fff;
+      padding: 14px 14px 4px 14px;
+      box-shadow:
+        0 6px 24px var(--shadow),
+        0 1px 4px rgba(0,0,0,0.08);
+      transform: rotate(-1deg);
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+    }
+
+    /* Tape on preview */
+    .tape-preview {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 60px;
+      height: 22px;
+      background: rgba(255, 200, 100, 0.55);
+      border-radius: 3px;
+    }
+
+    .polaroid-preview .img-crop {
+      width: 100%;
+      /* Real Polaroid frame ratio — image area is taller than wide */
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #f0ece8;
+      position: relative;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      transition: aspect-ratio 0.12s ease;
+    }
+    .polaroid-preview .img-crop:active {
+      cursor: grabbing;
+    }
+
+    .polaroid-preview .img-crop.dragging {
+      cursor: grabbing;
+    }
+
+    .ratio-presets-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .preset-btn {
+      background: #fdfaf7;
+      border: 1px solid #ebdcd5;
+      color: var(--brown);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .preset-btn:hover {
+      background: #f8e8ec;
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+    .preset-btn.active {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #fff;
+    }
+
+    .crop-overlay-hint {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(25, 18, 14, 0.72);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 10;
+      white-space: nowrap;
+    }
+    .img-crop:hover .crop-overlay-hint {
+      opacity: 0.85;
+    }
+
+    .polaroid-preview .img-crop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+      transform-origin: center center;
+      pointer-events: none;
+    }
+
+    /* ─── Adjust / Framing Panel ─── */
+    .adjust-panel {
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px 20px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 4px 16px var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .adjust-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #f2ebe4;
+      padding-bottom: 8px;
+    }
+
+    .adjust-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brown);
+    }
+
+    .adjust-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f0e6e0;
+      color: #776;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .adjust-badge.modified {
+      background: #ffe3e8;
+      color: var(--pink);
+    }
+
+    .reset-link-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      cursor: pointer;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: all 0.15s;
+    }
+    .reset-link-btn:hover {
+      background: #fdf1f2;
+      color: var(--pink);
+    }
+
+    .delete-photo-btn {
+      background: none;
+      border: 1px solid #f9ccd4;
+      color: #df3b57;
+      font-size: 11px;
+      cursor: pointer;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      transition: all 0.15s;
+    }
+    .delete-photo-btn:hover {
+      background: #df3b57;
+      color: #fff;
+      border-color: #df3b57;
+    }
+
+    .nav-del-btn {
+      background: #fff;
+      border: 2px solid #f9ccd4;
+      color: #df3b57;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s;
+      margin-left: 6px;
+    }
+    .nav-del-btn:hover {
+      background: #df3b57;
+      color: #fff;
+      border-color: #df3b57;
+      transform: scale(1.06);
+    }
+
+    .del-secondary-btn {
+      background: none;
+      border: none;
+      color: #df3b57;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 500;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+      padding: 4px;
+    }
+    .del-secondary-btn:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #665;
+    }
+
+    .control-val {
+      font-size: 11px;
+      font-family: monospace;
+      color: var(--pink);
+      font-weight: 700;
+    }
+
+    .slider-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--pink-light);
+      background: var(--cream);
+      color: var(--brown);
+      font-size: 14px;
+      line-height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+    .step-btn:hover {
+      background: var(--pink);
+      color: #fff;
+      border-color: var(--pink);
+    }
+
+    .control-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 6px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: #f0e6e0;
+      border-radius: 3px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--pink);
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      transition: transform 0.1s;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    .adjust-footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #f0e6e0;
+    }
+
+    .fit-toggle-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .fit-btn {
+      border: 1px solid var(--pink-light);
+      background: var(--cream);
+      color: var(--brown);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .fit-btn.active {
+      background: var(--pink);
+      color: #fff;
+      border-color: var(--pink);
+    }
+
+    .rotate-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rotate-btn {
+      border: 1px solid var(--pink-light);
+      background: var(--cream);
+      color: var(--brown);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .rotate-btn:hover {
+      background: var(--pink-light);
+    }
+
+    /* Caption preview inside polaroid */
+    .caption-preview {
+      font-family: 'PahiHandwritten', 'Caveat', cursive;
+      font-size: 21px;
+      color: #3d2920;
+      text-align: center;
+      padding: 10px 8px 14px;
+      min-height: 52px;
+      line-height: 1.35;
+      white-space: pre-wrap;
+      word-break: break-word;
+      letter-spacing: 0.3px;
+    }
+    .caption-preview.placeholder {
+      color: #ccc;
+      font-style: italic;
+    }
+
+    /* ─── Message textarea area ─── */
+    .message-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 4px 16px var(--shadow);
+    }
+
+    .message-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      border: 2px solid var(--pink-light);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: 'PahiHandwritten', 'Caveat', cursive;
+      font-size: 22px;
+      letter-spacing: 0.4px;
+      color: var(--text);
+      resize: vertical;
+      outline: none;
+      line-height: 1.4;
+      transition: border-color 0.2s;
+      background: var(--cream);
+    }
+
+    textarea:focus {
+      border-color: var(--pink);
+    }
+
+    textarea::placeholder {
+      color: #ccc;
+      font-style: italic;
+    }
+
+    .char-count {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right;
+      margin-top: 6px;
+    }
+
+    /* ─── Save button ─── */
+    .save-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--pink);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 14px;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+    }
+    .save-btn:hover {
+      background: #cc4d66;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(224, 96, 122, 0.35);
+    }
+    .save-btn.saved {
+      background: #27ae60;
+    }
+
+    /* ─── Right panel: thumbnail gallery ─── */
+    .gallery-panel {
+      background: #fff;
+      border-left: 2px solid var(--pink-light);
+      overflow-y: auto;
+      padding: 20px 16px;
+    }
+
+    .gallery-title {
+      font-family: 'Reenie Beanie', cursive;
+      font-size: 22px;
+      color: var(--brown);
+      margin-bottom: 16px;
+      padding-left: 4px;
+    }
+
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .thumb-item {
+      position: relative;
+      cursor: pointer;
+      border-radius: 6px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      border: 2.5px solid transparent;
+      transition: all 0.18s;
+    }
+    .thumb-item:hover {
+      border-color: var(--pink-light);
+      transform: scale(1.04);
+    }
+    .thumb-item.active {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 2px rgba(224, 96, 122, 0.3);
+    }
+    .thumb-item.has-message::after {
+      content: '✓';
+      position: absolute;
+      bottom: 3px;
+      right: 3px;
+      background: #27ae60;
+      color: #fff;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      font-size: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      line-height: 14px;
+      text-align: center;
+    }
+    .thumb-item.has-adjust::before {
+      content: '📐';
+      position: absolute;
+      top: 2px;
+      right: 3px;
+      font-size: 9px;
+      z-index: 2;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.7));
+    }
+
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-num {
+      position: absolute;
+      top: 2px;
+      left: 4px;
+      font-size: 9px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.9);
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    /* ─── Toast notification ─── */
+    #toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #27ae60;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 999;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ─── Keyboard shortcut indicators ─── */
+    .shortcuts-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #fff;
+      border: 1.5px solid var(--pink-light);
+      border-radius: 999px;
+      padding: 6px 14px;
+      box-shadow: 0 2px 8px var(--shadow);
+      font-size: 11px;
+      color: var(--brown);
+      max-width: 500px;
+      width: 100%;
+    }
+    .shortcut-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    kbd {
+      background: #fff5f7;
+      border: 1px solid #eabac3;
+      border-bottom: 2px solid #cf8897;
+      border-radius: 4px;
+      padding: 2px 5px;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--pink);
+      line-height: 1;
+      display: inline-block;
+    }
+    .btn-kbd {
+      margin-left: 8px;
+      background: rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.5);
+      border-bottom: 2px solid rgba(0,0,0,0.18);
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 7px;
+    }
+
+    /* ─── Header Scratch Studio Button ─── */
+    .header-scratch-btn {
+      background: linear-gradient(135deg, #fff0f3 0%, #ffe3ea 100%);
+      border: 1.5px solid var(--pink);
+      color: var(--pink);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(224, 96, 122, 0.15);
+    }
+    .header-scratch-btn:hover {
+      background: var(--pink);
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(224, 96, 122, 0.28);
+    }
+    .thumb-item.scratch-thumb {
+      background: linear-gradient(135deg, #fff2f5, #ffd9e2);
+      border: 2px dashed #e0607a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2px;
+      cursor: pointer;
+    }
+    .thumb-item.scratch-thumb:hover {
+      transform: scale(1.08);
+      background: #ffe3ea;
+    }
+
+    /* ─── Scratch Studio Modal ─── */
+    .scratch-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(40, 20, 15, 0.75);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .scratch-modal-box {
+      background: #fdfaf7;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 1080px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      border: 2px solid #f2d5dd;
+    }
+    .scratch-modal-header {
+      padding: 16px 24px;
+      background: #fff;
+      border-bottom: 1.5px solid #f0d6de;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .scratch-modal-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .scratch-modal-title span {
+      font-size: 28px;
+    }
+    .scratch-modal-title h3 {
+      font-size: 18px;
+      color: #7a4f35;
+      font-weight: 700;
+      margin: 0;
+    }
+    .scratch-modal-title p {
+      font-size: 12px;
+      color: #9a8878;
+      margin: 2px 0 0 0;
+    }
+    .scratch-modal-close {
+      background: #f8ebeb;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 16px;
+      color: #777;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    .scratch-modal-close:hover {
+      background: #e0607a;
+      color: #fff;
+    }
+    .scratch-modal-body {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      overflow-y: auto;
+      flex: 1;
+      padding: 24px;
+      gap: 24px;
+    }
+    .scratch-editor-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .scratch-section-card {
+      background: #fff;
+      border-radius: 12px;
+      border: 1.5px solid #ebdcd5;
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(80, 40, 20, 0.04);
+    }
+    .scratch-section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .scratch-section-title h4 {
+      font-size: 15px;
+      color: #7a4f35;
+      font-weight: 700;
+      margin: 0;
+    }
+    .scratch-section-desc {
+      font-size: 12px;
+      color: #9a8878;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .scratch-textarea {
+      width: 100%;
+      border: 1.5px solid #e0cdcd;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: 'Caveat', cursive;
+      font-size: 20px;
+      line-height: 30px;
+      color: #332218;
+      resize: vertical;
+      background: #fffefb;
+      transition: border-color 0.2s;
+    }
+    .scratch-textarea:focus {
+      outline: none;
+      border-color: #e0607a;
+      box-shadow: 0 0 0 3px rgba(224, 96, 122, 0.12);
+    }
+    .scratch-presets-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .scratch-preset-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9a8878;
+    }
+    .scratch-preset-chip {
+      background: #fcf4f6;
+      border: 1px solid #f2cad3;
+      color: #b33951;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .scratch-preset-chip:hover {
+      background: #e0607a;
+      color: #fff;
+    }
+    .scratch-input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #5a4537;
+      margin-bottom: 5px;
+    }
+    .scratch-text-input {
+      width: 100%;
+      border: 1.5px solid #e0cdcd;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: #332218;
+      background: #fffefb;
+    }
+    .scratch-text-input:focus {
+      outline: none;
+      border-color: #e0607a;
+      box-shadow: 0 0 0 3px rgba(224, 96, 122, 0.12);
+    }
+    .foil-theme-picker {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .foil-opt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #4a3528;
+      cursor: pointer;
+    }
+    .foil-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.15);
+      display: inline-block;
+    }
+    .foil-swatch.rosegold { background: linear-gradient(135deg, #e5b887, #e098a5); }
+    .foil-swatch.silver { background: linear-gradient(135deg, #ffffff, #9e9e9e); }
+    .foil-swatch.lavender { background: linear-gradient(135deg, #c3aed6, #6b4c9a); }
+
+    .scratch-chosen-image-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #faf4ef;
+      border: 1.5px solid #ebdcd5;
+      padding: 10px 14px;
+      border-radius: 10px;
+    }
+    .chosen-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1.5px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      flex-shrink: 0;
+    }
+    .chosen-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .chosen-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: #3a2e28;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-bottom: 6px;
+    }
+    .chosen-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-picker {
+      background: #fff;
+      border: 1.5px solid #e0cdcd;
+      color: #7a4f35;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+    }
+    .btn-picker:hover {
+      background: #e0607a;
+      color: #fff;
+      border-color: #e0607a;
+    }
+    .scratch-framing-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #ebdcd5;
+    }
+    .scratch-control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .scratch-control-row .ctrl-name {
+      font-size: 11px;
+      color: #777;
+    }
+    .scratch-control-row .ctrl-val {
+      font-size: 10px;
+      color: #e0607a;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Right column in modal */
+    .scratch-preview-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #fff;
+      border: 1.5px solid #ebdcd5;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .scratch-preview-title {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: #7a4f35;
+    }
+    .scratch-preview-subtitle {
+      width: 100%;
+      font-size: 11px;
+      color: #9a8878;
+      margin: 4px 0 16px 0;
+    }
+    .btn-reset-test {
+      background: #fcf4f6;
+      border: 1px solid #f2cad3;
+      color: #b33951;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .btn-reset-test:hover {
+      background: #e0607a;
+      color: #fff;
+    }
+
+    .modal-polaroid-preview {
+      background: #fff;
+      padding: 12px 12px 14px 12px;
+      box-shadow: 0 10px 28px rgba(60, 30, 10, 0.18), 0 2px 6px rgba(0,0,0,0.06);
+      border-radius: 4px;
+      width: 290px;
+      position: relative;
+      margin: 0 auto 18px auto;
+      border: 1px solid #f4e8e8;
+    }
+    .modal-card-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1deg);
+      width: 58px;
+      height: 20px;
+      background: rgba(255, 215, 120, 0.7);
+      border-radius: 2px;
+      z-index: 10;
+    }
+    .modal-preview-heading {
+      font-family: 'Reenie Beanie', cursive;
+      font-size: 20px;
+      color: #7a4f35;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .modal-scratch-window {
+      width: 266px;
+      height: 300px;
+      position: relative;
+      overflow: hidden;
+      background: #eee;
+      border-radius: 2px;
+      margin: 0 auto;
+    }
+    .modal-scratch-window img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+    .modal-scratch-window canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+      z-index: 5;
+      transition: opacity 0.5s ease;
+    }
+    .modal-preview-caption {
+      margin-top: 8px;
+      font-family: 'Caveat', cursive;
+      font-size: 18px;
+      color: #3a2e28;
+      text-align: center;
+      min-height: 24px;
+    }
+
+    .scratch-save-actions-bar {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .btn-scratch-save {
+      background: var(--pink);
+      color: #fff;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(224, 96, 122, 0.3);
+      width: 100%;
+    }
+    .btn-scratch-save:hover {
+      background: #c94d65;
+      transform: translateY(-1px);
+    }
+    .btn-scratch-preview-link {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      color: var(--pink);
+      background: #fdf2f4;
+      border: 1.5px solid #f2cad3;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px;
+      border-radius: 8px;
+      transition: all 0.15s;
+    }
+    .btn-scratch-preview-link:hover {
+      background: #e0607a;
+      color: #fff;
+    }
+
+    /* Photo Picker Modal */
+    .photo-picker-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+    .photo-picker-box {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 800px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .photo-picker-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .photo-picker-header h4 {
+      font-size: 15px;
+      color: #333;
+      margin: 0;
+      white-space: nowrap;
+    }
+    .picker-search-input {
+      flex: 1;
+      padding: 6px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+    .picker-close {
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      color: #888;
+    }
+    .photo-picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 8px;
+      padding: 16px;
+      overflow-y: auto;
+      max-height: calc(85vh - 70px);
+    }
+    .picker-item {
+      aspect-ratio: 1;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .picker-item:hover {
+      border-color: var(--pink);
+      transform: scale(1.05);
+    }
+    .picker-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ─── Mode Switcher Tabs in Header ─── */
+    .header-mode-tabs {
+      display: flex;
+      align-items: center;
+      background: #fdf5f7;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1.5px solid var(--pink-light);
+      gap: 4px;
+    }
+    .mode-tab-btn {
+      background: none;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brown);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mode-tab-btn:hover {
+      color: var(--pink);
+      background: rgba(224, 96, 122, 0.08);
+    }
+    .mode-tab-btn.active {
+      background: var(--pink);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(224, 96, 122, 0.35);
+    }
+    .jump-to-lines-btn {
+      background: #fff0f3;
+      border: 1.5px solid var(--pink);
+      color: var(--pink);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .jump-to-lines-btn:hover {
+      background: var(--pink);
+      color: #fff;
+    }
+
+    /* ─── Lines Studio Layout ─── */
+    .lines-studio-layout {
+      display: grid;
+      grid-template-columns: 1fr 540px;
+      height: calc(100vh - 69px);
+      background: var(--warm);
+      overflow: hidden;
+    }
+
+    /* Left: Writer's Suite Column */
+    .lines-editor-column {
+      padding: 24px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+    }
+
+    .lines-page-nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      padding: 10px 18px;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px var(--shadow);
+      position: relative;
+    }
+
+    .lines-nav-btn {
+      background: #fdf5f7;
+      border: 1.5px solid var(--pink-light);
+      color: var(--pink);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .lines-nav-btn:hover {
+      background: var(--pink);
+      color: #fff;
+      border-color: var(--pink);
+    }
+
+    .lines-page-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 140px;
+    }
+    .lines-page-number {
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--brown);
+      line-height: 1.1;
+    }
+    .lines-spread-badge {
+      font-size: 10px;
+      color: var(--pink);
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .lines-jump-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 8px;
+      padding-left: 12px;
+      border-left: 1px solid #eee;
+    }
+    .lines-jump-box input {
+      width: 52px;
+      padding: 4px 6px;
+      border: 1px solid #e0cdcd;
+      border-radius: 6px;
+      font-size: 12px;
+      text-align: center;
+      outline: none;
+    }
+    .lines-small-btn {
+      background: #fff0f3;
+      border: 1px solid var(--pink-light);
+      color: var(--pink);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .lines-small-btn:hover {
+      background: var(--pink);
+      color: #fff;
+    }
+
+    .lines-search-box {
+      flex: 1;
+      position: relative;
+      margin-left: auto;
+    }
+    .lines-search-box input {
+      width: 100%;
+      padding: 7px 12px;
+      border: 1.5px solid var(--pink-light);
+      border-radius: 999px;
+      font-size: 12px;
+      outline: none;
+      background: var(--cream);
+    }
+    .lines-search-box input:focus {
+      border-color: var(--pink);
+      background: #fff;
+    }
+    .lines-search-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      max-height: 240px;
+      overflow-y: auto;
+      z-index: 100;
+      border: 1px solid #ebdcd5;
+    }
+    .search-result-item {
+      padding: 8px 12px;
+      border-bottom: 1px solid #f6f0ec;
+      cursor: pointer;
+      font-size: 11px;
+      transition: background 0.12s;
+    }
+    .search-result-item:hover {
+      background: #fff0f3;
+    }
+    .search-res-date {
+      font-weight: 700;
+      color: var(--pink);
+    }
+    .search-res-text {
+      color: #666;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    /* Page Photos Bar */
+    .lines-page-photos-bar {
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px 18px;
+      box-shadow: 0 2px 10px var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .lines-page-photos-bar .bar-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brown);
+      white-space: nowrap;
+    }
+    .page-photos-list {
+      display: flex;
+      gap: 14px;
+      flex: 1;
+      overflow-x: auto;
+    }
+    .page-photo-mini-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fdfaf7;
+      border: 1px solid #ebdcd5;
+      padding: 6px 10px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .page-photo-mini-card img {
+      width: 44px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+    }
+    .photo-mini-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .photo-mini-name {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text);
+      max-width: 140px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .photo-mini-note {
+      font-family: 'Caveat', cursive;
+      font-size: 13px;
+      color: var(--pink);
+      max-width: 140px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn-crop-jump {
+      background: none;
+      border: 1px solid #ebdcd5;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      color: var(--brown);
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .btn-crop-jump:hover {
+      background: var(--pink);
+      color: #fff;
+      border-color: var(--pink);
+    }
+
+    /* Sections */
+    .lines-section-box {
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: 0 2px 10px var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .lines-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .box-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brown);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .quick-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .chip-btn {
+      background: #fdf5f7;
+      border: 1px solid var(--pink-light);
+      color: var(--pink);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip-btn:hover {
+      background: var(--pink);
+      color: #fff;
+    }
+    .lines-date-input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1.5px solid var(--pink-light);
+      border-radius: 8px;
+      font-family: 'Patrick Hand', 'Caveat', cursive;
+      font-size: 17px;
+      color: #9d3f58;
+      font-weight: 600;
+      letter-spacing: 1px;
+      outline: none;
+      background: var(--cream);
+    }
+    .lines-date-input:focus {
+      border-color: var(--pink);
+      background: #fff;
+    }
+
+    /* Formatting Palette */
+    .formatting-palette {
+      gap: 12px;
+    }
+    .palette-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .palette-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      min-width: 95px;
+    }
+    .font-toggle-group {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      flex: 1;
+    }
+    .font-opt-btn {
+      background: #fdfaf7;
+      border: 1.5px solid #ebdcd5;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .font-opt-btn:hover {
+      border-color: var(--pink);
+      background: #fff5f7;
+    }
+    .font-opt-btn.active {
+      background: #fff0f3;
+      border-color: var(--pink);
+      box-shadow: 0 0 0 2px rgba(224, 96, 122, 0.25);
+    }
+    .font-opt-btn .font-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brown);
+      line-height: 1.2;
+    }
+    .font-opt-btn .font-sub {
+      font-size: 9px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .palette-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.2fr;
+      gap: 14px;
+      padding: 10px 0;
+      border-top: 1px dashed #eee;
+      border-bottom: 1px dashed #eee;
+    }
+    .palette-control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ctrl-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #666;
+      font-weight: 600;
+    }
+    .val-badge {
+      font-size: 10px;
+      color: var(--pink);
+      font-weight: 700;
+      background: #fff0f3;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .snap-buttons {
+      display: flex;
+      gap: 6px;
+    }
+    .snap-btn {
+      flex: 1;
+      background: #fdfaf7;
+      border: 1px solid #ebdcd5;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--brown);
+      padding: 4px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .snap-btn.active {
+      background: var(--pink);
+      color: #fff;
+      border-color: var(--pink);
+    }
+
+    .ink-swatches {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ink-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      position: relative;
+    }
+    .ink-btn:hover {
+      transform: scale(1.15);
+    }
+    .ink-btn.active::after {
+      content: '✓';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 12px;
+      font-weight: bold;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+    }
+
+    .symbol-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .symbol-btn {
+      background: #fdf5f7;
+      border: 1px solid var(--pink-light);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: var(--brown);
+    }
+    .symbol-btn:hover {
+      background: var(--pink);
+      color: #fff;
+      border-color: var(--pink);
+    }
+
+    /* Ruled Writing Area */
+    .writing-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 280px;
+    }
+    .line-capacity-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f5eee8;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .ruled-textarea-container {
+      flex: 1;
+      display: flex;
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid var(--pink-light);
+      background: #fffef9;
+      /* 40px ruled lines background inside textarea! */
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 39px,
+        rgba(180, 210, 240, 0.4) 39px,
+        rgba(180, 210, 240, 0.4) 40px
+      );
+    }
+    .ruled-textarea {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      padding: 12px 18px;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-family: 'PahiHandwritten', 'Caveat', cursive;
+      font-size: 20px;
+      line-height: 40px; /* Snaps writing to ruled background! */
+      color: #2c2420;
+      resize: none;
+      letter-spacing: 0.35px;
+      white-space: pre-wrap;
+    }
+    .ruled-textarea:focus {
+      outline: none;
+    }
+    .writing-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #f2ebe4;
+    }
+    .meta-stats {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .writing-action-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-line-clear, .btn-line-reset {
+      background: none;
+      border: 1px solid #e0cdcd;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brown);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-line-clear:hover {
+      background: #fdf1f2;
+      color: var(--pink);
+      border-color: var(--pink);
+    }
+    .btn-line-reset:hover {
+      background: #fdf6ec;
+      color: #b45309;
+      border-color: #f59e0b;
+    }
+    .btn-line-save {
+      background: var(--pink);
+      color: #fff;
+      border: none;
+      padding: 7px 18px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s;
+      box-shadow: 0 2px 8px rgba(224, 96, 122, 0.3);
+    }
+    .btn-line-save:hover {
+      background: #cc4d66;
+      transform: translateY(-1px);
+    }
+    .lines-overflow-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fff0f3;
+      border: 1.5px solid var(--pink);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 11px;
+      color: #9d174d;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    .btn-flow-next {
+      background: var(--pink);
+      color: #fff;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .btn-flow-next:hover {
+      background: #be185d;
+      transform: scale(1.02);
+    }
+    .btn-paste-flow {
+      background: #fff0f3;
+      border: 1.5px solid var(--pink);
+      color: var(--pink);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .btn-paste-flow:hover {
+      background: var(--pink);
+      color: #fff;
+    }
+
+    /* Right: WYSIWYG Diary Preview Column */
+    .lines-preview-column {
+      background: #2c1810;
+      background-image: radial-gradient(ellipse at top, #3d1f10 0%, #1a0d06 100%);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      align-items: center;
+    }
+    .preview-column-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: rgba(255, 230, 200, 0.9);
+    }
+    .preview-column-header h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .preview-column-header p {
+      font-size: 11px;
+      color: rgba(255, 210, 180, 0.6);
+      margin: 2px 0 0 0;
+    }
+    .open-diary-live-btn {
+      background: rgba(255, 200, 150, 0.2);
+      border: 1px solid rgba(255, 200, 150, 0.4);
+      color: #fff;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      transition: all 0.15s;
+    }
+    .open-diary-live-btn:hover {
+      background: var(--pink);
+      border-color: var(--pink);
+    }
+
+    /* Mockup Page */
+    .notebook-mockup-wrapper {
+      perspective: 1200px;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+    .mockup-page {
+      background: #fffef9;
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 39px,
+        rgba(180, 210, 240, 0.28) 39px,
+        rgba(180, 210, 240, 0.28) 40px
+      );
+      width: 440px;
+      height: 598px; /* scale ~88% of 500x680 */
+      border-radius: 4px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+      padding: 20px 18px 12px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mockup-page.left::before {
+      content: '';
+      position: absolute;
+      left: 48px;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      background: rgba(220, 100, 100, 0.35);
+      z-index: 1;
+    }
+    .mockup-page.left::after, .mockup-page.right::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 8px;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 34px,
+        rgba(0,0,0,0.1) 34px,
+        rgba(0,0,0,0.1) 44px
+      );
+    }
+    .mockup-page.left::after { right: 0; }
+    .mockup-page.right::after { left: 0; }
+
+    .mockup-header {
+      font-family: 'Reenie Beanie', cursive;
+      font-size: 24px;
+      color: #555;
+      text-align: center;
+      letter-spacing: 3px;
+      opacity: 0.8;
+      height: 24px;
+    }
+    .mockup-header .heart { color: #e0607a; }
+
+    .mockup-polaroids-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      flex-shrink: 0;
+      align-items: start;
+    }
+    .mockup-polaroid-item {
+      background: #fff;
+      padding: 6px 6px 0 6px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+      position: relative;
+    }
+    .mockup-tape {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1deg);
+      width: 44px;
+      height: 14px;
+      background: rgba(255, 215, 120, 0.7);
+      border-radius: 2px;
+      z-index: 5;
+    }
+    .mockup-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #eee;
+    }
+    .mockup-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .mockup-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 13px;
+      color: #554;
+      text-align: center;
+      padding: 4px 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mockup-story-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      position: relative;
+      margin-top: 4px;
+    }
+    .mockup-page.left .mockup-story-area {
+      padding-left: 34px;
+      padding-right: 12px;
+    }
+    .mockup-page.right .mockup-story-area {
+      padding-left: 10px;
+      padding-right: 14px;
+    }
+    .mockup-story-date {
+      font-family: 'Patrick Hand', 'Caveat', cursive;
+      font-size: 12px;
+      color: #9d3f58;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .mockup-story-text {
+      flex: 1;
+      font-family: 'PahiHandwritten', 'Caveat', cursive;
+      font-size: 17px;
+      line-height: 35.2px; /* Scale matches 40px * 0.88 */
+      color: #2c2420;
+      letter-spacing: 0.3px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow: hidden; /* Real physical notebook page with fixed limited lines! */
+      max-height: 246px; /* Exactly 7 physical ruled lines fit on page */
+    }
+
+    /* Timeline Cards Strip */
+    .timeline-strip-container {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid rgba(255, 200, 150, 0.15);
+    }
+    .timeline-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: rgba(255, 230, 200, 0.8);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .timeline-cards-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 8px 2px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 200, 150, 0.3) transparent;
+    }
+    .timeline-cards-row::-webkit-scrollbar { height: 5px; }
+    .timeline-cards-row::-webkit-scrollbar-thumb { background: rgba(255, 200, 150, 0.35); border-radius: 3px; }
+
+    .timeline-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 200, 150, 0.2);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-shrink: 0;
+      width: 90px;
+      transition: all 0.15s;
+    }
+    .timeline-card:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: var(--pink);
+      transform: translateY(-2px);
+    }
+    .timeline-card.active {
+      background: var(--pink);
+      border-color: #fff;
+      box-shadow: 0 4px 12px rgba(224, 96, 122, 0.4);
+    }
+    .timeline-card .tl-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .timeline-card .tl-date {
+      font-size: 9px;
+      color: rgba(255, 230, 200, 0.8);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .timeline-card.active .tl-date {
+      color: #fff;
+    }
+    .timeline-card .tl-status {
+      font-size: 8px;
+      font-weight: bold;
+      color: #4ade80;
+    }
+    .timeline-card.empty .tl-status {
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* Paste & Flow Across Pages Modal */
+    .paste-flow-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .paste-flow-box {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    .paste-flow-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: #fff0f3;
+      border-bottom: 1px solid #ffd6de;
+    }
+    .paste-flow-header h4 {
+      margin: 0;
+      font-size: 16px;
+      color: #9d174d;
+      font-weight: 700;
+    }
+    .paste-flow-close {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: #888;
+      line-height: 1;
+    }
+    .paste-flow-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .paste-flow-body p {
+      margin: 0;
+      font-size: 13px;
+      color: #555;
+      line-height: 1.4;
+    }
+    .paste-flow-textarea {
+      width: 100%;
+      height: 160px;
+      border: 1.5px solid #e0d0c8;
+      border-radius: 8px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.5;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+    .paste-flow-textarea:focus {
+      outline: none;
+      border-color: var(--pink);
+    }
+    .paste-flow-options {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      background: #faf7f5;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    .paste-flow-preview {
+      background: #fdfaf6;
+      border: 1px dashed #e0c8b8;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+      color: #443;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .paste-flow-page-chunk {
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #eee;
+    }
+    .paste-flow-page-chunk:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .paste-flow-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 20px;
+      background: #faf7f5;
+      border-top: 1px solid #eee;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div style="display:flex;align-items:center;gap:20px;">
+    <div class="header-title">✏️ Diary Message Editor</div>
+    <div class="header-mode-tabs">
+      <button type="button" class="mode-tab-btn active" id="tabPolaroids" onclick="switchAdminMode('polaroids')">
+        📸 Polaroids &amp; Photos
+      </button>
+      <button type="button" class="mode-tab-btn" id="tabRuledLines" onclick="switchAdminMode('lines')">
+        ✍️ Ruled Lines Story Studio
+      </button>
+      <button type="button" class="mode-tab-btn" id="tabScratch" onclick="openScratchStudio()">
+        🎁 Secret Scratch Page (p. 75-76)
+      </button>
+    </div>
+  </div>
+  <div class="header-stats">
+    <span id="progressText" style="color:var(--muted); font-size:13px;">Loading...</span>
+    <span class="stat-chip" id="doneCount">0 / 0 done</span>
+    <a href="/diary/" target="_blank" style="background:var(--pink);color:#fff;padding:6px 16px;border-radius:999px;font-size:12px;font-weight:600;text-decoration:none;">
+      📖 Open Diary Flipbook
+    </a>
+  </div>
+</header>
+
+<div class="app-layout" id="appLayout">
+  <!-- Left: Editor -->
+  <div class="editor-panel">
+
+    <!-- Navigation -->
+    <div class="nav-strip">
+      <button class="nav-btn" id="prevBtn" onclick="navigate(-1)">&#8592;</button>
+      <div class="nav-counter" id="navCounter">1 / 430</div>
+      <button class="nav-btn" id="nextBtn" onclick="navigate(1)">&#8594;</button>
+      <button type="button" class="jump-to-lines-btn" onclick="jumpToLinesFromPhoto()" title="Write or edit notes on this page's lined paper">
+        ✍️ Page Lines
+      </button>
+      <button class="nav-del-btn" id="delBtn" onclick="deleteCurrentPhoto()" title="Remove this photo from frame">&#128465;</button>
+    </div>
+
+    <!-- Keyboard Shortcuts Legend -->
+    <div class="shortcuts-bar">
+      <span class="shortcut-tag"><kbd>E</kbd> Save &amp; Next</span>
+      <span class="shortcut-tag"><kbd>W</kbd><kbd>S</kbd><kbd>D</kbd><kbd>A</kbd> Move</span>
+      <span class="shortcut-tag"><kbd>Z</kbd> Zoom In</span>
+      <span class="shortcut-tag"><kbd>⇧ Shift+Z</kbd> Minimize</span>
+      <span class="shortcut-tag"><kbd>F</kbd> Fit (Cover/Contain)</span>
+      <span class="shortcut-tag" style="opacity:0.65;"><kbd>Esc</kbd> Unfocus Note</span>
+    </div>
+
+    <!-- Polaroid preview -->
+    <div class="polaroid-preview" id="polaroidPreview">
+      <div class="tape-preview"></div>
+      <div class="img-crop" id="imgCropContainer">
+        <div class="crop-overlay-hint" id="cropHint">🖐️ Drag to pan • 🔍 Scroll to zoom</div>
+        <img id="previewImg" src="" alt="Preview" draggable="false" />
+      </div>
+      <div class="caption-preview placeholder" id="captionPreview">~ write a note below ~</div>
+    </div>
+
+    <!-- Framing & Adjustment Tool Panel -->
+    <div class="adjust-panel">
+      <div class="adjust-header">
+        <div class="adjust-title">
+          <span>📐 Framing &amp; Adjustments</span>
+          <span class="adjust-badge" id="adjustStatusBadge">Default</span>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button type="button" class="reset-link-btn" onclick="resetAdjustments()">↺ Reset</button>
+          <button type="button" class="delete-photo-btn" onclick="deleteCurrentPhoto()" title="Remove this photo from diary">🗑️ Delete</button>
+        </div>
+      </div>
+
+      <!-- Zoom Row -->
+      <div class="control-row">
+        <div class="control-label">
+          <span>🔍 Zoom</span>
+          <span class="control-val" id="zoomVal">1.00x</span>
+        </div>
+        <div class="slider-group">
+          <button type="button" class="step-btn" onclick="stepZoom(-0.05)">−</button>
+          <input type="range" id="zoomSlider" min="0.5" max="3" step="0.02" value="1" oninput="onZoomInput(this.value)">
+          <button type="button" class="step-btn" onclick="stepZoom(0.05)">+</button>
+        </div>
+      </div>
+
+      <!-- Pan Controls -->
+      <div class="control-grid-2">
+        <div class="control-row">
+          <div class="control-label">
+            <span>↔️ Pan X</span>
+            <span class="control-val" id="panXVal">0%</span>
+          </div>
+          <input type="range" id="panXSlider" min="-80" max="80" step="1" value="0" oninput="onPanXInput(this.value)">
+        </div>
+        <div class="control-row">
+          <div class="control-label">
+            <span>↕️ Pan Y</span>
+            <span class="control-val" id="panYVal">0%</span>
+          </div>
+          <input type="range" id="panYSlider" min="-80" max="80" step="1" value="0" oninput="onPanYInput(this.value)">
+        </div>
+      </div>
+
+      <!-- Stretch Controls -->
+      <div class="control-grid-2">
+        <div class="control-row">
+          <div class="control-label">
+            <span>↔️ Stretch W</span>
+            <span class="control-val" id="stretchXVal">100%</span>
+          </div>
+          <input type="range" id="stretchXSlider" min="0.5" max="2" step="0.02" value="1" oninput="onStretchXInput(this.value)">
+        </div>
+        <div class="control-row">
+          <div class="control-label">
+            <span>↕️ Stretch H</span>
+            <span class="control-val" id="stretchYVal">100%</span>
+          </div>
+          <input type="range" id="stretchYSlider" min="0.5" max="2" step="0.02" value="1" oninput="onStretchYInput(this.value)">
+        </div>
+      </div>
+
+      <!-- Rotate and Fit Row -->
+      <div class="adjust-footer-row">
+        <div class="fit-toggle-group">
+          <span class="mini-label">Fit <kbd style="font-size:9px;margin-left:2px;">F</kbd>:</span>
+          <button type="button" class="fit-btn active" id="fitCoverBtn" onclick="setFitMode('cover')">Cover</button>
+          <button type="button" class="fit-btn" id="fitContainBtn" onclick="setFitMode('contain')">Contain</button>
+        </div>
+        <div class="rotate-group">
+          <button type="button" class="rotate-btn" onclick="stepRotate(-90)" title="Rotate -90°">↶ -90°</button>
+          <button type="button" class="rotate-btn" onclick="stepRotate(90)" title="Rotate +90°">↷ +90°</button>
+          <span class="control-val" id="rotateVal" style="font-size:11px;min-width:28px;">0°</span>
+        </div>
+      </div>
+
+      <!-- Frame Aspect Ratio / Reveal Row -->
+      <div class="control-row" style="margin-top:6px;">
+        <div class="control-label">
+          <span>📐 Frame Height / Reveal</span>
+          <span class="control-val" id="frameRatioVal">4:5 Classic</span>
+        </div>
+        <div class="ratio-presets-row">
+          <button type="button" class="preset-btn" onclick="setFrameRatio(1.0)">1:1 Square</button>
+          <button type="button" class="preset-btn active" id="ratioPreset45" onclick="setFrameRatio(1.25)">4:5 Classic</button>
+          <button type="button" class="preset-btn" onclick="setFrameRatio(1.5)">2:3 Photo</button>
+          <button type="button" class="preset-btn" onclick="setFrameRatio(1.78)">9:16 Tall</button>
+          <input type="range" id="frameRatioSlider" min="0.6" max="2.3" step="0.05" value="1.25" oninput="onFrameRatioInput(this.value)" style="flex:1;min-width:70px;">
+        </div>
+      </div>
+    </div>
+
+    <!-- Message textarea -->
+    <div class="message-box">
+      <div class="message-label">Your handwritten note</div>
+      <textarea
+        id="messageInput"
+        placeholder="Write something sweet here..."
+        maxlength="200"
+        oninput="onInput()"
+        onkeydown="handleKey(event)"
+      ></textarea>
+      <div class="char-count"><span id="charCount">0</span> / 200</div>
+      <button class="save-btn" id="saveBtn" onclick="saveAll()">
+        💾 Done — Save Note & Framing <kbd class="btn-kbd">E</kbd>
+      </button>
+      <div style="margin-top:10px; text-align:center;">
+        <button type="button" class="del-secondary-btn" onclick="deleteCurrentPhoto()">
+          🗑️ Remove this photo from frame
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Right: Thumbnail Gallery -->
+  <div class="gallery-panel">
+    <div class="gallery-title">All Photos</div>
+    <div class="thumb-grid" id="thumbGrid"></div>
+  </div>
+</div>
+
+<!-- ─── Ruled Lines Story Studio Layout ─── -->
+<div id="linesStudioLayout" class="lines-studio-layout" style="display:none;">
+  <!-- Left: Writer's Suite Column -->
+  <div class="lines-editor-column">
+    
+    <!-- Page Navigation & Search Bar -->
+    <div class="lines-page-nav-bar">
+      <button type="button" class="lines-nav-btn" onclick="navigateLinePage(-1)" title="Previous Page (Alt+Left)">←</button>
+      <div class="lines-page-info">
+        <span class="lines-page-number" id="linesPageNumDisplay">Page 1 of 221</span>
+        <span class="lines-spread-badge" id="linesSpreadBadge">Left Page (Spread 1 / Diary Page 2)</span>
+      </div>
+      <button type="button" class="lines-nav-btn" onclick="navigateLinePage(1)" title="Next Page (Alt+Right)">→</button>
+      
+      <div class="lines-jump-box">
+        <span style="font-size:11px;color:var(--muted);font-weight:600;">Go to:</span>
+        <input type="number" id="linesPageJumpInput" min="1" max="221" value="1" onkeydown="if(event.key==='Enter') jumpToLinePage(this.value)">
+        <button type="button" class="lines-small-btn" onclick="jumpToLinePage(document.getElementById('linesPageJumpInput').value)">Go</button>
+      </div>
+
+      <div class="lines-search-box">
+        <input type="text" id="linesSearchInput" placeholder="🔍 Search date or chat story..." oninput="onLinesSearch(this.value)" autocomplete="off">
+        <div id="linesSearchResults" class="lines-search-dropdown" style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- Photos on this Page (Visual Memory Context) -->
+    <div class="lines-page-photos-bar">
+      <span class="bar-label">📸 Memories on this Page:</span>
+      <div class="page-photos-list" id="linesPagePhotosList"></div>
+    </div>
+
+    <!-- Date Editor -->
+    <div class="lines-section-box">
+      <div class="lines-box-header">
+        <span class="box-title">📅 Page Date / Occasion</span>
+        <div class="quick-chips">
+          <button type="button" class="chip-btn" onclick="insertDateChip('today')">📅 Today</button>
+          <button type="button" class="chip-btn" onclick="insertDateChip('hearts')">💕 Add Hearts</button>
+          <button type="button" class="chip-btn" onclick="insertDateChip('stars')">✦ Add Stars</button>
+          <button type="button" class="chip-btn" onclick="document.getElementById('lineDateInput').value=''; onLineContentChange();">Clear</button>
+        </div>
+      </div>
+      <input type="text" id="lineDateInput" class="lines-date-input" placeholder="e.g. 28th January 2026" oninput="onLineContentChange()">
+    </div>
+
+    <!-- Formatting Palette -->
+    <div class="lines-section-box formatting-palette">
+      <div class="lines-box-header">
+        <span class="box-title">🎨 Handwriting &amp; Line Formatting</span>
+        <button type="button" class="chip-btn" onclick="resetLineFormatting()">↺ Default Styling</button>
+      </div>
+
+      <!-- Font Row -->
+      <div class="palette-row">
+        <span class="palette-label">Handwriting Font:</span>
+        <div class="font-toggle-group">
+          <button type="button" class="font-opt-btn active" data-font="PahiHandwritten" onclick="setLineFont('PahiHandwritten')">
+            <span class="font-name font-pahi">Pahi Handwritten 💕</span>
+            <span class="font-sub">Her Own Handwriting</span>
+          </button>
+          <button type="button" class="font-opt-btn" data-font="Caveat" onclick="setLineFont('Caveat')">
+            <span class="font-name" style="font-family:'Caveat',cursive;">Caveat</span>
+            <span class="font-sub">Flowing Cursive</span>
+          </button>
+          <button type="button" class="font-opt-btn" data-font="Patrick Hand" onclick="setLineFont('Patrick Hand')">
+            <span class="font-name" style="font-family:'Patrick Hand',cursive;">Patrick Hand</span>
+            <span class="font-sub">Neat Pen Notes</span>
+          </button>
+          <button type="button" class="font-opt-btn" data-font="Reenie Beanie" onclick="setLineFont('Reenie Beanie')">
+            <span class="font-name" style="font-family:'Reenie Beanie',cursive;">Reenie Beanie</span>
+            <span class="font-sub">Tall Artistic</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Controls Grid: Font Size, Baseline Offset, Line Snap -->
+      <div class="palette-grid-3">
+        <div class="palette-control-group">
+          <div class="ctrl-header">
+            <span>Font Size:</span>
+            <span class="val-badge" id="lineFontSizeVal">19px</span>
+          </div>
+          <input type="range" id="lineFontSizeSlider" min="15" max="26" step="1" value="19" oninput="onLineFontSizeInput(this.value)">
+        </div>
+
+        <div class="palette-control-group">
+          <div class="ctrl-header">
+            <span>Baseline Nudge:</span>
+            <span class="val-badge" id="lineBaselineVal">0px</span>
+          </div>
+          <input type="range" id="lineBaselineSlider" min="-10" max="15" step="1" value="0" oninput="onLineBaselineInput(this.value)">
+        </div>
+
+        <div class="palette-control-group">
+          <div class="ctrl-header">
+            <span>Grid Snap:</span>
+            <span class="val-badge" id="lineSnapVal">40px</span>
+          </div>
+          <div class="snap-buttons">
+            <button type="button" class="snap-btn active" id="snap40Btn" onclick="setLineSnap(40)">40px Rule</button>
+            <button type="button" class="snap-btn" id="snap20Btn" onclick="setLineSnap(20)">20px Compact</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ink Color Row -->
+      <div class="palette-row">
+        <span class="palette-label">Ink Color:</span>
+        <div class="ink-swatches">
+          <button type="button" class="ink-btn active" data-color="#2c2420" style="background:#2c2420;" onclick="setLineColor('#2c2420')" title="Charcoal Pencil"></button>
+          <button type="button" class="ink-btn" data-color="#1a365d" style="background:#1a365d;" onclick="setLineColor('#1a365d')" title="Gel Blue Pen"></button>
+          <button type="button" class="ink-btn" data-color="#4a2c20" style="background:#4a2c20;" onclick="setLineColor('#4a2c20')" title="Vintage Sepia"></button>
+          <button type="button" class="ink-btn" data-color="#831843" style="background:#831843;" onclick="setLineColor('#831843')" title="Romantic Rose"></button>
+          <button type="button" class="ink-btn" data-color="#4c1d95" style="background:#4c1d95;" onclick="setLineColor('#4c1d95')" title="Soft Lavender"></button>
+          <button type="button" class="ink-btn" data-color="#14532d" style="background:#14532d;" onclick="setLineColor('#14532d')" title="Forest Green"></button>
+        </div>
+      </div>
+
+      <!-- Quick Inserts -->
+      <div class="palette-row">
+        <span class="palette-label">Quick Inserts:</span>
+        <div class="symbol-chips">
+          <button type="button" class="symbol-btn" onclick="insertSymbol('💕')">💕</button>
+          <button type="button" class="symbol-btn" onclick="insertSymbol('💖')">💖</button>
+          <button type="button" class="symbol-btn" onclick="insertSymbol('♥')">♥</button>
+          <button type="button" class="symbol-btn" onclick="insertSymbol('✨')">✨</button>
+          <button type="button" class="symbol-btn" onclick="insertSymbol('🌸')">🌸</button>
+          <button type="button" class="symbol-btn" onclick="insertSymbol('💌')">💌</button>
+          <button type="button" class="symbol-btn" onclick="insertSymbol('“...”')">“Quote”</button>
+          <button type="button" class="symbol-btn" onclick="insertSymbol('~ miss mine ~')">~ Signature ~</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- The Ruled Lines Writing Area -->
+    <div class="lines-section-box writing-box">
+      <div class="lines-box-header">
+        <span class="box-title">✍️ Story &amp; Memories (7 Ruled Lines Per Page)</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="btn-paste-flow" onclick="openPasteFlowModal()" title="Paste text and automatically distribute across pages (7 lines each)">
+            📋 Paste &amp; Flow Across Pages
+          </button>
+          <span class="line-capacity-pill" id="linesCapacityPill">0 / 7 lines</span>
+        </div>
+      </div>
+
+      <div class="ruled-textarea-container">
+        <textarea
+          id="lineStoryInput"
+          class="ruled-textarea font-pahi"
+          placeholder="Write or paste your story here... Up to 7 lines fit on this physical page without scrollbars 💕"
+          oninput="onLineContentChange()"
+          onkeydown="handleLinesKey(event)"
+        ></textarea>
+      </div>
+
+      <!-- Overflow warning & flow-to-next-page banner -->
+      <div id="linesOverflowBanner" class="lines-overflow-banner" style="display:none;">
+        <span id="overflowWarningText">⚠️ Text exceeds 7 lines! Extra text will not fit on this physical page.</span>
+        <button type="button" class="btn-flow-next" onclick="flowOverflowToNextPage()">
+          ✨ Move Overflow to Page <span id="nextPageNumBadge">2</span> →
+        </button>
+      </div>
+
+      <div class="writing-footer-bar">
+        <div class="meta-stats">
+          <span id="linesCharCount">0 characters</span> •
+          <span id="linesWordCount">0 words</span>
+        </div>
+        <div class="writing-action-buttons">
+          <button type="button" class="btn-line-clear" onclick="clearLineStory()">🧹 Clear</button>
+          <button type="button" class="btn-line-reset" onclick="resetLineToOriginalStory()" title="Restore the original WhatsApp chat story from backup">
+            ↺ Restore Original Story
+          </button>
+          <button type="button" class="btn-line-save" id="saveLinesBtn" onclick="saveCurrentLinePage()">
+            💾 Save Page Lines <kbd class="btn-kbd">Ctrl+S</kbd>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Right: WYSIWYG Diary Live Preview -->
+  <div class="lines-preview-column">
+    <div class="preview-column-header">
+      <div>
+        <h4>📖 Live Ruled Notebook Preview</h4>
+        <p>Real-time view matching the Diary flipbook</p>
+      </div>
+      <a href="/diary/" target="_blank" class="open-diary-live-btn" id="previewDiaryLink">
+        Open Live Diary ↗
+      </a>
+    </div>
+
+    <!-- Realistic Notebook Page Mockup -->
+    <div class="notebook-mockup-wrapper">
+      <div class="mockup-page left" id="mockupPageEl">
+        <div class="mockup-header" id="mockupHeader">memories <span class="heart">♥</span></div>
+        <div class="mockup-polaroids-grid" id="mockupPolaroidsGrid"></div>
+        <div class="mockup-story-area">
+          <div class="mockup-story-date" id="mockupDateEl">✦ 28th January 2026 ✦</div>
+          <div class="mockup-story-text font-pahi" id="mockupTextEl"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Page Timeline Strip -->
+    <div class="timeline-strip-container">
+      <div class="timeline-header">
+        <span>📚 All 221 Pages Timeline:</span>
+        <span style="font-size:11px;color:rgba(255,200,150,0.7);">Click any page to jump</span>
+      </div>
+      <div class="timeline-cards-row" id="timelineCardsRow"></div>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast">✓ Note saved!</div>
+
+<!-- ─── Secret Scratch Page Studio Modal ─── -->
+<div id="scratchModal" class="scratch-modal-backdrop" style="display:none;">
+  <div class="scratch-modal-box">
+    <div class="scratch-modal-header">
+      <div class="scratch-modal-title">
+        <span>🎁</span>
+        <div>
+          <h3>Secret Scratch Card &amp; Love Note Studio</h3>
+          <p>Customize the question lines (Page 75) and secret scratch-to-reveal photo (Page 76)</p>
+        </div>
+      </div>
+      <button type="button" class="scratch-modal-close" onclick="closeScratchStudio()">✕</button>
+    </div>
+
+    <div class="scratch-modal-body">
+      <!-- Left Column: Controls & Text -->
+      <div class="scratch-editor-col">
+
+        <!-- Question on Lines (Page 75) -->
+        <div class="scratch-section-card">
+          <div class="scratch-section-title">
+            <span>📝</span>
+            <h4>Page 75: Your Question / Handwritten Note</h4>
+          </div>
+          <p class="scratch-section-desc">Write your love question or message. It will be printed in handwriting directly on the notebook ruled lines.</p>
+          <textarea id="modalLeftQuestion" rows="5" class="scratch-textarea" placeholder="e.g. Who loves you the most in the whole wide world? 💕&#10;&#10;Take a wild guess...&#10;Or scratch the secret card on the right! 🤫✨" oninput="onModalTextChange()"></textarea>
+          
+          <div class="scratch-presets-row">
+            <span class="scratch-preset-label">Ideas:</span>
+            <button type="button" class="scratch-preset-chip" onclick="applyQuestionPreset('whoLoves')">💖 Who loves you most?</button>
+            <button type="button" class="scratch-preset-chip" onclick="applyQuestionPreset('proposal')">💍 Secret Proposal</button>
+            <button type="button" class="scratch-preset-chip" onclick="applyQuestionPreset('specialMemory')">🌸 Favorite Memory</button>
+          </div>
+        </div>
+
+        <!-- Scratch Card Heading & Caption (Page 76) -->
+        <div class="scratch-section-card">
+          <div class="scratch-section-title">
+            <span>✨</span>
+            <h4>Page 76: Scratch Card Prompts</h4>
+          </div>
+          
+          <div class="scratch-input-group">
+            <label>Heading Above the Card:</label>
+            <input type="text" id="modalRightHeading" class="scratch-text-input" placeholder="e.g. ✨ Scratch to reveal your answer! ✨" oninput="onModalTextChange()" />
+          </div>
+
+          <div class="scratch-input-group" style="margin-top:10px;">
+            <label>Polaroid Caption (under the photo):</label>
+            <input type="text" id="modalScratchMessage" class="scratch-text-input" placeholder="e.g. Always you, forever and ever ♡" oninput="onModalTextChange()" />
+          </div>
+
+          <div class="scratch-input-group" style="margin-top:10px;">
+            <label>Scratch Foil Shimmer Theme:</label>
+            <div class="foil-theme-picker">
+              <label class="foil-opt">
+                <input type="radio" name="foilTheme" value="gold_heart" checked onchange="onFoilThemeChange(this.value)">
+                <span class="foil-swatch rosegold"></span> Rose Gold &amp; Hearts
+              </label>
+              <label class="foil-opt">
+                <input type="radio" name="foilTheme" value="silver" onchange="onFoilThemeChange(this.value)">
+                <span class="foil-swatch silver"></span> Classic Silver
+              </label>
+              <label class="foil-opt">
+                <input type="radio" name="foilTheme" value="lavender" onchange="onFoilThemeChange(this.value)">
+                <span class="foil-swatch lavender"></span> Lavender Dream
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secret Image Selection (Page 76) -->
+        <div class="scratch-section-card">
+          <div class="scratch-section-title">
+            <span>🤫</span>
+            <h4>Secret Reveal Photo</h4>
+          </div>
+          <p class="scratch-section-desc">The hidden photo that will be uncovered when your girlfriend scratches the card.</p>
+          
+          <div class="scratch-chosen-image-bar">
+            <img id="modalHiddenImgThumb" src="" alt="Chosen Image" class="chosen-thumb" />
+            <div class="chosen-info">
+              <div id="modalHiddenImgName" class="chosen-name">Loading...</div>
+              <div class="chosen-actions">
+                <button type="button" class="btn-picker" onclick="openPhotoPickerModal()">🖼️ Choose from All Chat Photos (441)</button>
+                <label class="btn-picker upload-label" style="cursor:pointer;">
+                  📤 Upload Custom Photo
+                  <input type="file" id="modalUploadInput" accept="image/*" style="display:none;" onchange="handleScratchPhotoUpload(event)">
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Adjust secret photo framing -->
+          <div class="scratch-framing-controls">
+            <div class="scratch-control-row">
+              <span class="ctrl-name">Zoom:</span>
+              <input type="range" id="modalImgZoom" min="0.6" max="2.5" step="0.05" value="1.0" oninput="onModalImgTransformChange()">
+              <span id="modalImgZoomVal" class="ctrl-val">1.00x</span>
+            </div>
+            <div class="scratch-control-row">
+              <span class="ctrl-name">Pan X:</span>
+              <input type="range" id="modalImgPanX" min="-50" max="50" step="1" value="0" oninput="onModalImgTransformChange()">
+              <span id="modalImgPanXVal" class="ctrl-val">0%</span>
+            </div>
+            <div class="scratch-control-row">
+              <span class="ctrl-name">Pan Y:</span>
+              <input type="range" id="modalImgPanY" min="-50" max="50" step="1" value="0" oninput="onModalImgTransformChange()">
+              <span id="modalImgPanYVal" class="ctrl-val">0%</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Live Interactive Test Preview -->
+      <div class="scratch-preview-col">
+        <div class="scratch-preview-title">
+          <span>👀 Interactive Live Test</span>
+          <button type="button" class="btn-reset-test" onclick="initModalTestCanvas(true)">🔄 Reset Foil Cover</button>
+        </div>
+        <p class="scratch-preview-subtitle">Test scratching with your cursor below! This is exactly how she will experience it.</p>
+
+        <!-- Simulated Polaroid Card -->
+        <div class="modal-polaroid-preview" id="modalPolaroidCard">
+          <div class="modal-card-tape"></div>
+          <div class="modal-preview-heading" id="modalPreviewHeadingText">✨ Scratch to reveal your answer! ✨</div>
+          
+          <div class="modal-scratch-window">
+            <img id="modalTestImg" src="" alt="Secret reveal" />
+            <canvas id="modalTestCanvas" width="266" height="300"></canvas>
+          </div>
+
+          <div class="modal-preview-caption" id="modalPreviewCaptionText">Always you, forever and ever ♡</div>
+        </div>
+
+        <div class="scratch-save-actions-bar">
+          <button type="button" class="btn-scratch-save" id="saveScratchBtn" onclick="saveScratchStudio()">
+            💾 Save Scratch Page Settings
+          </button>
+          <a href="/diary/?page=76" target="_blank" class="btn-scratch-preview-link">
+            📖 Open in Diary (p. 75-76)
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Paste & Flow Across Pages Modal ─── -->
+<div id="pasteFlowModal" class="paste-flow-backdrop" style="display:none;" onclick="if(event.target===this) closePasteFlowModal()">
+  <div class="paste-flow-box">
+    <div class="paste-flow-header">
+      <h4>📋 Paste &amp; Flow Story Across Pages</h4>
+      <button type="button" class="paste-flow-close" onclick="closePasteFlowModal()">✕</button>
+    </div>
+    <div class="paste-flow-body">
+      <p>
+        Paste your long story, chat export, or love letter below. It will be <strong>split into exactly 7 lines per physical notebook page</strong> across subsequent pages so there are <strong>zero scrollbars</strong> in the diary!
+      </p>
+
+      <div class="paste-flow-options">
+        <label style="font-weight:600;display:flex;align-items:center;gap:6px;">
+          Start on Page:
+          <select id="pasteFlowStartPage" onchange="calculateFlowPreview()" style="padding:4px 8px;border-radius:6px;border:1px solid #ccc;"></select>
+        </label>
+        <span style="color:var(--muted);margin-left:auto;">
+          Required pages: <strong id="pasteFlowPageCountBadge" style="color:var(--pink);">0 pages</strong>
+        </span>
+      </div>
+
+      <textarea
+        id="pasteFlowInput"
+        class="paste-flow-textarea"
+        placeholder="Paste your long story or text here... e.g. from WhatsApp, notes, or memories."
+        oninput="calculateFlowPreview()"
+      ></textarea>
+
+      <div>
+        <div style="font-size:12px;font-weight:700;color:#555;margin-bottom:6px;">
+          📄 Live Page Breakdown Preview (7 Ruled Lines Each):
+        </div>
+        <div id="pasteFlowPreviewArea" class="paste-flow-preview">
+          <span style="color:#999;font-style:italic;">Paste text above to see the 7-line page breakdown...</span>
+        </div>
+      </div>
+    </div>
+    <div class="paste-flow-footer">
+      <button type="button" class="btn-line-clear" onclick="closePasteFlowModal()">Cancel</button>
+      <button type="button" class="btn-line-save" id="applyPasteFlowBtn" onclick="applyPasteFlow()">
+        ✨ Apply &amp; Distribute Story
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Visual Photo Picker Modal ─── -->
+<div id="photoPickerModal" class="photo-picker-backdrop" style="display:none;">
+  <div class="photo-picker-box">
+    <div class="photo-picker-header">
+      <h4>🖼️ Choose Secret Photo from Chat Gallery</h4>
+      <input type="text" id="pickerSearch" class="picker-search-input" placeholder="🔍 Search filename..." oninput="filterPickerGrid(this.value)">
+      <button type="button" class="picker-close" onclick="closePhotoPickerModal()">✕</button>
+    </div>
+    <div class="photo-picker-grid" id="pickerGrid"></div>
+  </div>
+</div>
+
+<script>
+const DEFAULT_SETTINGS = {
+  zoom: 1.0,
+  panX: 0,
+  panY: 0,
+  stretchX: 1.0,
+  stretchY: 1.0,
+  rotate: 0,
+  fit: 'cover',
+  frameRatio: 1.25
+};
+
+let images = [];
+let messages = {};
+let photoSettings = {};
+let pageNotes = {};
+let originalPageNotes = {};
+let currentSettings = { ...DEFAULT_SETTINGS };
+let currentIndex = 0;
+let currentLinePageIndex = 0;
+let currentAdminMode = 'polaroids';
+let lineSettings = {
+  font: 'PahiHandwritten',
+  fontSize: 19,
+  baselineOffset: 0,
+  snap: 40,
+  color: '#2c2420'
+};
+let lineSaveTimeout = null;
+
+let modalScratchSettings = {
+  leftQuestion: "Who loves you the most in the whole wide world? 💕\n\nTake a wild guess...\nOr scratch the secret card on the right to see the answer! 🤫✨",
+  rightHeading: "✨ Scratch to reveal your answer! ✨",
+  hiddenImage: "WhatsApp Image 2026-10-11 at 5.43.21 PM.webp",
+  scratchMessage: "Always you, forever and ever ♡",
+  foilTheme: "gold_heart",
+  imageStyle: { zoom: 1.0, panX: 0, panY: 0, fit: "cover" }
+};
+
+async function init() {
+  const [imagesRes, messagesRes, settsRes, scratchRes, notesRes] = await Promise.all([
+    fetch('/api/images'),
+    fetch('/api/messages'),
+    fetch('/api/settings'),
+    fetch('/api/scratch-page'),
+    fetch('/api/page-notes')
+  ]);
+  images = await imagesRes.json();
+  messages = await messagesRes.json();
+  try {
+    photoSettings = await settsRes.json();
+  } catch (e) {
+    photoSettings = {};
+  }
+  try {
+    modalScratchSettings = await scratchRes.json();
+  } catch (e) {}
+  try {
+    pageNotes = await notesRes.json();
+    originalPageNotes = JSON.parse(JSON.stringify(pageNotes));
+  } catch(e) {
+    pageNotes = {};
+    originalPageNotes = {};
+  }
+
+  setupDragAndZoom();
+  buildThumbnails();
+  goTo(0);
+  updateStats();
+}
+
+// ─── Mode Switching ──────────────────────────────────────────
+function switchAdminMode(mode) {
+  currentAdminMode = mode;
+  const appLayout = document.getElementById('appLayout');
+  const linesLayout = document.getElementById('linesStudioLayout');
+  const tabPolaroids = document.getElementById('tabPolaroids');
+  const tabLines = document.getElementById('tabRuledLines');
+
+  if (mode === 'lines') {
+    appLayout.style.display = 'none';
+    linesLayout.style.display = 'grid';
+    tabPolaroids.classList.remove('active');
+    tabLines.classList.add('active');
+    loadLinePage(currentLinePageIndex);
+    buildLinePageTimeline();
+  } else {
+    appLayout.style.display = 'grid';
+    linesLayout.style.display = 'none';
+    tabPolaroids.classList.add('active');
+    tabLines.classList.remove('active');
+    goTo(currentIndex);
+  }
+}
+
+function jumpToLinesFromPhoto() {
+  currentLinePageIndex = Math.floor(currentIndex / 2);
+  switchAdminMode('lines');
+}
+
+function jumpToPhotoFromLines(photoIdx) {
+  currentIndex = photoIdx;
+  switchAdminMode('polaroids');
+  goTo(photoIdx);
+}
+
+function getTotalLinePages() {
+  return Math.max(1, Math.ceil(images.length / 2));
+}
+
+// ─── Ruled Lines Story Studio Logic ──────────────────────────
+function loadLinePage(pageIdx) {
+  const total = getTotalLinePages();
+  currentLinePageIndex = Math.max(0, Math.min(pageIdx, total - 1));
+
+  // Update Page Navigation Display
+  document.getElementById('linesPageNumDisplay').textContent = `Page ${currentLinePageIndex + 1} of ${total}`;
+  document.getElementById('linesPageJumpInput').value = currentLinePageIndex + 1;
+  document.getElementById('linesPageJumpInput').max = total;
+
+  // Spread and Left/Right context
+  const isLeft = currentLinePageIndex % 2 === 0;
+  const diaryPageNum = currentLinePageIndex + 2;
+  const spreadNum = Math.floor(currentLinePageIndex / 2) + 1;
+  document.getElementById('linesSpreadBadge').textContent =
+    `${isLeft ? 'Left' : 'Right'} Page (Spread ${spreadNum} • Diary Page ${diaryPageNum})`;
+
+  // Update live preview link
+  const diaryLink = document.getElementById('previewDiaryLink');
+  if (diaryLink) diaryLink.href = `/diary/?page=${diaryPageNum}`;
+
+  // Memory Photos for this Page (Images: 2*currentLinePageIndex and 2*currentLinePageIndex + 1)
+  const img1Idx = currentLinePageIndex * 2;
+  const img2Idx = img1Idx + 1;
+  const pageImgs = [images[img1Idx], images[img2Idx]].filter(Boolean);
+
+  const photosListEl = document.getElementById('linesPagePhotosList');
+  photosListEl.innerHTML = '';
+  pageImgs.forEach((fn, offset) => {
+    const photoIdx = img1Idx + offset;
+    const msg = messages[fn] || '';
+    const card = document.createElement('div');
+    card.className = 'page-photo-mini-card';
+    card.innerHTML = `
+      <img src="/images/${encodeURIComponent(fn)}" alt="Photo ${photoIdx + 1}" />
+      <div class="photo-mini-meta">
+        <span class="photo-mini-name" title="${fn}">#${photoIdx + 1} ${fn}</span>
+        <span class="photo-mini-note" title="${escapeHtml(msg)}">${msg ? `“${escapeHtml(msg)}”` : '~ no polaroid caption ~'}</span>
+        <button type="button" class="btn-crop-jump" onclick="jumpToPhotoFromLines(${photoIdx})">📐 Adjust Crop</button>
+      </div>
+    `;
+    photosListEl.appendChild(card);
+  });
+  if (pageImgs.length === 0) {
+    photosListEl.innerHTML = '<span style="font-size:12px;color:var(--muted);font-style:italic;">No photos attached to this page</span>';
+  }
+
+  // Load Note data for this page
+  const note = (pageNotes && pageNotes[currentLinePageIndex]) || { date: '', text: '' };
+
+  // Set Inputs
+  document.getElementById('lineDateInput').value = note.date || '';
+  document.getElementById('lineStoryInput').value = note.text || '';
+
+  // Set Formatting
+  lineSettings.font = note.font || 'PahiHandwritten';
+  lineSettings.fontSize = note.fontSize || 19;
+  lineSettings.color = note.color || '#2c2420';
+  lineSettings.baselineOffset = note.baselineOffset || 0;
+  lineSettings.snap = note.snap || 40;
+
+  // Apply to Toolbar Controls
+  document.querySelectorAll('.font-opt-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.font === lineSettings.font);
+  });
+  document.getElementById('lineFontSizeSlider').value = lineSettings.fontSize;
+  document.getElementById('lineFontSizeVal').textContent = `${lineSettings.fontSize}px`;
+  document.getElementById('lineBaselineSlider').value = lineSettings.baselineOffset;
+  document.getElementById('lineBaselineVal').textContent = `${lineSettings.baselineOffset}px`;
+
+  document.getElementById('snap40Btn').classList.toggle('active', lineSettings.snap === 40);
+  document.getElementById('snap20Btn').classList.toggle('active', lineSettings.snap === 20);
+  document.getElementById('lineSnapVal').textContent = `${lineSettings.snap}px`;
+
+  document.querySelectorAll('.ink-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.color.toLowerCase() === lineSettings.color.toLowerCase());
+  });
+
+  // Apply to Ruled Textarea
+  applyLineSettingsToEditor();
+
+  // Update Live WYSIWYG Mockup
+  updateLiveMockup(pageImgs);
+
+  // Update timeline active state
+  highlightTimelineCard(currentLinePageIndex);
+}
+
+function navigateLinePage(delta) {
+  loadLinePage(currentLinePageIndex + delta);
+}
+
+function jumpToLinePage(val) {
+  const p = parseInt(val, 10);
+  if (!isNaN(p)) {
+    loadLinePage(p - 1);
+  }
+}
+
+function applyLineSettingsToEditor() {
+  const ta = document.getElementById('lineStoryInput');
+  ta.style.fontFamily = `'${lineSettings.font}', 'Caveat', cursive`;
+  ta.style.fontSize = `${lineSettings.fontSize}px`;
+  ta.style.color = lineSettings.color;
+  ta.style.lineHeight = `${lineSettings.snap}px`;
+  ta.style.paddingTop = `${12 + (lineSettings.baselineOffset || 0)}px`;
+}
+
+function calculateVisualLines(text, maxCharsPerLine = 34) {
+  if (!text) return [];
+  const rawParagraphs = text.split('\n');
+  const visualLines = [];
+
+  for (let i = 0; i < rawParagraphs.length; i++) {
+    const p = rawParagraphs[i];
+    if (p.trim() === '') {
+      visualLines.push('');
+      continue;
+    }
+    const words = p.split(/\s+/).filter(Boolean);
+    let currentLine = '';
+    for (let w = 0; w < words.length; w++) {
+      const word = words[w];
+      if (!currentLine) {
+        currentLine = word;
+      } else if ((currentLine + ' ' + word).length <= maxCharsPerLine) {
+        currentLine += ' ' + word;
+      } else {
+        visualLines.push(currentLine);
+        currentLine = word;
+      }
+    }
+    if (currentLine) {
+      visualLines.push(currentLine);
+    }
+  }
+  return visualLines;
+}
+
+function updateLiveMockup(pageImgs) {
+  if (!pageImgs) {
+    const img1Idx = currentLinePageIndex * 2;
+    pageImgs = [images[img1Idx], images[img1Idx + 1]].filter(Boolean);
+  }
+  const isLeft = currentLinePageIndex % 2 === 0;
+  const isFirstPage = currentLinePageIndex === 0;
+  const mockupPage = document.getElementById('mockupPageEl');
+  mockupPage.className = `mockup-page ${isLeft ? 'left' : 'right'}`;
+
+  // Header (only on page 0)
+  const headerEl = document.getElementById('mockupHeader');
+  headerEl.style.display = isFirstPage ? 'block' : 'none';
+
+  // Polaroids in Mockup
+  const gridEl = document.getElementById('mockupPolaroidsGrid');
+  gridEl.innerHTML = '';
+  pageImgs.forEach((fn, i) => {
+    const s = photoSettings[fn] || {};
+    const msg = messages[fn] || '';
+    const imgStyle = getPhotoStyle(fn);
+    const wrapStyle = s.frameRatio ? `style="aspect-ratio: 1 / ${s.frameRatio};"` : '';
+    const item = document.createElement('div');
+    item.className = 'mockup-polaroid-item';
+    item.innerHTML = `
+      <div class="mockup-tape"></div>
+      <div class="mockup-img-wrap" ${wrapStyle}>
+        <img src="/images/${encodeURIComponent(fn)}" alt="" style="${imgStyle}" />
+      </div>
+      <div class="mockup-caption">${escapeHtml(msg || '~ add a note ~')}</div>
+    `;
+    gridEl.appendChild(item);
+  });
+
+  // Story Date & Text
+  const dateVal = document.getElementById('lineDateInput').value.trim();
+  const textVal = document.getElementById('lineStoryInput').value;
+
+  const dateEl = document.getElementById('mockupDateEl');
+  if (dateVal) {
+    dateEl.textContent = `✦ ${dateVal} ✦`;
+    dateEl.style.display = 'block';
+  } else {
+    dateEl.style.display = 'none';
+  }
+
+  const textEl = document.getElementById('mockupTextEl');
+  textEl.textContent = textVal;
+  textEl.style.fontFamily = `'${lineSettings.font}', 'Caveat', cursive`;
+  textEl.style.fontSize = `${Math.round(lineSettings.fontSize * 0.88)}px`;
+  textEl.style.lineHeight = `${Math.round(lineSettings.snap * 0.88)}px`;
+  textEl.style.color = lineSettings.color;
+  textEl.style.transform = `translateY(${lineSettings.baselineOffset * 0.88}px)`;
+
+  // Character & Line Counter
+  const charCount = textVal.length;
+  const words = textVal.trim() ? textVal.trim().split(/\s+/).length : 0;
+  document.getElementById('linesCharCount').textContent = `${charCount} characters`;
+  document.getElementById('linesWordCount').textContent = `${words} words`;
+
+  // Visual physical lines calculation (7 ruled lines fit under the 2 polaroids)
+  const visualLines = calculateVisualLines(textVal, 34);
+  const totalLines = visualLines.length;
+  const pill = document.getElementById('linesCapacityPill');
+  const banner = document.getElementById('linesOverflowBanner');
+  const overflowWarning = document.getElementById('overflowWarningText');
+  const nextBadge = document.getElementById('nextPageNumBadge');
+
+  pill.textContent = `${totalLines} / 7 lines`;
+
+  if (totalLines > 7) {
+    pill.style.background = '#ffe3e8';
+    pill.style.color = 'var(--pink)';
+    pill.title = 'Page exceeds 7 physical notebook lines!';
+    if (banner) {
+      banner.style.display = 'flex';
+      const overflowCount = totalLines - 7;
+      if (overflowWarning) {
+        overflowWarning.textContent = `⚠️ Text exceeds by ${overflowCount} line${overflowCount > 1 ? 's' : ''}! (${totalLines}/7 lines). Diary pages have no scrollers.`;
+      }
+      if (nextBadge) {
+        nextBadge.textContent = currentLinePageIndex + 2;
+      }
+    }
+  } else {
+    pill.style.background = '#f5eee8';
+    pill.style.color = 'var(--muted)';
+    pill.title = 'Fits within 7 physical ruled lines';
+    if (banner) {
+      banner.style.display = 'none';
+    }
+  }
+}
+
+function onLineContentChange() {
+  updateLiveMockup();
+  clearTimeout(lineSaveTimeout);
+  lineSaveTimeout = setTimeout(() => {
+    saveCurrentLinePage(true);
+  }, 1800);
+}
+
+function setLineFont(fontName) {
+  lineSettings.font = fontName;
+  document.querySelectorAll('.font-opt-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.font === fontName);
+  });
+  applyLineSettingsToEditor();
+  updateLiveMockup();
+  onLineContentChange();
+}
+
+function onLineFontSizeInput(val) {
+  lineSettings.fontSize = parseInt(val, 10);
+  document.getElementById('lineFontSizeVal').textContent = `${val}px`;
+  applyLineSettingsToEditor();
+  updateLiveMockup();
+  onLineContentChange();
+}
+
+function onLineBaselineInput(val) {
+  lineSettings.baselineOffset = parseInt(val, 10);
+  document.getElementById('lineBaselineVal').textContent = `${val}px`;
+  applyLineSettingsToEditor();
+  updateLiveMockup();
+  onLineContentChange();
+}
+
+function setLineSnap(snapVal) {
+  lineSettings.snap = snapVal;
+  document.getElementById('snap40Btn').classList.toggle('active', snapVal === 40);
+  document.getElementById('snap20Btn').classList.toggle('active', snapVal === 20);
+  document.getElementById('lineSnapVal').textContent = `${snapVal}px`;
+  applyLineSettingsToEditor();
+  updateLiveMockup();
+  onLineContentChange();
+}
+
+function setLineColor(colorHex) {
+  lineSettings.color = colorHex;
+  document.querySelectorAll('.ink-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.color.toLowerCase() === colorHex.toLowerCase());
+  });
+  applyLineSettingsToEditor();
+  updateLiveMockup();
+  onLineContentChange();
+}
+
+function insertSymbol(sym) {
+  const ta = document.getElementById('lineStoryInput');
+  const start = ta.selectionStart || 0;
+  const end = ta.selectionEnd || 0;
+  const text = ta.value;
+  if (sym === '“...”') {
+    ta.value = text.substring(0, start) + '“' + text.substring(start, end) + '”' + text.substring(end);
+    ta.selectionStart = ta.selectionEnd = start + 1;
+  } else {
+    ta.value = text.substring(0, start) + sym + text.substring(end);
+    ta.selectionStart = ta.selectionEnd = start + sym.length;
+  }
+  ta.focus();
+  onLineContentChange();
+}
+
+function insertDateChip(type) {
+  const dInput = document.getElementById('lineDateInput');
+  if (type === 'today') {
+    const today = new Date();
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const d = today.getDate();
+    const suffix = (d % 10 === 1 && d !== 11) ? 'st' : (d % 10 === 2 && d !== 12) ? 'nd' : (d % 10 === 3 && d !== 13) ? 'rd' : 'th';
+    dInput.value = `${d}${suffix} ${months[today.getMonth()]} ${today.getFullYear()}`;
+  } else if (type === 'hearts') {
+    dInput.value = `💕 ${dInput.value.replace(/^[💕\s]+|[💕\s]+$/g, '')} 💕`;
+  } else if (type === 'stars') {
+    dInput.value = `✦ ${dInput.value.replace(/^[✦\s]+|[✦\s]+$/g, '')} ✦`;
+  }
+  onLineContentChange();
+}
+
+function resetLineFormatting() {
+  lineSettings = {
+    font: 'PahiHandwritten',
+    fontSize: 19,
+    baselineOffset: 0,
+    snap: 40,
+    color: '#2c2420'
+  };
+  document.querySelectorAll('.font-opt-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.font === 'PahiHandwritten');
+  });
+  document.getElementById('lineFontSizeSlider').value = 19;
+  document.getElementById('lineFontSizeVal').textContent = '19px';
+  document.getElementById('lineBaselineSlider').value = 0;
+  document.getElementById('lineBaselineVal').textContent = '0px';
+  document.getElementById('snap40Btn').classList.add('active');
+  document.getElementById('snap20Btn').classList.remove('active');
+  document.getElementById('lineSnapVal').textContent = '40px';
+  document.querySelectorAll('.ink-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.color === '#2c2420');
+  });
+  applyLineSettingsToEditor();
+  updateLiveMockup();
+  onLineContentChange();
+}
+
+function resetLineToOriginalStory() {
+  const orig = originalPageNotes[currentLinePageIndex];
+  if (!orig) {
+    alert('No original story found for this page.');
+    return;
+  }
+  if (confirm('Restore the original WhatsApp chat story for this page from page_notes.json? Any unsaved edits will be replaced.')) {
+    document.getElementById('lineDateInput').value = orig.date || '';
+    document.getElementById('lineStoryInput').value = orig.text || '';
+    onLineContentChange();
+    saveCurrentLinePage();
+  }
+}
+
+function clearLineStory() {
+  if (confirm('Clear the story lines on this page?')) {
+    document.getElementById('lineStoryInput').value = '';
+    onLineContentChange();
+    saveCurrentLinePage();
+  }
+}
+
+async function saveCurrentLinePage(isSilent = false) {
+  const saveBtn = document.getElementById('saveLinesBtn');
+  const date = document.getElementById('lineDateInput').value.trim();
+  const text = document.getElementById('lineStoryInput').value;
+
+  const payload = {
+    date,
+    text,
+    font: lineSettings.font,
+    fontSize: lineSettings.fontSize,
+    color: lineSettings.color,
+    baselineOffset: lineSettings.baselineOffset,
+    snap: lineSettings.snap
+  };
+
+  try {
+    const res = await fetch(`/api/page-notes/${currentLinePageIndex}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const result = await res.json();
+    if (result.success) {
+      if (!pageNotes) pageNotes = {};
+      pageNotes[currentLinePageIndex] = result.note;
+
+      updateTimelineCard(currentLinePageIndex);
+
+      if (!isSilent) {
+        showToast('✓ Page lines saved & synced with Diary!');
+        if (saveBtn) {
+          saveBtn.style.background = '#27ae60';
+          saveBtn.textContent = '✓ Saved!';
+          setTimeout(() => {
+            saveBtn.style.background = '';
+            saveBtn.innerHTML = '💾 Save Page Lines <kbd class="btn-kbd">Ctrl+S</kbd>';
+          }, 1500);
+        }
+      }
+    }
+  } catch (err) {
+    if (!isSilent) alert('Failed to save page lines: ' + err.message);
+  }
+}
+
+function buildLinePageTimeline() {
+  const total = getTotalLinePages();
+  const container = document.getElementById('timelineCardsRow');
+  if (!container) return;
+  container.innerHTML = '';
+
+  for (let p = 0; p < total; p++) {
+    const note = (pageNotes && pageNotes[p]) || {};
+    const hasText = Boolean(note.text && note.text.trim());
+    const card = document.createElement('div');
+    card.className = `timeline-card ${p === currentLinePageIndex ? 'active' : ''} ${hasText ? 'filled' : 'empty'}`;
+    card.id = `tlCard_${p}`;
+    card.onclick = () => loadLinePage(p);
+
+    const isLeft = p % 2 === 0;
+    card.innerHTML = `
+      <div class="tl-num">p. ${p + 1} (${isLeft ? 'L' : 'R'})</div>
+      <div class="tl-date" title="${escapeHtml(note.date || 'No Date')}">${escapeHtml(note.date || 'No Date')}</div>
+      <div class="tl-status">${hasText ? '● Story' : '○ Empty'}</div>
+    `;
+    container.appendChild(card);
+  }
+  highlightTimelineCard(currentLinePageIndex);
+}
+
+function updateTimelineCard(p) {
+  const card = document.getElementById(`tlCard_${p}`);
+  if (!card) return;
+  const note = (pageNotes && pageNotes[p]) || {};
+  const hasText = Boolean(note.text && note.text.trim());
+  card.className = `timeline-card ${p === currentLinePageIndex ? 'active' : ''} ${hasText ? 'filled' : 'empty'}`;
+  const dateEl = card.querySelector('.tl-date');
+  if (dateEl) {
+    dateEl.textContent = note.date || 'No Date';
+    dateEl.title = note.date || 'No Date';
+  }
+  const statusEl = card.querySelector('.tl-status');
+  if (statusEl) {
+    statusEl.textContent = hasText ? '● Story' : '○ Empty';
+  }
+}
+
+function highlightTimelineCard(pageIdx) {
+  document.querySelectorAll('.timeline-card').forEach((c, idx) => {
+    c.classList.toggle('active', idx === pageIdx);
+  });
+  const activeCard = document.getElementById(`tlCard_${pageIdx}`);
+  if (activeCard) {
+    activeCard.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }
+}
+
+function onLinesSearch(query) {
+  const dropdown = document.getElementById('linesSearchResults');
+  if (!query || !query.trim()) {
+    dropdown.style.display = 'none';
+    dropdown.innerHTML = '';
+    return;
+  }
+  const q = query.toLowerCase().trim();
+  const total = getTotalLinePages();
+  const matches = [];
+
+  for (let p = 0; p < total; p++) {
+    const note = (pageNotes && pageNotes[p]) || {};
+    const dMatch = note.date && note.date.toLowerCase().includes(q);
+    const tMatch = note.text && note.text.toLowerCase().includes(q);
+    if (dMatch || tMatch) {
+      matches.push({ page: p, date: note.date || '', text: note.text || '' });
+    }
+  }
+
+  if (matches.length === 0) {
+    dropdown.innerHTML = '<div style="padding:10px;font-size:11px;color:#888;">No matching dates or stories found</div>';
+    dropdown.style.display = 'block';
+    return;
+  }
+
+  dropdown.innerHTML = matches.slice(0, 15).map(m => `
+    <div class="search-result-item" onclick="loadLinePage(${m.page}); document.getElementById('linesSearchResults').style.display='none'; document.getElementById('linesSearchInput').value='';">
+      <span class="search-res-date">Page ${m.page + 1}: ${escapeHtml(m.date || 'No Date')}</span>
+      <div class="search-res-text">${escapeHtml(m.text || 'Empty page')}</div>
+    </div>
+  `).join('');
+  dropdown.style.display = 'block';
+}
+
+function handleLinesKey(e) {
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+    e.preventDefault();
+    saveCurrentLinePage();
+  }
+}
+
+// ─── Ruled Lines Overflow & Flow Across Pages ────────────────
+function reflowTextToLines(text, maxChars = 34) {
+  if (!text) return [];
+  // Normalize paragraphs: preserve intentional paragraph breaks (double newlines)
+  // Join soft single newlines with spaces so words don't get chopped onto orphan lines
+  const rawParagraphs = text.split(/\n\s*\n/);
+  const visualLines = [];
+
+  for (let p of rawParagraphs) {
+    const cleanP = p.replace(/\r?\n/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!cleanP) continue;
+    const words = cleanP.split(/\s+/).filter(Boolean);
+    let curLine = '';
+    for (let word of words) {
+      if (!curLine) {
+        curLine = word;
+      } else if ((curLine + ' ' + word).length <= maxChars) {
+        curLine += ' ' + word;
+      } else {
+        visualLines.push(curLine);
+        curLine = word;
+      }
+    }
+    if (curLine) visualLines.push(curLine);
+  }
+  return visualLines;
+}
+
+async function flowOverflowToNextPage() {
+  const textVal = document.getElementById('lineStoryInput').value;
+  const visualLines = calculateVisualLines(textVal, 34);
+  if (visualLines.length <= 7) {
+    showToast('All text fits comfortably on this page (7 lines or less)!');
+    return;
+  }
+
+  const pageLines = visualLines.slice(0, 7);
+  const overflowLines = visualLines.slice(7);
+
+  const currentPageText = pageLines.join('\n').trim();
+  const overflowText = overflowLines.join('\n').trim();
+
+  // Set current page text & save
+  document.getElementById('lineStoryInput').value = currentPageText;
+  onLineContentChange();
+  await saveCurrentLinePage(true);
+
+  const nextPageIndex = currentLinePageIndex + 1;
+  const total = getTotalLinePages();
+
+  if (nextPageIndex >= total) {
+    alert('This is the last page in the diary, cannot move to next page.');
+    return;
+  }
+
+  // Next page existing text
+  const nextNote = (pageNotes && pageNotes[nextPageIndex]) || { date: '', text: '' };
+  let newNextText = overflowText;
+  if (nextNote.text && nextNote.text.trim()) {
+    newNextText = overflowText + '\n\n' + nextNote.text.trim();
+  }
+
+  try {
+    const res = await fetch(`/api/page-notes/${nextPageIndex}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        text: newNextText,
+        font: lineSettings.font,
+        fontSize: lineSettings.fontSize,
+        color: lineSettings.color,
+        baselineOffset: lineSettings.baselineOffset,
+        snap: lineSettings.snap
+      })
+    });
+    const result = await res.json();
+    if (result.success) {
+      if (!pageNotes) pageNotes = {};
+      pageNotes[nextPageIndex] = result.note;
+      updateTimelineCard(nextPageIndex);
+      showToast(`✨ Moved ${overflowLines.length} extra lines to Page ${nextPageIndex + 1}! Navigating there...`);
+      setTimeout(() => {
+        loadLinePage(nextPageIndex);
+      }, 500);
+    }
+  } catch (err) {
+    alert('Failed to flow to next page: ' + err.message);
+  }
+}
+
+function openPasteFlowModal() {
+  const modal = document.getElementById('pasteFlowModal');
+  if (!modal) return;
+  const startSelect = document.getElementById('pasteFlowStartPage');
+  if (startSelect) {
+    startSelect.innerHTML = '';
+    const total = getTotalLinePages();
+    for (let p = 0; p < total; p++) {
+      const opt = document.createElement('option');
+      opt.value = p;
+      opt.textContent = `Page ${p + 1} (${p % 2 === 0 ? 'Left' : 'Right'})`;
+      if (p === currentLinePageIndex) opt.selected = true;
+      startSelect.appendChild(opt);
+    }
+  }
+  document.getElementById('pasteFlowInput').value = '';
+  document.getElementById('pasteFlowPreviewArea').innerHTML = '<span style="color:#999;font-style:italic;">Paste text above to see the 7-line page breakdown...</span>';
+  document.getElementById('pasteFlowPageCountBadge').textContent = '0 pages';
+  modal.style.display = 'flex';
+}
+
+function closePasteFlowModal() {
+  const modal = document.getElementById('pasteFlowModal');
+  if (modal) modal.style.display = 'none';
+}
+
+function calculateFlowPreview() {
+  const text = document.getElementById('pasteFlowInput').value;
+  const startPage = parseInt(document.getElementById('pasteFlowStartPage').value, 10) || 0;
+  const previewArea = document.getElementById('pasteFlowPreviewArea');
+  const badge = document.getElementById('pasteFlowPageCountBadge');
+
+  if (!text || !text.trim()) {
+    previewArea.innerHTML = '<span style="color:#999;font-style:italic;">Paste text above to see the 7-line page breakdown...</span>';
+    badge.textContent = '0 pages';
+    return;
+  }
+
+  const visualLines = reflowTextToLines(text, 34);
+  const chunks = [];
+  for (let i = 0; i < visualLines.length; i += 7) {
+    chunks.push(visualLines.slice(i, i + 7));
+  }
+
+  const totalPagesNeeded = chunks.length;
+  badge.textContent = `${totalPagesNeeded} page${totalPagesNeeded > 1 ? 's' : ''}`;
+
+  previewArea.innerHTML = chunks.map((chunk, idx) => {
+    const pageNum = startPage + idx + 1;
+    const isLeft = (startPage + idx) % 2 === 0;
+    const linesHtml = chunk.map((l, lIdx) => `<div style="line-height:22px;border-bottom:1px dotted #e8dcd0;"><span style="color:#b08070;font-size:10px;margin-right:6px;">L${lIdx+1}</span>${escapeHtml(l || ' ')}</div>`).join('');
+    return `
+      <div class="paste-flow-page-chunk">
+        <strong style="color:var(--pink);font-size:12px;">📖 Page ${pageNum} (${isLeft ? 'Left' : 'Right'} • ${chunk.length}/7 lines):</strong>
+        <div style="font-family:'PahiHandwritten','Caveat',cursive;font-size:15px;margin-top:4px;color:#2c2420;background:#fff;padding:6px 10px;border-radius:6px;border:1px solid #ebdcd0;">
+          ${linesHtml}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function applyPasteFlow() {
+  const text = document.getElementById('pasteFlowInput').value;
+  if (!text || !text.trim()) {
+    alert('Please enter or paste some text first.');
+    return;
+  }
+  const startPage = parseInt(document.getElementById('pasteFlowStartPage').value, 10) || 0;
+  const visualLines = reflowTextToLines(text, 34);
+  const chunks = [];
+  for (let i = 0; i < visualLines.length; i += 7) {
+    chunks.push(visualLines.slice(i, i + 7));
+  }
+
+  const total = getTotalLinePages();
+  const willOverflowEnd = (startPage + chunks.length) > total;
+  if (willOverflowEnd) {
+    if (!confirm(`This text needs ${chunks.length} pages, which will exceed the diary's ${total} total pages. Do you want to fill up to Page ${total}?`)) {
+      return;
+    }
+  }
+
+  const bulkPayload = {};
+  chunks.forEach((chunk, idx) => {
+    const pageIdx = startPage + idx;
+    if (pageIdx < total) {
+      const existing = (pageNotes && pageNotes[pageIdx]) || {};
+      bulkPayload[pageIdx] = {
+        ...existing,
+        text: chunk.join('\n').trim(),
+        font: lineSettings.font,
+        fontSize: lineSettings.fontSize,
+        color: lineSettings.color,
+        baselineOffset: lineSettings.baselineOffset,
+        snap: lineSettings.snap,
+        updatedAt: Date.now()
+      };
+    }
+  });
+
+  const applyBtn = document.getElementById('applyPasteFlowBtn');
+  if (applyBtn) {
+    applyBtn.disabled = true;
+    applyBtn.textContent = 'Saving across pages...';
+  }
+
+  try {
+    const res = await fetch('/api/page-notes', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(bulkPayload)
+    });
+    const result = await res.json();
+    if (result.success) {
+      if (!pageNotes) pageNotes = {};
+      Object.assign(pageNotes, bulkPayload);
+      Object.keys(bulkPayload).forEach(p => updateTimelineCard(parseInt(p, 10)));
+      closePasteFlowModal();
+      showToast(`✓ Story distributed across ${Object.keys(bulkPayload).length} pages (7 lines each)!`);
+      loadLinePage(startPage);
+    } else {
+      alert('Failed to distribute: ' + (result.error || 'Server error'));
+    }
+  } catch (err) {
+    alert('Failed to distribute story: ' + err.message);
+  } finally {
+    if (applyBtn) {
+      applyBtn.disabled = false;
+      applyBtn.textContent = '✨ Apply & Distribute Story';
+    }
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (currentAdminMode === 'lines') {
+    if (e.altKey && e.key === 'ArrowLeft') {
+      e.preventDefault();
+      navigateLinePage(-1);
+    } else if (e.altKey && e.key === 'ArrowRight') {
+      e.preventDefault();
+      navigateLinePage(1);
+    }
+  }
+});
+
+function getTransformCss(s) {
+  const fit = s.fit || 'cover';
+  const z = s.zoom || 1;
+  const sx = (s.stretchX || 1) * z;
+  const sy = (s.stretchY || 1) * z;
+  const px = s.panX || 0;
+  const py = s.panY || 0;
+  const rot = s.rotate || 0;
+  return {
+    objectFit: fit,
+    objectPosition: 'center 15%',
+    transform: `translate(${px}%, ${py}%) scale(${sx}, ${sy}) rotate(${rot}deg)`,
+    transformOrigin: 'center center'
+  };
+}
+
+function applyCurrentTransform() {
+  const img = document.getElementById('previewImg');
+  const container = document.getElementById('imgCropContainer');
+
+  const css = getTransformCss(currentSettings);
+  img.style.objectFit = css.objectFit;
+  img.style.objectPosition = css.objectPosition;
+  img.style.transform = css.transform;
+  img.style.transformOrigin = css.transformOrigin;
+
+  // Dynamic frame aspect ratio
+  const ratio = currentSettings.frameRatio || 1.25;
+  container.style.aspectRatio = `1 / ${ratio}`;
+
+  const isModified =
+    Math.abs((currentSettings.zoom || 1) - 1) > 0.01 ||
+    Math.abs(currentSettings.panX || 0) > 0.5 ||
+    Math.abs(currentSettings.panY || 0) > 0.5 ||
+    Math.abs((currentSettings.stretchX || 1) - 1) > 0.01 ||
+    Math.abs((currentSettings.stretchY || 1) - 1) > 0.01 ||
+    Math.abs(currentSettings.rotate || 0) > 0.5 ||
+    Math.abs((currentSettings.frameRatio || 1.25) - 1.25) > 0.03 ||
+    currentSettings.fit === 'contain';
+
+  const badge = document.getElementById('adjustStatusBadge');
+  if (badge) {
+    if (isModified) {
+      badge.textContent = 'Customized';
+      badge.classList.add('modified');
+    } else {
+      badge.textContent = 'Default';
+      badge.classList.remove('modified');
+    }
+  }
+
+  const hint = document.getElementById('cropHint');
+  if (hint) {
+    hint.innerHTML = `🖐️ Drag to pan • 🔍 ${Math.round((currentSettings.zoom || 1) * 100)}%`;
+  }
+}
+
+function setupDragAndZoom() {
+  const container = document.getElementById('imgCropContainer');
+  let isDragging = false;
+  let startX = 0, startY = 0;
+  let initPanX = 0, initPanY = 0;
+
+  container.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    container.setPointerCapture(e.pointerId);
+    startX = e.clientX;
+    startY = e.clientY;
+    initPanX = currentSettings.panX || 0;
+    initPanY = currentSettings.panY || 0;
+    container.classList.add('dragging');
+  });
+
+  container.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const rect = container.getBoundingClientRect();
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+
+    // Direct pointer drag inside image: smoothly pans image to reveal hidden parts
+    const z = currentSettings.zoom || 1;
+    const pctX = (dx / rect.width) * 100 / z;
+    const pctY = (dy / rect.height) * 100 / z;
+
+    currentSettings.panX = Math.round(Math.max(-95, Math.min(95, initPanX + pctX)));
+    currentSettings.panY = Math.round(Math.max(-95, Math.min(95, initPanY + pctY)));
+
+    applyCurrentTransform();
+    updateControlInputs();
+  });
+
+  const stopDrag = (e) => {
+    if (isDragging) {
+      isDragging = false;
+      container.classList.remove('dragging');
+      try { container.releasePointerCapture(e.pointerId); } catch {}
+    }
+  };
+  container.addEventListener('pointerup', stopDrag);
+  container.addEventListener('pointercancel', stopDrag);
+
+  // Wheel zoom
+  container.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const delta = e.deltaY < 0 ? 0.05 : -0.05;
+    currentSettings.zoom = Math.min(3.0, Math.max(0.5, Math.round(((currentSettings.zoom || 1) + delta) * 100) / 100));
+    applyCurrentTransform();
+    updateControlInputs();
+  }, { passive: false });
+}
+
+function updateControlInputs() {
+  const z = currentSettings.zoom || 1;
+  document.getElementById('zoomSlider').value = z;
+  document.getElementById('zoomVal').textContent = z.toFixed(2) + 'x';
+
+  const px = currentSettings.panX || 0;
+  document.getElementById('panXSlider').value = px;
+  document.getElementById('panXVal').textContent = px + '%';
+
+  const py = currentSettings.panY || 0;
+  document.getElementById('panYSlider').value = py;
+  document.getElementById('panYVal').textContent = py + '%';
+
+  const sx = currentSettings.stretchX || 1;
+  document.getElementById('stretchXSlider').value = sx;
+  document.getElementById('stretchXVal').textContent = Math.round(sx * 100) + '%';
+
+  const sy = currentSettings.stretchY || 1;
+  document.getElementById('stretchYSlider').value = sy;
+  document.getElementById('stretchYVal').textContent = Math.round(sy * 100) + '%';
+
+  const rot = currentSettings.rotate || 0;
+  document.getElementById('rotateVal').textContent = rot + '°';
+
+  const isCover = currentSettings.fit !== 'contain';
+  document.getElementById('fitCoverBtn').classList.toggle('active', isCover);
+  document.getElementById('fitContainBtn').classList.toggle('active', !isCover);
+
+  const fr = currentSettings.frameRatio || 1.25;
+  const frSlider = document.getElementById('frameRatioSlider');
+  if (frSlider) frSlider.value = fr;
+  const frVal = document.getElementById('frameRatioVal');
+  if (frVal) {
+    if (Math.abs(fr - 1.25) < 0.03) frVal.textContent = '4:5 Classic';
+    else if (Math.abs(fr - 1.0) < 0.03) frVal.textContent = '1:1 Square';
+    else if (Math.abs(fr - 1.5) < 0.03) frVal.textContent = '2:3 Photo';
+    else if (Math.abs(fr - 1.78) < 0.05) frVal.textContent = '9:16 Tall';
+    else frVal.textContent = `1:${fr.toFixed(2)}`;
+  }
+}
+
+function setFrameRatio(val, updateInput = true) {
+  currentSettings.frameRatio = parseFloat(val);
+  applyCurrentTransform();
+  if (updateInput) updateControlInputs();
+}
+
+function onFrameRatioInput(val) {
+  setFrameRatio(val, true);
+}
+
+
+
+function onZoomInput(val) {
+  currentSettings.zoom = parseFloat(val);
+  applyCurrentTransform();
+  document.getElementById('zoomVal').textContent = currentSettings.zoom.toFixed(2) + 'x';
+}
+
+function stepZoom(delta) {
+  currentSettings.zoom = Math.min(3.0, Math.max(0.5, Math.round(((currentSettings.zoom || 1) + delta) * 100) / 100));
+  applyCurrentTransform();
+  updateControlInputs();
+}
+
+function stepPan(dx, dy) {
+  currentSettings.panX = Math.round(Math.max(-85, Math.min(85, (currentSettings.panX || 0) + dx)));
+  currentSettings.panY = Math.round(Math.max(-85, Math.min(85, (currentSettings.panY || 0) + dy)));
+  applyCurrentTransform();
+  updateControlInputs();
+}
+
+function onPanXInput(val) {
+  currentSettings.panX = parseInt(val, 10);
+  applyCurrentTransform();
+  document.getElementById('panXVal').textContent = currentSettings.panX + '%';
+}
+
+function onPanYInput(val) {
+  currentSettings.panY = parseInt(val, 10);
+  applyCurrentTransform();
+  document.getElementById('panYVal').textContent = currentSettings.panY + '%';
+}
+
+function onStretchXInput(val) {
+  currentSettings.stretchX = parseFloat(val);
+  applyCurrentTransform();
+  document.getElementById('stretchXVal').textContent = Math.round(currentSettings.stretchX * 100) + '%';
+}
+
+function onStretchYInput(val) {
+  currentSettings.stretchY = parseFloat(val);
+  applyCurrentTransform();
+  document.getElementById('stretchYVal').textContent = Math.round(currentSettings.stretchY * 100) + '%';
+}
+
+function setFitMode(mode) {
+  currentSettings.fit = mode;
+  applyCurrentTransform();
+  updateControlInputs();
+}
+
+function toggleFitMode() {
+  const newMode = (currentSettings.fit === 'contain') ? 'cover' : 'contain';
+  setFitMode(newMode);
+  showToast(`Fit mode: ${newMode === 'contain' ? 'Contain 🖼️' : 'Cover 🔲'}`);
+}
+
+function stepRotate(deg) {
+  let r = ((currentSettings.rotate || 0) + deg) % 360;
+  if (r > 180) r -= 360;
+  if (r < -180) r += 360;
+  currentSettings.rotate = r;
+  applyCurrentTransform();
+  updateControlInputs();
+}
+
+function resetAdjustments() {
+  currentSettings = { ...DEFAULT_SETTINGS };
+  applyCurrentTransform();
+  updateControlInputs();
+}
+
+function buildThumbnails() {
+  const grid = document.getElementById('thumbGrid');
+  grid.innerHTML = '';
+
+  images.forEach((filename, i) => {
+    // Inject special Scratch Page thumbnail at position 148 (Pages 75-76)
+    if (i === 148) {
+      const scratchThumb = document.createElement('div');
+      scratchThumb.className = 'thumb-item scratch-thumb';
+      scratchThumb.title = '🎁 Secret Scratch Page (Pages 75-76)';
+      scratchThumb.onclick = () => openScratchStudio();
+      scratchThumb.innerHTML = `
+        <span style="font-size:16px;">🎁</span>
+        <span style="font-size:9px;line-height:1.1;font-weight:700;color:#e0607a;">Scratch<br>p.75-76</span>
+      `;
+      grid.appendChild(scratchThumb);
+    }
+
+    const item = document.createElement('div');
+    item.className = 'thumb-item';
+    item.id = `thumb-${i}`;
+    item.onclick = () => goTo(i);
+
+    item.innerHTML = `
+      <span class="thumb-num">${i + 1}</span>
+      <img src="/images/${filename}" loading="lazy" alt="" />
+    `;
+    grid.appendChild(item);
+    updateThumbIndicator(i);
+  });
+}
+
+function updateThumbIndicator(i) {
+  const filename = images[i];
+  const item = document.getElementById(`thumb-${i}`);
+  if (!item) return;
+
+  const hasMsg = messages[filename] && messages[filename].trim();
+  item.classList.toggle('has-message', !!hasMsg);
+
+  const s = photoSettings[filename];
+  const hasAdj = s && (
+    Math.abs((s.zoom || 1) - 1) > 0.01 ||
+    Math.abs(s.panX || 0) > 0.5 ||
+    Math.abs(s.panY || 0) > 0.5 ||
+    Math.abs((s.stretchX || 1) - 1) > 0.01 ||
+    Math.abs((s.stretchY || 1) - 1) > 0.01 ||
+    Math.abs(s.rotate || 0) > 0.5 ||
+    s.fit === 'contain'
+  );
+  item.classList.toggle('has-adjust', !!hasAdj);
+}
+
+function goTo(index) {
+  if (index < 0 || index >= images.length) return;
+
+  const prevActive = document.querySelector('.thumb-item.active');
+  if (prevActive) prevActive.classList.remove('active');
+
+  currentIndex = index;
+  const filename = images[index];
+
+  const currentThumb = document.getElementById(`thumb-${index}`);
+  if (currentThumb) {
+    currentThumb.classList.add('active');
+    currentThumb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // Load saved framing settings or defaults
+  const saved = photoSettings[filename];
+  currentSettings = saved ? { ...DEFAULT_SETTINGS, ...saved } : { ...DEFAULT_SETTINGS };
+
+  // Update preview image
+  const img = document.getElementById('previewImg');
+  img.src = `/images/${filename}`;
+
+  applyCurrentTransform();
+  updateControlInputs();
+
+  // Update message textarea
+  const msg = messages[filename] || '';
+  document.getElementById('messageInput').value = msg;
+  document.getElementById('charCount').textContent = msg.length;
+  updateCaptionPreview(msg);
+
+  // Counter & buttons
+  document.getElementById('navCounter').textContent = `${index + 1} / ${images.length}`;
+  document.getElementById('prevBtn').disabled = index === 0;
+  document.getElementById('nextBtn').disabled = index === images.length - 1;
+
+  // Reset save button state
+  isSaving = false;
+  const btn = document.getElementById('saveBtn');
+  btn.classList.remove('saved');
+  btn.innerHTML = '💾 Done — Save Note & Framing <kbd class="btn-kbd">E</kbd>';
+}
+
+function navigate(dir) {
+  goTo(currentIndex + dir);
+}
+
+function onInput() {
+  const val = document.getElementById('messageInput').value;
+  document.getElementById('charCount').textContent = val.length;
+  updateCaptionPreview(val);
+}
+
+function updateCaptionPreview(text) {
+  const el = document.getElementById('captionPreview');
+  if (text && text.trim()) {
+    el.textContent = text;
+    el.classList.remove('placeholder');
+  } else {
+    el.textContent = '~ write a note below ~';
+    el.classList.add('placeholder');
+  }
+}
+
+function handleKey(e) {
+  // Escape to unfocus message input and enable global single-key shortcuts
+  if (e.key === 'Escape') {
+    e.target.blur();
+    showToast('⌨️ Shortcuts active: E (Save), WSDA (Move), Z (Zoom)');
+    return;
+  }
+  // Ctrl+Enter or Ctrl+E to save & next
+  if ((e.ctrlKey || e.metaKey) && (e.key === 'Enter' || e.key.toLowerCase() === 'e')) {
+    e.preventDefault();
+    saveAll();
+    return;
+  }
+  // Arrow keys with Ctrl to navigate
+  if (e.key === 'ArrowRight' && e.ctrlKey) { e.preventDefault(); navigate(1); }
+  if (e.key === 'ArrowLeft' && e.ctrlKey)  { e.preventDefault(); navigate(-1); }
+}
+
+let isSaving = false;
+
+async function saveAll() {
+  if (isSaving) return;
+  isSaving = true;
+
+  const filename = images[currentIndex];
+  const message = document.getElementById('messageInput').value.trim();
+
+  try {
+    const res = await fetch(`/api/save/${encodeURIComponent(filename)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message, settings: currentSettings })
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      messages[filename] = message;
+      photoSettings[filename] = { ...currentSettings };
+
+      updateThumbIndicator(currentIndex);
+
+      const btn = document.getElementById('saveBtn');
+      btn.classList.add('saved');
+      btn.innerHTML = '✓ Saved for Diary!';
+
+      showToast('Note & framing saved! 💕');
+      updateStats();
+
+      // Auto advance
+      setTimeout(() => {
+        if (currentIndex < images.length - 1) {
+          navigate(1);
+        } else {
+          isSaving = false;
+        }
+      }, 500);
+    } else {
+      isSaving = false;
+    }
+  } catch (e) {
+    isSaving = false;
+    console.error('Save error:', e);
+    alert('Error saving: ' + e.message);
+  }
+}
+
+async function deleteCurrentPhoto() {
+  if (images.length === 0) return;
+  const filename = images[currentIndex];
+  const confirmed = confirm(`Are you sure you want to remove photo #${currentIndex + 1} (${filename}) from the frame & diary?`);
+  if (!confirmed) return;
+
+  try {
+    const res = await fetch(`/api/images/${encodeURIComponent(filename)}`, {
+      method: 'DELETE'
+    });
+    if (!res.ok) {
+      const errText = await res.text();
+      alert(`Server returned error (${res.status}): ${errText}`);
+      return;
+    }
+    const data = await res.json();
+
+    if (data.success) {
+      showToast('🗑️ Photo removed from diary frame');
+      images.splice(currentIndex, 1);
+      delete messages[filename];
+      delete photoSettings[filename];
+
+      buildThumbnails();
+      updateStats();
+
+      if (images.length === 0) {
+        document.getElementById('navCounter').textContent = '0 / 0';
+        document.getElementById('previewImg').src = '';
+        document.getElementById('messageInput').value = '';
+        document.getElementById('captionPreview').textContent = 'No photos remaining';
+      } else {
+        if (currentIndex >= images.length) {
+          currentIndex = images.length - 1;
+        }
+        goTo(currentIndex);
+      }
+    } else {
+      alert('Error: ' + (data.error || 'Failed to delete photo'));
+    }
+  } catch (err) {
+    alert('Could not connect to server: ' + err.message);
+  }
+}
+
+function updateStats() {
+  const done = Object.values(messages).filter(v => v && v.trim()).length;
+  const total = images.length;
+  const doneEl = document.getElementById('doneCount');
+  if (doneEl) doneEl.textContent = `${done} / ${total} done`;
+  const progEl = document.getElementById('progressText');
+  if (progEl) progEl.textContent = `${total > 0 ? Math.round((done / total) * 100) : 0}% complete`;
+}
+
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// ─── Global Keyboard Shortcuts ────────────────────────────────
+window.addEventListener('keydown', (e) => {
+  // If Scratch Modal is active, let user type freely and only Esc closes it
+  const scratchModal = document.getElementById('scratchModal');
+  if (scratchModal && scratchModal.style.display !== 'none') {
+    if (e.key === 'Escape') closeScratchStudio();
+    return;
+  }
+
+  const active = document.activeElement;
+  const isTyping = active && (active.tagName === 'TEXTAREA' || active.tagName === 'INPUT' || active.isContentEditable);
+
+  if (isTyping) {
+    if (e.key === 'Escape') {
+      active.blur();
+      showToast('⌨️ Shortcuts active: E (Save), WSDA (Move), Z (Zoom)');
+    }
+    return;
+  }
+
+  // Allow standard browser key combos
+  if (e.ctrlKey || e.altKey || e.metaKey) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'e') {
+      e.preventDefault();
+      saveAll();
+    }
+    return;
+  }
+
+  const key = e.key.toLowerCase();
+
+  // 'e' for save and next
+  if (key === 'e') {
+    e.preventDefault();
+    saveAll();
+    return;
+  }
+
+  // 'z' for zoom, 'shift Z' for minimizing
+  if (key === 'z') {
+    e.preventDefault();
+    if (e.shiftKey) {
+      stepZoom(-0.05); // shift Z for minimizing
+    } else {
+      stepZoom(0.05);  // z for zoom
+    }
+    return;
+  }
+
+  // 'wsda' for moving image
+  if (key === 'w') {
+    e.preventDefault();
+    stepPan(0, -3); // move image up
+    return;
+  }
+  if (key === 's') {
+    e.preventDefault();
+    stepPan(0, 3);  // move image down
+    return;
+  }
+  if (key === 'a') {
+    e.preventDefault();
+    stepPan(-3, 0); // move image left
+    return;
+  }
+  if (key === 'd') {
+    e.preventDefault();
+    stepPan(3, 0);  // move image right
+    return;
+  }
+
+  // 'f' to switch between contain and cover
+  if (key === 'f') {
+    e.preventDefault();
+    toggleFitMode();
+    return;
+  }
+
+  // Delete key to remove photo
+  if (e.key === 'Delete') {
+    e.preventDefault();
+    deleteCurrentPhoto();
+    return;
+  }
+
+  // Left/Right arrow navigation
+  if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    navigate(-1);
+    return;
+  }
+  if (e.key === 'ArrowRight') {
+    e.preventDefault();
+    navigate(1);
+    return;
+  }
+});
+
+// ─── Scratch Studio Controller ────────────────────────────────
+function openScratchStudio() {
+  const modal = document.getElementById('scratchModal');
+  if (!modal) return;
+  modal.style.display = 'flex';
+
+  // Populate inputs from modalScratchSettings
+  document.getElementById('modalLeftQuestion').value = modalScratchSettings.leftQuestion || '';
+  document.getElementById('modalRightHeading').value = modalScratchSettings.rightHeading || '';
+  document.getElementById('modalScratchMessage').value = modalScratchSettings.scratchMessage || '';
+
+  const theme = modalScratchSettings.foilTheme || 'gold_heart';
+  const radio = document.querySelector(`input[name="foilTheme"][value="${theme}"]`);
+  if (radio) radio.checked = true;
+
+  const imgStyle = modalScratchSettings.imageStyle || {};
+  document.getElementById('modalImgZoom').value = imgStyle.zoom || 1.0;
+  document.getElementById('modalImgZoomVal').textContent = (imgStyle.zoom || 1.0).toFixed(2) + 'x';
+  document.getElementById('modalImgPanX').value = imgStyle.panX || 0;
+  document.getElementById('modalImgPanXVal').textContent = (imgStyle.panX || 0) + '%';
+  document.getElementById('modalImgPanY').value = imgStyle.panY || 0;
+  document.getElementById('modalImgPanYVal').textContent = (imgStyle.panY || 0) + '%';
+
+  updateModalImgPreview();
+  onModalTextChange();
+  setTimeout(() => initModalTestCanvas(true), 100);
+}
+
+function closeScratchStudio() {
+  const modal = document.getElementById('scratchModal');
+  if (modal) modal.style.display = 'none';
+  closePhotoPickerModal();
+}
+
+function updateModalImgPreview() {
+  const imgName = modalScratchSettings.hiddenImage || (images[0] || '');
+  document.getElementById('modalHiddenImgThumb').src = `/images/${encodeURIComponent(imgName)}`;
+  document.getElementById('modalHiddenImgName').textContent = imgName;
+
+  const testImg = document.getElementById('modalTestImg');
+  testImg.src = `/images/${encodeURIComponent(imgName)}`;
+
+  const z = parseFloat(document.getElementById('modalImgZoom').value);
+  const px = parseInt(document.getElementById('modalImgPanX').value, 10);
+  const py = parseInt(document.getElementById('modalImgPanY').value, 10);
+  testImg.style.transform = `translate(${px}%, ${py}%) scale(${z})`;
+  testImg.style.transformOrigin = 'center center';
+}
+
+function onModalTextChange() {
+  const heading = document.getElementById('modalRightHeading').value;
+  document.getElementById('modalPreviewHeadingText').textContent = heading || '✨ Scratch to reveal your answer! ✨';
+
+  const caption = document.getElementById('modalScratchMessage').value;
+  document.getElementById('modalPreviewCaptionText').textContent = caption || 'Always you, forever and ever ♡';
+}
+
+function onModalImgTransformChange() {
+  const z = parseFloat(document.getElementById('modalImgZoom').value);
+  const px = parseInt(document.getElementById('modalImgPanX').value, 10);
+  const py = parseInt(document.getElementById('modalImgPanY').value, 10);
+
+  document.getElementById('modalImgZoomVal').textContent = z.toFixed(2) + 'x';
+  document.getElementById('modalImgPanXVal').textContent = px + '%';
+  document.getElementById('modalImgPanYVal').textContent = py + '%';
+
+  const testImg = document.getElementById('modalTestImg');
+  testImg.style.transform = `translate(${px}%, ${py}%) scale(${z})`;
+  testImg.style.transformOrigin = 'center center';
+}
+
+function onFoilThemeChange(theme) {
+  modalScratchSettings.foilTheme = theme;
+  initModalTestCanvas(true);
+}
+
+function applyQuestionPreset(type) {
+  let text = '';
+  if (type === 'whoLoves') {
+    text = "Who loves you the most in the whole wide world? 💕\n\nTake a wild guess...\nOr scratch the secret card on the right to see the answer! 🤫✨";
+    document.getElementById('modalRightHeading').value = "✨ Scratch to reveal your answer! ✨";
+    document.getElementById('modalScratchMessage').value = "Always you, forever and ever ♡";
+  } else if (type === 'proposal') {
+    text = "A little secret question from my heart to yours... 💍\n\nAre you ready for forever?\nScratch on the right to see what's waiting for you! ✨";
+    document.getElementById('modalRightHeading').value = "💍 A question from the heart...";
+    document.getElementById('modalScratchMessage').value = "Will you be my forever? 💕";
+  } else if (type === 'specialMemory') {
+    text = "Remember this unforgettable moment we shared? 🌸\n\nOne of the happiest days of my life.\nScratch to relive our favorite memory! ✨";
+    document.getElementById('modalRightHeading').value = "✨ Relive our favorite memory ✨";
+    document.getElementById('modalScratchMessage').value = "The day my world changed forever 💕";
+  }
+  document.getElementById('modalLeftQuestion').value = text;
+  onModalTextChange();
+}
+
+// ─── Modal Live Scratch Canvas ────────────────────────────────
+function initModalTestCanvas(forceReset = false) {
+  const canvas = document.getElementById('modalTestCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width;
+  const h = canvas.height;
+
+  canvas.style.opacity = '1';
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.clearRect(0, 0, w, h);
+
+  const theme = (document.querySelector('input[name="foilTheme"]:checked') || {}).value || 'gold_heart';
+  const grad = ctx.createLinearGradient(0, 0, w, h);
+
+  if (theme === 'lavender') {
+    grad.addColorStop(0, '#c3aed6');
+    grad.addColorStop(0.3, '#ffd5cd');
+    grad.addColorStop(0.7, '#b298dc');
+    grad.addColorStop(1, '#6b4c9a');
+  } else if (theme === 'silver') {
+    grad.addColorStop(0, '#e0e0e0');
+    grad.addColorStop(0.3, '#ffffff');
+    grad.addColorStop(0.6, '#cccccc');
+    grad.addColorStop(1, '#9e9e9e');
+  } else {
+    grad.addColorStop(0, '#e5b887');
+    grad.addColorStop(0.25, '#fff1d6');
+    grad.addColorStop(0.5, '#e098a5');
+    grad.addColorStop(0.75, '#f5d6a8');
+    grad.addColorStop(1, '#c97887');
+  }
+
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+  const pattern = ['✦', '♥', '✨', '•'];
+  for (let y = 20; y < h - 15; y += 40) {
+    for (let x = 15; x < w - 10; x += 40) {
+      const char = pattern[((x * 7 + y * 13) % pattern.length)];
+      ctx.font = '13px Arial';
+      ctx.fillText(char, x, y);
+    }
+  }
+
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+  ctx.beginPath();
+  ctx.roundRect(20, h / 2 - 40, w - 40, 80, 14);
+  ctx.fill();
+  ctx.lineWidth = 1.5;
+  ctx.strokeStyle = 'rgba(224, 96, 122, 0.5)';
+  ctx.stroke();
+
+  ctx.fillStyle = '#b33951';
+  ctx.font = 'bold 16px "Caveat", cursive, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('✨ Test Scratch Here ✨', w / 2, h / 2 - 10);
+
+  ctx.fillStyle = '#7a4f35';
+  ctx.font = '12px "Inter", sans-serif';
+  ctx.fillText('(Drag mouse to reveal photo)', w / 2, h / 2 + 14);
+
+  let isScratchingTest = false;
+  let lastX = null, lastY = null;
+
+  canvas.onmousedown = (e) => {
+    isScratchingTest = true;
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * (w / rect.width);
+    const y = (e.clientY - rect.top) * (h / rect.height);
+    scratchTest(x, y);
+  };
+  canvas.onmousemove = (e) => {
+    if (!isScratchingTest) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = (e.clientX - rect.left) * (w / rect.width);
+    const y = (e.clientY - rect.top) * (h / rect.height);
+    scratchTest(x, y);
+  };
+  window.addEventListener('mouseup', () => {
+    isScratchingTest = false;
+    lastX = null;
+    lastY = null;
+  });
+
+  function scratchTest(x, y) {
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(x, y, 20, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (lastX !== null && lastY !== null) {
+      ctx.lineWidth = 40;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    }
+    lastX = x;
+    lastY = y;
+  }
+}
+
+// ─── Photo Picker Modal ───────────────────────────────────────
+function openPhotoPickerModal() {
+  const modal = document.getElementById('photoPickerModal');
+  if (!modal) return;
+  modal.style.display = 'flex';
+  renderPhotoPickerGrid(images);
+}
+
+function closePhotoPickerModal() {
+  const modal = document.getElementById('photoPickerModal');
+  if (modal) modal.style.display = 'none';
+}
+
+function renderPhotoPickerGrid(list) {
+  const grid = document.getElementById('pickerGrid');
+  grid.innerHTML = '';
+  list.forEach(fn => {
+    const d = document.createElement('div');
+    d.className = 'picker-item';
+    d.title = fn;
+    d.onclick = () => selectPhotoFromPicker(fn);
+    d.innerHTML = `<img src="/images/${encodeURIComponent(fn)}" loading="lazy" alt="${fn}" />`;
+    grid.appendChild(d);
+  });
+}
+
+function filterPickerGrid(val) {
+  const q = val.toLowerCase().trim();
+  const filtered = q ? images.filter(fn => fn.toLowerCase().includes(q)) : images;
+  renderPhotoPickerGrid(filtered);
+}
+
+function selectPhotoFromPicker(filename) {
+  modalScratchSettings.hiddenImage = filename;
+  updateModalImgPreview();
+  initModalTestCanvas(true);
+  closePhotoPickerModal();
+  showToast(`Selected secret photo: ${filename}`);
+}
+
+async function handleScratchPhotoUpload(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = async (evt) => {
+    const base64 = evt.target.result;
+    try {
+      showToast('Uploading & converting photo... ⏳');
+      const res = await fetch('/api/scratch-image/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ imageBase64: base64, filename: file.name })
+      });
+      const data = await res.json();
+      if (data.success) {
+        modalScratchSettings.hiddenImage = data.filename;
+        if (!images.includes(data.filename)) images.unshift(data.filename);
+        updateModalImgPreview();
+        initModalTestCanvas(true);
+        showToast('✨ Custom photo uploaded successfully!');
+      } else {
+        alert('Upload failed: ' + (data.error || 'Server error'));
+      }
+    } catch (err) {
+      alert('Upload error: ' + err.message);
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+// ─── Save Scratch Studio ───────────────────────────────────────
+async function saveScratchStudio() {
+  const btn = document.getElementById('saveScratchBtn');
+  btn.disabled = true;
+  btn.textContent = 'Saving... ⏳';
+
+  const leftQuestion = document.getElementById('modalLeftQuestion').value.trim();
+  const rightHeading = document.getElementById('modalRightHeading').value.trim();
+  const scratchMessage = document.getElementById('modalScratchMessage').value.trim();
+  const foilTheme = (document.querySelector('input[name="foilTheme"]:checked') || {}).value || 'gold_heart';
+
+  const z = parseFloat(document.getElementById('modalImgZoom').value);
+  const px = parseInt(document.getElementById('modalImgPanX').value, 10);
+  const py = parseInt(document.getElementById('modalImgPanY').value, 10);
+
+  const payload = {
+    leftQuestion,
+    rightHeading,
+    scratchMessage,
+    hiddenImage: modalScratchSettings.hiddenImage || (images[0] || ''),
+    foilTheme,
+    imageStyle: { zoom: z, panX: px, panY: py, fit: 'cover' }
+  };
+
+  try {
+    const res = await fetch('/api/scratch-page', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.success) {
+      modalScratchSettings = data.scratch;
+      showToast('🎁 Secret Scratch Page saved! 💕');
+      btn.textContent = '✓ Saved for Diary!';
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = '💾 Save Scratch Page Settings';
+      }, 1500);
+    } else {
+      btn.disabled = false;
+      btn.textContent = '💾 Save Scratch Page Settings';
+      alert('Failed to save: ' + (data.error || 'Unknown error'));
+    }
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = '💾 Save Scratch Page Settings';
+    alert('Save error: ' + err.message);
+  }
+}
+
+init();
+</script>
+</body>
+</html>

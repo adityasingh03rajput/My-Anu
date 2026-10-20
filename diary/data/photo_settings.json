@@ -1,0 +1,7292 @@
+{
+  "IG_Chat_030.webp": {
+    "zoom": 1.35,
+    "panX": -1,
+    "panY": -12,
+    "stretchX": 1.06,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_030.jpg": {
+    "zoom": 1.35,
+    "panX": -1,
+    "panY": -12,
+    "stretchX": 1.06,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_032.webp": {
+    "zoom": 2.2,
+    "panX": 21,
+    "panY": 43,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_032.jpg": {
+    "zoom": 2.2,
+    "panX": 21,
+    "panY": 43,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_033.webp": {
+    "zoom": 2.25,
+    "panX": 24,
+    "panY": 44,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_033.jpg": {
+    "zoom": 2.25,
+    "panX": 24,
+    "panY": 44,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_034.webp": {
+    "zoom": 1.75,
+    "panX": 14,
+    "panY": 38,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_034.jpg": {
+    "zoom": 1.75,
+    "panX": 14,
+    "panY": 38,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_035.webp": {
+    "zoom": 1.85,
+    "panX": -26,
+    "panY": 39,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_035.jpg": {
+    "zoom": 1.85,
+    "panX": -26,
+    "panY": 39,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_036.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_036.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_037.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_037.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_038.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_038.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_039.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_039.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_040.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_040.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_041.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_041.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_042.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_042.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_043.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_043.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_044.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_044.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_045.webp": {
+    "zoom": 1.5,
+    "panX": -1,
+    "panY": -17,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_045.jpg": {
+    "zoom": 1.5,
+    "panX": -1,
+    "panY": -17,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_046.webp": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_046.jpg": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_047.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_047.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_048.webp": {
+    "zoom": 1,
+    "panX": 1,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_048.jpg": {
+    "zoom": 1,
+    "panX": 1,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_049.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_049.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_050.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_050.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_051.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_051.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_052.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_052.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_053.webp": {
+    "zoom": 1.05,
+    "panX": 0,
+    "panY": 3,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_053.jpg": {
+    "zoom": 1.05,
+    "panX": 0,
+    "panY": 3,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_062.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_062.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_063.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_063.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_075.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_075.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_076.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_076.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_100.webp": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -19,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_100.jpg": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -19,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_019.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_019.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_020.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_020.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_021.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_021.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_022.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_022.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_023.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_023.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_024.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_024.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_025.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_025.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_026.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_026.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_028.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_028.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_029.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_029.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_031.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_031.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_077.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_077.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_078.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_078.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_092.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_092.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_093.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_093.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_094.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_094.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_095.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_095.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_096.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_096.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_097.webp": {
+    "zoom": 1.8,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_097.jpg": {
+    "zoom": 1.8,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_098.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_098.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_099.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_099.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_101.webp": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -21,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_101.jpg": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -21,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_102.webp": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_102.jpg": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_103.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_103.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_104.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_104.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_105.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_105.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_106.webp": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -15,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_106.jpg": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -15,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_107.webp": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": 9,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_107.jpg": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": 9,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_108.webp": {
+    "zoom": 1.35,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_108.jpg": {
+    "zoom": 1.35,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_109.webp": {
+    "zoom": 1.1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_109.jpg": {
+    "zoom": 1.1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_110.webp": {
+    "zoom": 1.8,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_110.jpg": {
+    "zoom": 1.8,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_111.webp": {
+    "zoom": 1.15,
+    "panX": 0,
+    "panY": -9,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_111.jpg": {
+    "zoom": 1.15,
+    "panX": 0,
+    "panY": -9,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_113.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_113.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_114.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_114.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_115.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_115.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_116.webp": {
+    "zoom": 2.1,
+    "panX": -51,
+    "panY": 31,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_116.jpg": {
+    "zoom": 2.1,
+    "panX": -51,
+    "panY": 31,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_117.webp": {
+    "zoom": 1.85,
+    "panX": -43,
+    "panY": 21,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_117.jpg": {
+    "zoom": 1.85,
+    "panX": -43,
+    "panY": 21,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_118.webp": {
+    "zoom": 3,
+    "panX": 85,
+    "panY": 38,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_118.jpg": {
+    "zoom": 3,
+    "panX": 85,
+    "panY": 38,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_119.webp": {
+    "zoom": 1.9,
+    "panX": -36,
+    "panY": 21,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_119.jpg": {
+    "zoom": 1.9,
+    "panX": -36,
+    "panY": 21,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_120.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_120.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_121.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_121.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_122.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_122.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_123.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_123.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_124.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_124.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_125.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_125.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_126.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_126.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_127.webp": {
+    "zoom": 2.05,
+    "panX": -53,
+    "panY": 18,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_127.jpg": {
+    "zoom": 2.05,
+    "panX": -53,
+    "panY": 18,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_128.webp": {
+    "zoom": 1.5,
+    "panX": -25,
+    "panY": 25,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_128.jpg": {
+    "zoom": 1.5,
+    "panX": -25,
+    "panY": 25,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_129.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_129.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_130.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_130.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_131.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_131.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_132.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_132.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_133.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_133.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_139.webp": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -5,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_139.jpg": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -5,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_140.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_140.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_141.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_141.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_142.webp": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -12,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_142.jpg": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -12,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_143.webp": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -6,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_143.jpg": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -6,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_144.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_144.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_145.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_145.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_146.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_146.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_147.webp": {
+    "zoom": 1.75,
+    "panX": 42,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": -90,
+    "fit": "contain"
+  },
+  "IG_Chat_147.jpg": {
+    "zoom": 1.75,
+    "panX": 42,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": -90,
+    "fit": "contain"
+  },
+  "IG_Chat_155.webp": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -12,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_155.jpg": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -12,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_156.webp": {
+    "zoom": 1.45,
+    "panX": -1,
+    "panY": -19,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_156.jpg": {
+    "zoom": 1.45,
+    "panX": -1,
+    "panY": -19,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_157.webp": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -24,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_157.jpg": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -24,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_158.webp": {
+    "zoom": 1.5,
+    "panX": -23,
+    "panY": 1,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": -90,
+    "fit": "contain"
+  },
+  "IG_Chat_158.jpg": {
+    "zoom": 1.5,
+    "panX": -23,
+    "panY": 1,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": -90,
+    "fit": "contain"
+  },
+  "IG_Chat_159.webp": {
+    "zoom": 1.45,
+    "panX": -1,
+    "panY": -21,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_159.jpg": {
+    "zoom": 1.45,
+    "panX": -1,
+    "panY": -21,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_160.webp": {
+    "zoom": 1.5,
+    "panX": 1,
+    "panY": -17,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_160.jpg": {
+    "zoom": 1.5,
+    "panX": 1,
+    "panY": -17,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_162.webp": {
+    "zoom": 1.95,
+    "panX": 1,
+    "panY": -27,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_162.jpg": {
+    "zoom": 1.95,
+    "panX": 1,
+    "panY": -27,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_164.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_164.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_165.webp": {
+    "zoom": 1.1,
+    "panX": 0,
+    "panY": -7,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_165.jpg": {
+    "zoom": 1.1,
+    "panX": 0,
+    "panY": -7,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_166.webp": {
+    "zoom": 1.65,
+    "panX": 2,
+    "panY": 3,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_166.jpg": {
+    "zoom": 1.65,
+    "panX": 2,
+    "panY": 3,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_167.webp": {
+    "zoom": 1.6,
+    "panX": 8,
+    "panY": 2,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_167.jpg": {
+    "zoom": 1.6,
+    "panX": 8,
+    "panY": 2,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_168.webp": {
+    "zoom": 1.35,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_168.jpg": {
+    "zoom": 1.35,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_169.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_169.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_170.webp": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_170.jpg": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_171.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_171.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_190.webp": {
+    "zoom": 1.8,
+    "panX": 3,
+    "panY": -9,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_190.jpg": {
+    "zoom": 1.8,
+    "panX": 3,
+    "panY": -9,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_197.webp": {
+    "zoom": 2.35,
+    "panX": 55,
+    "panY": 43,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_197.jpg": {
+    "zoom": 2.35,
+    "panX": 55,
+    "panY": 43,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_198.webp": {
+    "zoom": 2.25,
+    "panX": 54,
+    "panY": 44,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_198.jpg": {
+    "zoom": 2.25,
+    "panX": 54,
+    "panY": 44,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_199.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_199.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_200.webp": {
+    "zoom": 1.8,
+    "panX": 43,
+    "panY": -15,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": -90,
+    "fit": "contain"
+  },
+  "IG_Chat_200.jpg": {
+    "zoom": 1.8,
+    "panX": 43,
+    "panY": -15,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": -90,
+    "fit": "contain"
+  },
+  "IG_Chat_201.webp": {
+    "zoom": 1.45,
+    "panX": 1,
+    "panY": -1,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_201.jpg": {
+    "zoom": 1.45,
+    "panX": 1,
+    "panY": -1,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_202.webp": {
+    "zoom": 1.05,
+    "panX": 1,
+    "panY": -1,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_202.jpg": {
+    "zoom": 1.05,
+    "panX": 1,
+    "panY": -1,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_203.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_203.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_204.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_204.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_205.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_205.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_206.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_206.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_207.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_207.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_208.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_208.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_209.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_209.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_210.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_210.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_211.webp": {
+    "zoom": 1.1,
+    "panX": 0,
+    "panY": -4,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_211.jpg": {
+    "zoom": 1.1,
+    "panX": 0,
+    "panY": -4,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_212.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_212.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_213.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_213.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_214.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_214.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_215.webp": {
+    "zoom": 1.35,
+    "panX": 0,
+    "panY": -6,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_215.jpg": {
+    "zoom": 1.35,
+    "panX": 0,
+    "panY": -6,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_216.webp": {
+    "zoom": 1.35,
+    "panX": 0,
+    "panY": -15,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_216.jpg": {
+    "zoom": 1.35,
+    "panX": 0,
+    "panY": -15,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_217.webp": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -12,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_217.jpg": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -12,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_218.webp": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -9,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_218.jpg": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -9,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_219.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_219.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_220.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_220.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_221.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_221.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_222.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_222.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_223.webp": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -7,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_223.jpg": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -7,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_228.webp": {
+    "zoom": 1.8,
+    "panX": -2,
+    "panY": -23,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_228.jpg": {
+    "zoom": 1.8,
+    "panX": -2,
+    "panY": -23,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_249.webp": {
+    "zoom": 1.6,
+    "panX": 2,
+    "panY": -16,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_249.jpg": {
+    "zoom": 1.6,
+    "panX": 2,
+    "panY": -16,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_250.webp": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -6,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_250.jpg": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -6,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_252.webp": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -6,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_252.jpg": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -6,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_259.webp": {
+    "zoom": 1.85,
+    "panX": -12,
+    "panY": -2,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": -90,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_259.jpg": {
+    "zoom": 1.85,
+    "panX": -12,
+    "panY": -2,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": -90,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_260.webp": {
+    "zoom": 1.05,
+    "panX": 2,
+    "panY": 24,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_260.jpg": {
+    "zoom": 1.05,
+    "panX": 2,
+    "panY": 24,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_281.webp": {
+    "zoom": 1.05,
+    "panX": 1,
+    "panY": -3,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_281.jpg": {
+    "zoom": 1.05,
+    "panX": 1,
+    "panY": -3,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_282.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_282.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_283.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_283.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_284.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_284.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_285.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_285.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_286.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_286.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_287.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_287.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_289.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_289.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_290.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_290.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_291.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_291.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_292.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_292.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_293.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_293.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_294.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_294.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_295.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_295.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_296.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_296.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_297.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_297.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_298.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_298.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_299.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_299.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_300.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_300.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_301.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_301.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_302.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_302.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_303.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_303.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_304.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_304.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_305.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_305.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_306.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_306.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_307.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_307.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_308.webp": {
+    "zoom": 1.5,
+    "panX": -2,
+    "panY": -12,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_308.jpg": {
+    "zoom": 1.5,
+    "panX": -2,
+    "panY": -12,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_309.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_309.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_310.webp": {
+    "zoom": 1.1,
+    "panX": 0,
+    "panY": 6,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_310.jpg": {
+    "zoom": 1.1,
+    "panX": 0,
+    "panY": 6,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_311.webp": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -3,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_311.jpg": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -3,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_312.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_312.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_322.webp": {
+    "zoom": 2.25,
+    "panX": 56,
+    "panY": 42,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_322.jpg": {
+    "zoom": 2.25,
+    "panX": 56,
+    "panY": 42,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_323.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_323.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_325.webp": {
+    "zoom": 2.4,
+    "panX": -70,
+    "panY": 49,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_325.jpg": {
+    "zoom": 2.4,
+    "panX": -70,
+    "panY": 49,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_326.webp": {
+    "zoom": 2.25,
+    "panX": -41,
+    "panY": 41,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_326.jpg": {
+    "zoom": 2.25,
+    "panX": -41,
+    "panY": 41,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_327.webp": {
+    "zoom": 2,
+    "panX": -41,
+    "panY": -12,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 90,
+    "fit": "contain"
+  },
+  "IG_Chat_327.jpg": {
+    "zoom": 2,
+    "panX": -41,
+    "panY": -12,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 90,
+    "fit": "contain"
+  },
+  "IG_Chat_328.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_328.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_329.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_329.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_330.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_330.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_331.webp": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -9,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_331.jpg": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -9,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_334.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_334.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_335.webp": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -9,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_335.jpg": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -9,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_343.webp": {
+    "zoom": 1.75,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_343.jpg": {
+    "zoom": 1.75,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_347.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_347.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain"
+  },
+  "IG_Chat_348.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_348.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_349.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_349.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_358.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_358.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_359.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_359.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_360.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_360.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_361.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_361.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_362.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_362.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_363.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_363.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_364.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_364.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_365.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_365.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover"
+  },
+  "IG_Chat_382.webp": {
+    "zoom": 1.1,
+    "panX": -1,
+    "panY": -1,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.59
+  },
+  "IG_Chat_382.jpg": {
+    "zoom": 1.1,
+    "panX": -1,
+    "panY": -1,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.59
+  },
+  "IG_Chat_383.webp": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -3,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_383.jpg": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -3,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_384.webp": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_384.jpg": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_385.webp": {
+    "zoom": 1.75,
+    "panX": 3,
+    "panY": -17,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.09
+  },
+  "IG_Chat_385.jpg": {
+    "zoom": 1.75,
+    "panX": 3,
+    "panY": -17,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.09
+  },
+  "IG_Chat_386.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_386.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_387.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_387.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_388.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_388.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_389.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_389.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_390.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_390.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_403.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_403.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_404.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_404.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_405.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_405.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_406.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_406.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_407.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_407.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_408.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_408.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_409.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_409.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_410.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_410.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_411.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_411.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_412.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_412.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_413.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_413.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_414.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_414.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_415.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_415.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_416.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_416.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_418.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_418.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_419.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_419.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_420.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_420.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_421.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_421.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_422.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_422.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_423.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_423.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_424.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_424.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_425.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_425.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_426.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_426.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_427.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_427.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_428.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_428.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_429.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_429.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_430.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_430.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_431.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_431.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_432.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_432.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_433.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_433.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_434.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_434.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_435.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_435.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_436.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_436.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_437.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_437.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_438.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_438.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_439.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_439.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_440.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_440.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_441.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_441.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_442.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_442.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_443.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_443.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_444.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_444.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_445.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_445.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_446.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_446.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_447.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_447.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_448.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_448.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_449.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_449.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_450.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_450.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_451.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_451.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_452.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_452.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_453.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_453.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_454.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_454.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_455.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_455.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_456.webp": {
+    "zoom": 1.5,
+    "panX": -3,
+    "panY": -12,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_456.jpg": {
+    "zoom": 1.5,
+    "panX": -3,
+    "panY": -12,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_457.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_457.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_458.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_458.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_459.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_459.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_460.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_460.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_461.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_461.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_462.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_462.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_463.webp": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -9,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_463.jpg": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -9,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_464.webp": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -12,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_464.jpg": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -12,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_465.webp": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -9,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_465.jpg": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -9,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_466.webp": {
+    "zoom": 1.05,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_466.jpg": {
+    "zoom": 1.05,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_467.webp": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": 12,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_467.jpg": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": 12,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_468.webp": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": 3,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_468.jpg": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": 3,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_469.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_469.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_470.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_470.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_471.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_471.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_472.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_472.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_473.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_473.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_474.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_474.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_475.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_475.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_476.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_476.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_477.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_477.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_478.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_478.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_479.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_479.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_480.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_480.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_481.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_481.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_482.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_482.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_483.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_483.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_484.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_484.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_485.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_485.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_486.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_486.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_487.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_487.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_488.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_488.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_489.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_489.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_490.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_490.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_491.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_491.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_492.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_492.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_493.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_493.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_494.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_494.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_495.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_495.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_496.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_496.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_497.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_497.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_498.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_498.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_499.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_499.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_500.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_500.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_514.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_514.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_515.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_515.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_516.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_516.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_517.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_517.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_518.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_518.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_519.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_519.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_520.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_520.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_527.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_527.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_528.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_528.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_529.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_529.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_535.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_535.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_536.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_536.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_537.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_537.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_538.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_538.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_539.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_539.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_540.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_540.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_541.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_541.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_542.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_542.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_543.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_543.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_544.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_544.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_545.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_545.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_546.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_546.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_547.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_547.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_548.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_548.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_549.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_549.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_550.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_550.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_551.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_551.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_552.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_552.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_553.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_553.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_554.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_554.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_555.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_555.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_556.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_556.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_557.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_557.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_558.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_558.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_559.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_559.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_560.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_560.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_561.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_561.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_562.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_562.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_563.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_563.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_564.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_564.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_565.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_565.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_566.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_566.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_567.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_567.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_568.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_568.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_569.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_569.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_570.webp": {
+    "zoom": 1.9,
+    "panX": -27,
+    "panY": 29,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1
+  },
+  "IG_Chat_570.jpg": {
+    "zoom": 1.9,
+    "panX": -27,
+    "panY": 29,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1
+  },
+  "IG_Chat_571.webp": {
+    "zoom": 2.2,
+    "panX": -23,
+    "panY": 42,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_571.jpg": {
+    "zoom": 2.2,
+    "panX": -23,
+    "panY": 42,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_572.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_572.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_573.webp": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -21,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_573.jpg": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -21,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_574.webp": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -21,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_574.jpg": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -21,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_575.webp": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -21,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_575.jpg": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -21,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_576.webp": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -15,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_576.jpg": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -15,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_577.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_577.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_578.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_578.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_685.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_685.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_710.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_710.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_711.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_711.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_712.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_712.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_713.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_713.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_714.webp": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -9,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_714.jpg": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -9,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_255.webp": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -9,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_255.jpg": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -9,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_256.webp": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -15,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_256.jpg": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -15,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_257.webp": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -6,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_257.jpg": {
+    "zoom": 1.45,
+    "panX": 0,
+    "panY": -6,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_258.webp": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -15,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_258.jpg": {
+    "zoom": 1.4,
+    "panX": 0,
+    "panY": -15,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "contain",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_261.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_261.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_262.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_262.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_263.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_263.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_264.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_264.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_265.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_265.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_266.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_266.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_267.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_267.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_268.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_268.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_269.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_269.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_270.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_270.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_271.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_271.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_272.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_272.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_273.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_273.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_274.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_274.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_275.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_275.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_276.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_276.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_277.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_277.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_278.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_278.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_279.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_279.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_280.webp": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  },
+  "IG_Chat_280.jpg": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "stretchX": 1,
+    "stretchY": 1,
+    "rotate": 0,
+    "fit": "cover",
+    "frameRatio": 1.25
+  }
+}

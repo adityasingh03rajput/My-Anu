@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InstaGrab - Instagram Media Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-group">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>InstaGrab</h1>
+          <span class="subtitle">DM & Media Downloader</span>
+        </div>
+      </div>
+      <div id="statusBadge" class="status-badge ready">
+        <span class="status-dot"></span>
+        <span id="statusText">Ready</span>
+      </div>
+    </header>
+
+    <!-- Toolbar / Controls -->
+    <div class="toolbar">
+      <div class="stats-row">
+        <div class="stat-pill">
+          <span class="stat-label">Found:</span>
+          <span id="totalFoundCount" class="stat-value">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Selected:</span>
+          <span id="selectedCount" class="stat-value">0</span>
+        </div>
+        <button id="rescanBtn" class="btn btn-icon" title="Rescan page images">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 4v6h-6"></path>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          Rescan
+        </button>
+        <button id="clearCacheBtn" class="btn btn-icon" title="Clear collected image history">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+          Reset
+        </button>
+      </div>
+
+      <!-- Filters & Auto-scroll -->
+      <div class="filter-row">
+        <div class="select-wrapper">
+          <select id="sizeFilter" title="Filter image minimum size">
+            <option value="80">Min Size: > 80px</option>
+            <option value="150" selected>Min Size: > 150px</option>
+            <option value="300">Min Size: > 300px (HQ)</option>
+            <option value="0">Show All (Including small)</option>
+          </select>
+        </div>
+
+        <button id="autoScrollBtn" class="btn btn-secondary btn-scroll" title="Auto scroll up in chat to load older messages">
+          <svg id="scrollIcon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+          </svg>
+          <span id="scrollBtnText">Auto-Load History</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-bar">
+      <button id="downloadZipBtn" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Download All as ZIP</span>
+      </button>
+
+      <div class="sub-actions">
+        <button id="downloadSeparateBtn" class="btn btn-secondary" title="Download selected images one by one">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          Save Individually
+        </button>
+        <button id="selectAllBtn" class="btn btn-text">Select All</button>
+        <button id="deselectAllBtn" class="btn btn-text">Clear</button>
+      </div>
+    </div>
+
+    <!-- Progress Indicator -->
+    <div id="progressContainer" class="progress-container hidden">
+      <div class="progress-info">
+        <span id="progressText">Packaging ZIP archive...</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div id="progressBar" class="progress-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- Image Grid Content -->
+    <main class="gallery-container">
+      <div id="loadingState" class="state-message">
+        <div class="spinner"></div>
+        <p>Scanning Instagram loaded media...</p>
+      </div>
+
+      <div id="emptyState" class="state-message hidden">
+        <div class="empty-icon">🖼️</div>
+        <h3>No Images Detected</h3>
+        <p>Open an Instagram chat, scroll to load images, and click <b>Rescan</b>.</p>
+      </div>
+
+      <div id="imageGrid" class="image-grid hidden"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <span>Tip: Scroll up inside Instagram chat to load older photos</span>
+    </footer>
+  </div>
+
+  <script src="../lib/jszip.min.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
