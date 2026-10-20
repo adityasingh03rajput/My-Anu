@@ -493,9 +493,9 @@ wss.on('connection', (ws) => {
 });
 
 // ─── Start ───────────────────────────────────────────────────
-const PORT = 3000;
-server.listen(PORT, () => {
-  console.log(`\n🌸 Diary Server running!`);
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`\n🌸 Diary Server running on port ${PORT}!`);
   console.log(`   📖 Flipbook Diary:  http://localhost:${PORT}/diary/`);
   console.log(`   ✏️  Message Editor:  http://localhost:${PORT}/admin/\n`);
   autoConvertMissingWebp();

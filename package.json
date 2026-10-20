@@ -1,0 +1,17 @@
+{
+  "name": "my-anu",
+  "version": "1.0.0",
+  "description": "My-Anu Romantic Interactive Diary",
+  "main": "diary/server.js",
+  "scripts": {
+    "start": "node diary/server.js",
+    "build": "cd diary && npm install"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "opentype.js": "^2.0.0",
+    "potrace": "^2.1.8",
+    "sharp": "^0.35.5",
+    "ws": "^8.22.0"
+  }
+}
